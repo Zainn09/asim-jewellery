@@ -1,0 +1,222 @@
+/**
+ * Domain model for Asim Jewellery Studio.
+ *
+ * The same document shapes are stored by every persistence driver
+ * (JSON file → PostgreSQL JSONB → MongoDB), so switching databases never
+ * changes the application code.
+ */
+
+export type ID = string;
+
+export interface AdminUser {
+  id: ID;
+  name: string;
+  email: string;
+  passwordHash: string;
+  role: "ADMIN" | "EDITOR";
+  createdAt: string;
+}
+
+export interface Customer {
+  id: ID;
+  name: string;
+  email: string;
+  passwordHash: string;
+  createdAt: string;
+}
+
+export interface Category {
+  id: ID;
+  slug: string;
+  name: string;
+  tagline?: string;
+  description?: string;
+  image?: string;
+  icon?: string;
+  position: number;
+  featured?: boolean;
+}
+
+export interface Collection {
+  id: ID;
+  slug: string;
+  name: string;
+  tagline?: string;
+  description?: string;
+  image?: string;
+  heroImage?: string;
+  palette?: "brand" | "burgundy" | "emerald";
+  position: number;
+  featured?: boolean;
+  editorial?: boolean;
+}
+
+export interface ProductImage {
+  id: ID;
+  url: string;
+  alt: string;
+  position: number;
+}
+
+export interface Variant {
+  id: ID;
+  name: string;
+  group: string;
+  price?: number | null;
+  stock: number;
+}
+
+export interface Product {
+  id: ID;
+  slug: string;
+  name: string;
+  subtitle?: string;
+  description: string;
+  story?: string;
+  price: number;
+  comparePrice?: number | null;
+  sku?: string;
+  material?: string;
+  gemstone?: string;
+  colour?: string;
+  occasion?: string;
+  dimensions?: string;
+  weight?: string;
+  care?: string;
+  badge?: string | null;
+  status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+  featured: boolean;
+  isNew: boolean;
+  bestSeller: boolean;
+  salesCount: number;
+  stock: number;
+  position: number;
+  categoryId: ID | null;
+  collectionId: ID | null;
+  images: ProductImage[];
+  variants: Variant[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Review {
+  id: ID;
+  productId: ID;
+  author: string;
+  rating: number;
+  title?: string;
+  body: string;
+  verified: boolean;
+  createdAt: string;
+}
+
+export interface OrderItem {
+  id: ID;
+  productId: ID | null;
+  name: string;
+  variant?: string | null;
+  image?: string | null;
+  price: number;
+  quantity: number;
+}
+
+export interface Order {
+  id: ID;
+  reference: string;
+  status: "PENDING" | "CONFIRMED" | "PACKED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
+  paymentStatus: "UNPAID" | "PAID" | "REFUNDED";
+  paymentMethod: string;
+  customerName: string;
+  email: string;
+  phone?: string;
+  address: string;
+  city: string;
+  postalCode?: string;
+  country: string;
+  notes?: string;
+  subtotal: number;
+  shipping: number;
+  total: number;
+  items: OrderItem[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Article {
+  id: ID;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  image?: string;
+  imageAlt?: string;
+  readingTime: number;
+  status: "DRAFT" | "PUBLISHED";
+  featured: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  publishedAt: string;
+  updatedAt: string;
+}
+
+export interface Enquiry {
+  id: ID;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  orderRef?: string;
+  status: "NEW" | "REPLIED" | "CLOSED";
+  createdAt: string;
+}
+
+export interface Subscriber {
+  id: ID;
+  email: string;
+  source: string;
+  subscribedAt: string;
+}
+
+export interface Campaign {
+  id: ID;
+  key: string;
+  eyebrow?: string;
+  title: string;
+  copy?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  image?: string;
+  active: boolean;
+}
+
+export interface Faq {
+  id: ID;
+  group: string;
+  question: string;
+  answer: string;
+  position: number;
+}
+
+export interface Setting {
+  key: string;
+  value: string;
+}
+
+export interface StoreShape {
+  admins: AdminUser[];
+  customers: Customer[];
+  categories: Category[];
+  collections: Collection[];
+  products: Product[];
+  reviews: Review[];
+  orders: Order[];
+  articles: Article[];
+  enquiries: Enquiry[];
+  subscribers: Subscriber[];
+  campaigns: Campaign[];
+  faqs: Faq[];
+  settings: Setting[];
+}
+
+export type CollectionName = keyof StoreShape;
