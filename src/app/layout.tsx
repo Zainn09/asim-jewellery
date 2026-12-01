@@ -1,0 +1,97 @@
+import type { Metadata, Viewport } from "next";
+import { Providers } from "@/components/providers";
+import "./globals.css";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Asim Jewellery Studio — Handcrafted Silver Jewellery",
+    template: "%s · Asim Jewellery Studio",
+  },
+  description:
+    "A Lahore jewellery studio working in silver, gold vermeil and hand-set stones. Pieces created to celebrate individuality, meaningful moments and timeless beauty.",
+  applicationName: "Asim Jewellery Studio",
+  keywords: [
+    "silver jewellery",
+    "handmade jewellery Pakistan",
+    "bridal jewellery Lahore",
+    "gemstone jewellery",
+    "personalised jewellery",
+  ],
+  authors: [{ name: "Asim Jewellery Studio" }],
+  openGraph: {
+    type: "website",
+    locale: "en_PK",
+    url: SITE_URL,
+    siteName: "Asim Jewellery Studio",
+    title: "Asim Jewellery Studio — An expression of elegance",
+    description:
+      "Handcrafted silver jewellery from a Lahore studio. Discover pieces created to celebrate individuality and timeless beauty.",
+    images: [{ url: "/brand/og-default.jpg", width: 1200, height: 630, alt: "Asim Jewellery Studio monogram" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Asim Jewellery Studio",
+    description: "Handcrafted silver jewellery from a Lahore studio.",
+    images: ["/brand/og-default.jpg"],
+  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f0e6" },
+  ],
+  colorScheme: "dark light",
+};
+
+const themeBootstrap = `
+(function(){
+  try {
+    var stored = localStorage.getItem('ajs.theme');
+    var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    var theme = stored === 'light' || stored === 'dark' ? stored : stored === 'system' ? system : system;
+    if (theme === 'dark') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning className="dark">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        <link
+          rel="preload"
+          href="/fonts/cormorant-garamond-latin-wght-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/manrope-latin-wght-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-[var(--bg)]"
+        >
+          Skip to content
+        </a>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
