@@ -1,0 +1,295 @@
+/** Generates src/data/seed-store.json — the launch catalogue. */
+import bcrypt from "bcryptjs";
+import { writeFileSync, mkdirSync } from "node:fs";
+
+const now = new Date("2026-11-20T09:00:00.000Z");
+const iso = (d) => new Date(d).toISOString();
+const daysAgo = (n) => iso(new Date(now.getTime() - n * 864e5));
+
+const cat = (slug, name, tagline, icon, position, featured = true) => ({
+  id: `cat_${slug}`, slug, name, tagline, icon, position, featured,
+  description: null, image: null,
+});
+
+const categories = [
+  cat("rings", "Rings", "Quiet gestures, held in silver", "circle-dot", 1),
+  cat("necklaces", "Necklaces", "The line closest to the heart", "link", 2),
+  cat("earrings", "Earrings", "Light, movement and pause", "gem", 3),
+  cat("bracelets", "Bracelets", "Weight you learn to love", "circle", 4),
+  cat("bangles", "Bangles", "Worn in layers, kept for years", "circle-ellipsis", 5),
+  cat("pendants", "Pendants", "Small objects of meaning", "diamond", 6),
+  cat("sets", "Jewellery Sets", "Considered together", "layers", 7),
+  cat("statement", "Statement Jewellery", "For the rooms that remember", "sparkles", 8),
+];
+
+const collection = (slug, name, tagline, palette, position, featured, editorial, description) => ({
+  id: `col_${slug}`, slug, name, tagline, palette, position, featured, editorial,
+  description, image: null, heroImage: null,
+});
+
+const collections = [
+  collection("signature", "Signature Collection", "The house in its purest form", "brand", 1, true, true,
+    "The pieces that define the studio — sculptural silver forms, restrained detailing, and a finish that feels handmade because it is."),
+  collection("everyday-elegance", "Everyday Elegance", "Pieces that never ask for occasion", "brand", 2, true, false,
+    "Fine chains, small studs and stackable bands designed to be worn without a second thought, and kept on."),
+  collection("bridal", "Bridal Collection", "For the day that begins everything", "burgundy", 3, true, true,
+    "Understated bridal silver for the modern bride — heirloom intent, contemporary weight, and pieces made to be worn long after the day."),
+  collection("gemstone", "Gemstone Collection", "Colour, cut, and quiet fire", "emerald", 4, true, false,
+    "Hand-set stones chosen for their particular character — smoky quartz, green onyx and moonstone, each set in a silver frame."),
+  collection("personalised", "Personalised Jewellery", "Your words, your initials, your meaning", "burgundy", 5, true, false,
+    "Engraved pendants, initial charms and made-to-order pieces created around a name, a date or a phrase you keep returning to."),
+  collection("limited-edition", "Limited Edition", "Small runs, never repeated", "emerald", 6, true, true,
+    "Numbered pieces made in runs of twenty or fewer. When a run closes, the design is retired."),
+];
+
+const p = (o) => ({
+  id: `prd_${o.slug}`,
+  subtitle: null, story: null, comparePrice: null, badge: null,
+  status: "PUBLISHED", featured: false, isNew: false, bestSeller: false,
+  salesCount: 0, stock: 4, position: 1, variants: [], images: [], sku: o.sku ?? null,
+  ...o,
+  images: (o.images ?? []).map((img, i) => ({ id: `${o.slug}-img-${i}`, alt: img.alt ?? o.name, url: img.url, position: i })),
+  variants: (o.variants ?? []).map((v, i) => ({ id: `${o.slug}-var-${i}`, price: null, stock: 4, ...v })),
+  createdAt: o.createdAt ?? daysAgo(o.age ?? 20),
+  updatedAt: now.toISOString(),
+});
+
+const ring = { url: "/media/product-ring.jpg", alt: "Handmade silver ring with a single freshwater pearl, shot on stone" };
+
+const products = [
+  p({
+    slug: "tide-ring", name: "Tide Ring", categoryId: "cat_rings", collectionId: "col_signature",
+    price: 8900, sku: "AJS-RG-101", material: "Sterling Silver", gemstone: "Freshwater Pearl",
+    colour: "Silver / Ivory", occasion: "everyday", dimensions: "Band 4 mm, tapering to 7 mm",
+    weight: "4.8 g", featured: true, bestSeller: true, isNew: true, salesCount: 132, position: 1, age: 6,
+    badge: "Bestseller", stock: 7,
+    subtitle: "Pearl, held like a drop of water",
+    description: "A single freshwater pearl cradled in an organic silver cup — a ring that looks found rather than made, then quietly proves otherwise.",
+    story: "The band is carved in wax, cast once, then refined by hand so the surface keeps the softness of the original gesture.",
+    care: "Remove before swimming or exercise. Polish gently with the studio cloth to restore lustre.",
+    images: [ring, { url: "/media/product-ring.jpg", alt: "Tide Ring seen from the side" }],
+    variants: [
+      { name: "Size 12", group: "Size" }, { name: "Size 14", group: "Size" },
+      { name: "Size 16", group: "Size" }, { name: "Size 18", group: "Size" },
+    ],
+  }),
+  p({
+    slug: "horizon-teardrop-necklace", name: "Horizon Teardrop Necklace", categoryId: "cat_necklaces",
+    collectionId: "col_everyday-elegance", price: 6400, comparePrice: 7600, sku: "AJS-NK-214",
+    material: "Sterling Silver", gemstone: null, colour: "Silver", occasion: "everyday",
+    dimensions: "Chain 44 cm with 3 cm extender; pendant 8 mm", weight: "2.6 g",
+    featured: true, isNew: true, bestSeller: true, salesCount: 214, position: 2, age: 3,
+    subtitle: "A single silver drop on a fine chain",
+    description: "The most-worn piece in the studio: a polished teardrop on a whisper-fine chain that catches light without asking for it.",
+    care: "Store in the supplied pouch. Avoid perfume directly on the pendant.",
+    images: [{ url: "/media/product-necklace.jpg", alt: "Fine silver chain with teardrop pendant on ivory linen" },
+             { url: "/media/product-necklace.jpg", alt: "Teardrop pendant detail" }],
+    variants: [{ name: '16" / 41 cm', group: "Length" }, { name: '18" / 46 cm', group: "Length" }, { name: '20" / 51 cm', group: "Length" }],
+  }),
+  p({
+    slug: "meridian-hammered-hoops", name: "Meridian Hammered Hoops", categoryId: "cat_earrings",
+    collectionId: "col_signature", price: 5200, sku: "AJS-ER-318",
+    material: "Sterling Silver", colour: "Silver", occasion: "everyday",
+    dimensions: "Drop 32 mm; hoop 18 mm", weight: "3.1 g (pair)",
+    featured: false, bestSeller: true, salesCount: 187, position: 3, age: 40,
+    subtitle: "Hammered silver, catching every turn of the head",
+    description: "Each drop is hammered by hand, so no two pairs carry light in quite the same way.",
+    care: "The hammered surface is intentionally irregular; avoid over-polishing.",
+    images: [{ url: "/media/product-earrings.jpg", alt: "Pair of hammered silver drop earrings on travertine" }],
+  }),
+  p({
+    slug: "kiln-cuff", name: "Kiln Cuff", categoryId: "cat_bracelets", collectionId: "col_signature",
+    price: 12500, sku: "AJS-BR-402", material: "Sterling Silver", colour: "Silver",
+    occasion: "everyday", dimensions: "Inner circumference 17 cm, adjustable", weight: "9.4 g",
+    featured: true, position: 4, age: 55,
+    subtitle: "An open cuff with a hand-hammered surface",
+    description: "A generous open cuff, hammered in one sitting so the texture travels continuously around the arm.",
+    care: "Adjust gently by hand at the open ends only.",
+    images: [{ url: "/media/product-bracelet.jpg", alt: "Hammered silver cuff resting on a pale stone" }],
+    variants: [{ name: "Small", group: "Size" }, { name: "Medium", group: "Size" }, { name: "Large", group: "Size" }],
+  }),
+  p({
+    slug: "moonstone-pendant", name: "Moonstone Pendant", categoryId: "cat_pendants", collectionId: "col_gemstone",
+    price: 14500, sku: "AJS-PD-509", material: "Sterling Silver", gemstone: "Rainbow Moonstone",
+    colour: "Silver / Pearl White", occasion: "gift", dimensions: "Cabochon 12 × 16 mm; chain 45 cm",
+    weight: "3.2 g", featured: true, isNew: true, bestSeller: false, position: 5, age: 9, stock: 2,
+    badge: "Limited", subtitle: "A pale stone with an inner glow",
+    description: "A rose-cut moonstone set in a fine silver bezel — quiet colour that shifts as you move.",
+    care: "Moonstone is a softer stone; store separately from harder pieces.",
+    images: [{ url: "/media/product-ring.jpg", alt: "Moonstone pendant in a silver bezel" }],
+  }),
+  p({
+    slug: "vow-bridal-set", name: "Vow Bridal Set", categoryId: "cat_sets", collectionId: "col_bridal",
+    price: 42000, sku: "AJS-ST-611", material: "Sterling Silver", gemstone: "Freshwater Pearl",
+    colour: "Silver / Ivory", occasion: "wedding", dimensions: "Necklace 42 cm; earrings 24 mm",
+    weight: "18.6 g", featured: true, position: 6, age: 70, stock: 1,
+    subtitle: "Necklace and earrings, considered as one",
+    description: "A restrained bridal pairing — a fine silver chain with a single pearl, and matching pearl drops.",
+    care: "Have the studio service the set before each season of wear.",
+    images: [{ url: "/media/product-necklace.jpg", alt: "Bridal silver necklace and earring set" }],
+    variants: [{ name: "Necklace + Earrings", group: "Set" }, { name: "Necklace only", group: "Set" }],
+  }),
+  p({
+    slug: "initial-disc-pendant", name: "Initial Disc Pendant", categoryId: "cat_pendants",
+    collectionId: "col_personalised", price: 5900, sku: "AJS-PD-702", material: "Sterling Silver",
+    colour: "Silver", occasion: "gift", dimensions: "Disc 11 mm; chain 42 cm", weight: "2.1 g",
+    featured: true, isNew: true, position: 7, age: 12,
+    subtitle: "One initial, hand-stamped",
+    description: "A brushed silver disc hand-stamped with a single initial — add the name of a person, a place or a date.",
+    care: "Engraved surfaces collect less polish; wipe with a dry cloth.",
+    images: [{ url: "/media/product-necklace.jpg", alt: "Silver initial disc pendant" }],
+    variants: [{ name: "A – F", group: "Initial" }, { name: "G – M", group: "Initial" }, { name: "N – S", group: "Initial" }, { name: "T – Z", group: "Initial" }],
+  }),
+  p({
+    slug: "arch-statement-earrings", name: "Arch Statement Earrings", categoryId: "cat_statement",
+    collectionId: "col_limited-edition", price: 23500, comparePrice: 27000, sku: "AJS-ER-804",
+    material: "Sterling Silver", colour: "Silver", occasion: "festive",
+    dimensions: "Drop 64 mm", weight: "7.8 g (pair)", featured: false, isNew: true,
+    position: 8, age: 5, stock: 3, badge: "Limited",
+    subtitle: "Sculptural arches for evenings that matter",
+    description: "Two flattened arcs in high-polished silver, light enough to forget you are wearing them until someone asks.",
+    care: "Store flat so the arcs keep their form.",
+    images: [{ url: "/media/product-earrings.jpg", alt: "Sculptural silver arch statement earrings" }],
+  }),
+  p({
+    slug: "quiet-bangle-stack", name: "Quiet Bangle Stack", categoryId: "cat_bangles", collectionId: "col_everyday-elegance",
+    price: 18500, sku: "AJS-BG-905", material: "Sterling Silver", colour: "Silver",
+    occasion: "everyday", dimensions: "Set of three, 62 mm diameter", weight: "14.2 g",
+    featured: false, bestSeller: true, salesCount: 96, position: 9, age: 90,
+    subtitle: "Three bangles, cast from one original",
+    description: "Three fine bangles with a softly irregular profile — worn together they sound almost like nothing at all.",
+    care: "Remove individually; the stack is lighter when the pieces stay separate.",
+    images: [{ url: "/media/product-bracelet.jpg", alt: "Stack of three silver bangles" }],
+    variants: [{ name: "Set of 3", group: "Set" }, { name: "Single bangle", group: "Set" }],
+  }),
+  p({
+    slug: "onyx-signet-ring", name: "Onyx Signet Ring", categoryId: "cat_rings", collectionId: "col_gemstone",
+    price: 15600, sku: "AJS-RG-1007", material: "Sterling Silver", gemstone: "Black Onyx",
+    colour: "Silver / Black", occasion: "anniversary", dimensions: "Face 12 × 10 mm; band 3 mm",
+    weight: "6.3 g", featured: true, position: 10, age: 30, salesCount: 61,
+    subtitle: "A signet with a dark stone, cut flat",
+    description: "A flat-cut onyx seated in a simple silver frame — the most architectural piece in the studio.",
+    care: "Onyx is durable but can chip; avoid knocks against hard edges.",
+    images: [{ url: "/media/product-ring.jpg", alt: "Silver signet ring with a flat black onyx" }],
+    variants: [{ name: "Size 14", group: "Size" }, { name: "Size 16", group: "Size" }, { name: "Size 18", group: "Size" }],
+  }),
+  p({
+    slug: "linea-bracelet", name: "Linea Bracelet", categoryId: "cat_bracelets", collectionId: "col_everyday-elegance",
+    price: 7800, sku: "AJS-BR-1102", material: "Sterling Silver", colour: "Silver",
+    occasion: "everyday", dimensions: "18 cm adjustable; 1.8 mm profile", weight: "3.4 g",
+    featured: false, isNew: true, position: 11, age: 2,
+    subtitle: "The plainest bracelet we make",
+    description: "A single line of silver with a small continuous clasp — the piece to wear with a watch.",
+    care: "Keep the clasp clean; a little warm water and a soft cloth is enough.",
+    images: [{ url: "/media/product-bracelet.jpg", alt: "Fine silver line bracelet" }],
+  }),
+  p({
+    slug: "anniversary-heart-pendant", name: "Anniversary Heart Pendant", categoryId: "cat_pendants",
+    collectionId: "col_personalised", price: 7200, sku: "AJS-PD-1203", material: "Sterling Silver",
+    colour: "Silver", occasion: "anniversary", dimensions: "Heart 9 mm; chain 42 cm", weight: "1.9 g",
+    featured: false, position: 12, age: 45,
+    subtitle: "A date, engraved on the reverse",
+    description: "A small silver heart, engraved on the back with a date of your choosing.",
+    care: "Engraved dates are deepest when kept dry.",
+    images: [{ url: "/media/product-necklace.jpg", alt: "Silver heart pendant with engraved date" }],
+  }),
+  p({
+    slug: "gilded-bridal-earrings", name: "Gilded Bridal Earrings", categoryId: "cat_earrings",
+    collectionId: "col_bridal", price: 16800, sku: "AJS-ER-1304", material: "Sterling Silver, Gold Vermeil",
+    gemstone: "Freshwater Pearl", colour: "Gold / Ivory", occasion: "wedding",
+    dimensions: "Drop 38 mm", weight: "5.2 g (pair)", featured: false, position: 13, age: 60,
+    subtitle: "Pearl drops with a warm gold finish",
+    description: "A bridal drop finished in gold vermeil — warm next to ivory and rose tones.",
+    care: "Vermeil wears with friction; store separately and avoid abrasive cloths.",
+    images: [{ url: "/media/product-earrings.jpg", alt: "Gold vermeil bridal pearl drop earrings" }],
+  }),
+];
+
+const reviews = [
+  { productId: "prd_tide-ring", author: "Hira S.", rating: 5, title: "Wears beautifully every day", body: "I have not taken it off since it arrived. The pearl catches the light without being fussy.", verified: true, createdAt: daysAgo(11) },
+  { productId: "prd_tide-ring", author: "Amna K.", rating: 5, body: "The finish feels genuinely handmade — small variations that I love.", verified: true, createdAt: daysAgo(31) },
+  { productId: "prd_horizon-teardrop-necklace", author: "Sana R.", rating: 5, title: "The everyday chain I was looking for", body: "Fine enough to sleep in, and it survived a very long wedding season.", verified: true, createdAt: daysAgo(8) },
+  { productId: "prd_horizon-teardrop-necklace", author: "Noor F.", rating: 4, body: "Lovely pendant. I sized up the chain and I am glad I did.", verified: true, createdAt: daysAgo(26) },
+  { productId: "prd_kiln-cuff", author: "Mehwish A.", rating: 5, body: "Substantial without being heavy. The hammering is beautiful in daylight.", verified: true, createdAt: daysAgo(17) },
+  { productId: "prd_meridian-hammered-hoops", author: "Zoya I.", rating: 5, body: "Light on the ear and they move beautifully.", verified: true, createdAt: daysAgo(5) },
+  { productId: "prd_initial-disc-pendant", author: "Rabia N.", rating: 5, body: "Bought two for my sisters with their initials. The stamping is crisp.", verified: true, createdAt: daysAgo(14) },
+].map((r, i) => ({ id: `rev_${i + 1}`, ...r }));
+
+const articles = [
+  {
+    id: "art_1", slug: "how-to-layer-silver-necklaces", title: "How to layer silver necklaces without the tangle",
+    category: "Styling Guides", readingTime: 5, featured: true, status: "PUBLISHED",
+    excerpt: "Three lengths, two textures and one rule about clasps — a studio guide to building a layered neckline that works with what you already own.",
+    image: "/media/product-necklace.jpg", imageAlt: "Layered silver necklaces on ivory linen",
+    seoTitle: "How to layer silver necklaces | Asim Jewellery Studio",
+    seoDescription: "A studio guide to layering silver necklaces — chain lengths, textures and the small details that stop a necklace stack from tangling.",
+    publishedAt: daysAgo(9), updatedAt: daysAgo(9),
+    content: `## Start with three lengths\n\nA layered neckline reads best when the chains sit at clearly different points: a short 40–42 cm piece near the collarbone, a 46 cm chain below it, and a 50–55 cm pendant as the lowest note.\n\n## Mix texture, not colour\n\nKeep every layer in the same metal, and vary the texture instead — a fine cable chain, a slightly heavier curb, and one pendant. The eye reads the difference as depth.\n\n## The clasp rule\n\nTurn every clasp to the back of the neck as you fasten. It sounds obvious; it is the single most common reason a stack tangles by evening.\n\n## Give the layers somewhere to sit\n\nA pendant needs space around it. If your longest chain carries a stone, keep the layer above it plain.`,
+  },
+  {
+    id: "art_2", slug: "caring-for-sterling-silver", title: "Caring for sterling silver, honestly",
+    category: "Jewellery Care", readingTime: 4, featured: false, status: "PUBLISHED",
+    excerpt: "Tarnish is not damage. What actually causes it, how to remove it without abrasive cloths, and when to send a piece back to the studio.",
+    image: "/media/product-bracelet.jpg", imageAlt: "Hammered silver cuff receiving a polish",
+    seoTitle: "Caring for sterling silver | Asim Jewellery Studio",
+    seoDescription: "What causes silver tarnish, how to clean it safely at home, and when a piece should come back to the studio for servicing.",
+    publishedAt: daysAgo(28), updatedAt: daysAgo(28),
+    content: `## Tarnish is chemistry, not neglect\n\nSilver reacts with sulphur in air, wool and some cosmetics. A slightly warm, dry cloth removes most surface tarnish; abrasive polishes remove silver along with it, which is why they should be a last resort.\n\n## The everyday routine\n\nWear your silver often — the oils on skin slow tarnish. Store pieces dry, in the pouch or box they arrived in, away from direct light.\n\n## When to ask us\n\nIf a clasp feels loose, a stone moves in its setting, or an engraving has worn, send it back. Most servicing is done at the bench in a few days.`,
+  },
+  {
+    id: "art_3", slug: "choosing-a-bridal-piece-you-will-wear-again", title: "Choosing a bridal piece you will wear again",
+    category: "Collection Stories", readingTime: 6, featured: false, status: "PUBLISHED",
+    excerpt: "Bridal jewellery is an investment in memory. A short, unromantic guide to choosing forms that survive the day after.",
+    image: "/media/product-necklace.jpg", imageAlt: "Bridal pearl necklace and earrings",
+    seoTitle: "Choosing bridal jewellery you will wear again",
+    seoDescription: "How to choose bridal silver jewellery that works after the wedding day — weight, length and the pieces worth remembering.",
+    publishedAt: daysAgo(52), updatedAt: daysAgo(52),
+    content: `## Weight is a promise\n\nA necklace worn for fourteen hours should feel like almost nothing at the end of the evening. Ask about the weight before the design.\n\n## Length decides everything\n\nA neckline that sits at the collarbone is the most versatile thing you can own. Necklaces designed for a specific neckline are wonderful on the day and difficult afterwards.\n\n## Buy for the second occasion\n\nThe piece worth buying is the one that works for the next ten anniversaries, not only for the photographs.`,
+  },
+];
+
+const faqs = [
+  { group: "Orders", question: "How long does delivery take?", answer: "In-stock pieces are dispatched within 2 working days and usually arrive within 3–5 working days across Pakistan. Made-to-order and engraved pieces need 7–10 working days at the bench before dispatch." },
+  { group: "Orders", question: "Can I request a made-to-order piece?", answer: "Yes. Many studio designs can be made to order, and we also accept a limited number of bespoke commissions each month. Write to the studio with your idea, a deadline, and any reference images." },
+  { group: "Orders", question: "Do you ship internationally?", answer: "We ship internationally by arrangement. Contact the studio with the destination address and we will confirm courier options and any applicable duties before dispatching." },
+  { group: "Care", question: "What is your jewellery care advice?", answer: "Keep silver dry and stored in the pouch supplied. Remove jewellery before swimming, exercising or applying lotions and perfumes. A soft, dry cloth is enough for everyday cleaning." },
+  { group: "Care", question: "Do you service pieces after purchase?", answer: "Yes. Repolishing, clasp replacement, re-stringing and engraving are all possible at the bench. Get in touch with a photograph of the piece and we will advise." },
+  { group: "Returns", question: "What is your returns policy?", answer: "Unworn pieces in their original packaging may be returned within 14 days of delivery for a credit or exchange. Engraved, personalised and made-to-order pieces are final sale unless faulty." },
+  { group: "Returns", question: "Is the packaging suitable for gifting?", answer: "Every piece arrives in a studio box with a care card and a cotton pouch. Add a gift note at checkout and we will write it by hand." },
+];
+
+const campaigns = [
+  { id: "cmp_hero", key: "hero", eyebrow: "The Studio, 2026", title: "An expression of elegance. A piece of your story.",
+    copy: "Jewellery created to celebrate individuality, meaningful moments and timeless beauty.",
+    ctaLabel: "Explore collections", ctaHref: "/collections", image: "/media/hero-atelier.jpg", active: true },
+  { id: "cmp_gifting", key: "gifting", eyebrow: "The Art of Giving", title: "The art of giving",
+    copy: "Discover pieces that make every moment unforgettable.",
+    ctaLabel: "Explore gifting", ctaHref: "/gifting", image: "/media/editorial-gifting.jpg", active: true },
+  { id: "cmp_atelier", key: "atelier", eyebrow: "The Jewellery Atelier", title: "Beauty is in every detail.",
+    copy: "Explore the form, finish and fine details that make every piece distinctive.",
+    ctaLabel: "Discover the atelier", ctaHref: "/atelier", image: null, active: true },
+];
+
+const settings = [
+  { key: "store.name", value: "Asim Jewellery Studio" },
+  { key: "store.email", value: "studio@asimjewellery.com" },
+  { key: "store.phone", value: "" },
+  { key: "store.instagram", value: "https://www.instagram.com/asimsilverjewellery" },
+  { key: "store.currency", value: "PKR" },
+  { key: "store.freeShippingThreshold", value: "15000" },
+  { key: "store.shippingFlat", value: "350" },
+  { key: "store.city", value: "Lahore" },
+  { key: "store.country", value: "Pakistan" },
+];
+
+const admins = [
+  { id: "adm_owner", name: "Studio Admin", email: "admin@asimjewellery.com",
+    passwordHash: bcrypt.hashSync("AsimStudio2026!", 10), role: "ADMIN", createdAt: iso(now) },
+];
+
+const store = { admins, customers: [], categories, collections, products, reviews, orders: [], articles,
+  enquiries: [], subscribers: [], campaigns, faqs: faqs.map((f, i) => ({ id: `faq_${i + 1}`, ...f, position: i })), settings };
+
+mkdirSync("src/data", { recursive: true });
+writeFileSync("src/data/seed-store.json", JSON.stringify(store, null, 2));
+console.log("seed written:", products.length, "products,", categories.length, "categories,", collections.length, "collections");
