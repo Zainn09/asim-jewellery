@@ -21,7 +21,8 @@ const NOT_FOUND_HTML = `<!doctype html>
 <style>
   @font-face{font-family:"Cormorant Garamond Variable";font-style:normal;font-display:swap;font-weight:300 700;src:url("/fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2-variations")}
   @font-face{font-family:"Manrope Variable";font-style:normal;font-display:swap;font-weight:200 800;src:url("/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations")}
-  :root{--bg:#111;--ink:#f5f0e6;--muted:#a8a294;--accent:#d6b779;--line:rgba(245,240,230,.16)}
+  :root{--bg:#f5f0e6;--ink:#202020;--muted:#6b645a;--accent:#a78345;--line:rgba(32,32,32,.14);--btn-bg:#202020;--btn-ink:#f5f0e6}
+  html.dark{--bg:#111;--ink:#f5f0e6;--muted:#a8a294;--accent:#d6b779;--line:rgba(245,240,230,.16);--btn-bg:#f5f0e6;--btn-ink:#111}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);
     font-family:"Manrope Variable",system-ui,sans-serif;padding:24px;text-align:center;flex-direction:column;gap:0}
@@ -33,10 +34,20 @@ const NOT_FOUND_HTML = `<!doctype html>
   .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
   a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border:1px solid var(--line);
     color:var(--ink);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-  a.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  a.primary{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
   a.btn:hover{border-color:var(--accent);color:var(--accent)}
   a.primary:hover{background:var(--accent);border-color:var(--accent);color:#14110b}
 </style>
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("ajs.theme");
+      var system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      var theme = stored === "light" || stored === "dark" ? stored : stored === "system" ? system : system;
+      document.documentElement.classList.toggle("dark", theme === "dark");
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
   <svg class="mark" viewBox="0 0 520 520" fill="none" aria-hidden="true">
