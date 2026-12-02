@@ -1,22 +1,32 @@
 "use client";
 
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { Loader2, RotateCcw } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 const Scene = lazy(() => import("./atelier-scene"));
 
 export function AtelierViewer() {
   const [mounted, setMounted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
   if (!mounted) {
     return (
       <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden" style={{ background: "var(--surface)" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/media/product-ring.jpg"
+          src="/media/product-ring-840.webp"
           alt="A handcrafted silver ring with a pearl — a photographic reference for the 3D demonstration"
           className="size-full object-cover opacity-45"
+          width={840}
+          height={840}
           loading="lazy"
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
@@ -25,10 +35,12 @@ export function AtelierViewer() {
             Load the 3D demonstration ring and explore finishes and stones.
           </p>
           <button type="button" onClick={() => setMounted(true)} className="btn btn-solid btn-sm mt-1">
-            Open the atelier
+            {reducedMotion ? "Open the still atelier" : "Open the atelier"}
           </button>
           <p className="text-[0.62rem] leading-relaxed text-[var(--muted)]">
-            Loads a small 3D scene on demand — nothing loads until you ask.
+            {reducedMotion
+              ? "Your device asks for reduced motion — the scene opens without orbit animation."
+              : "Loads a small 3D scene on demand — nothing loads until you ask."}
           </p>
         </div>
       </div>
@@ -45,7 +57,7 @@ export function AtelierViewer() {
       }
     >
       <div className="relative">
-        <Scene />
+        <Scene reducedMotion={reducedMotion} />
         <button
           type="button"
           onClick={() => setMounted(false)}
@@ -60,4 +72,3 @@ export function AtelierViewer() {
   );
 }
 
-export { cn };

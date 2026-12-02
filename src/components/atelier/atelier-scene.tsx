@@ -16,13 +16,14 @@ const ENV_LABELS: Record<EnvironmentKey, string> = {
   daylight: "Daylight",
 };
 
-export default function Scene() {
+export default function Scene({ reducedMotion = false }: { reducedMotion?: boolean }) {
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme !== "light";
   const [finish, setFinish] = useState<MetalFinish>("silver");
   const [stone, setStone] = useState<StoneVariant>("smoky");
   const [env, setEnv] = useState<EnvironmentKey>("studio");
-  const [autoRotate, setAutoRotate] = useState(true);
+  // Visitors who asked for reduced motion get a still scene they can orbit by hand.
+  const [autoRotate, setAutoRotate] = useState(!reducedMotion);
   const [resetKey, setResetKey] = useState(0);
 
   const preset = env === "night" ? "night" : env === "daylight" ? "apartment" : "studio";
