@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { GoogleAnalytics, GoogleTagManager } from "@/components/analytics/google-tags";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
