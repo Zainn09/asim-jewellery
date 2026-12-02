@@ -110,7 +110,7 @@
       "position": 1,
       "featured": true,
       "editorial": true,
-      "description": "The pieces that define the studio — sculptural silver forms, restrained detailing, and a finish that feels handmade because it is.",
+      "description": "The pieces that define the studio \u2014 sculptural silver forms, restrained detailing, and a finish that feels handmade because it is.",
       "image": "/media/hero-model.webp",
       "heroImage": "/media/hero-atelier-1920.webp"
     },
@@ -136,7 +136,7 @@
       "position": 3,
       "featured": true,
       "editorial": true,
-      "description": "Understated bridal silver for the modern bride — heirloom intent, contemporary weight, and pieces made to be worn long after the day.",
+      "description": "Understated bridal silver for the modern bride \u2014 heirloom intent, contemporary weight, and pieces made to be worn long after the day.",
       "image": "/media/collection-bridal-1120.webp",
       "heroImage": "/media/collection-bridal-1120.webp"
     },
@@ -149,7 +149,7 @@
       "position": 4,
       "featured": true,
       "editorial": false,
-      "description": "Hand-set stones chosen for their particular character — smoky quartz, green onyx and moonstone, each set in a silver frame.",
+      "description": "Hand-set stones chosen for their particular character \u2014 smoky quartz, green onyx and moonstone, each set in a silver frame.",
       "image": "/media/collection-gemstone-1120.webp",
       "heroImage": "/media/collection-gemstone-1120.webp"
     },
@@ -233,14 +233,14 @@
         },
         {
           "id": "tide-ring-img-1",
-          "alt": "Tide Ring — detail of the pearl setting",
+          "alt": "Tide Ring \u2014 detail of the pearl setting",
           "url": "/media/product-ring-560.webp",
           "position": 1
         },
         {
           "id": "tide-ring-img-alt",
           "url": "/media/product-ring-560.webp",
-          "alt": "Tide Ring — detail of the pearl setting",
+          "alt": "Tide Ring \u2014 detail of the pearl setting",
           "position": 2
         }
       ],
@@ -257,7 +257,7 @@
       "dimensions": "Band 4 mm, tapering to 7 mm",
       "weight": "4.8 g",
       "age": 6,
-      "description": "A single freshwater pearl cradled in an organic silver cup — a ring that looks found rather than made, then quietly proves otherwise.",
+      "description": "A single freshwater pearl cradled in an organic silver cup \u2014 a ring that looks found rather than made, then quietly proves otherwise.",
       "care": "Remove before swimming or exercise. Polish gently with the studio cloth to restore lustre.",
       "createdAt": "2026-11-14T09:00:00.000Z",
       "updatedAt": "2026-11-20T09:00:00.000Z"
@@ -486,10 +486,10 @@
       "gemstone": "Rainbow Moonstone",
       "colour": "Silver / Pearl White",
       "occasion": "gift",
-      "dimensions": "Cabochon 12 × 16 mm; chain 45 cm",
+      "dimensions": "Cabochon 12 \u00d7 16 mm; chain 45 cm",
       "weight": "3.2 g",
       "age": 9,
-      "description": "A rose-cut moonstone set in a fine silver bezel — quiet colour that shifts as you move.",
+      "description": "A rose-cut moonstone set in a fine silver bezel \u2014 quiet colour that shifts as you move.",
       "care": "Moonstone is a softer stone; store separately from harder pieces.",
       "createdAt": "2026-11-11T09:00:00.000Z",
       "updatedAt": "2026-11-20T09:00:00.000Z"
@@ -550,7 +550,7 @@
       "dimensions": "Necklace 42 cm; earrings 24 mm",
       "weight": "18.6 g",
       "age": 70,
-      "description": "A restrained bridal pairing — a fine silver chain with a single pearl, and matching pearl drops.",
+      "description": "A restrained bridal pairing \u2014 a fine silver chain with a single pearl, and matching pearl drops.",
       "care": "Have the studio service the set before each season of wear.",
       "createdAt": "2026-09-11T09:00:00.000Z",
       "updatedAt": "2026-11-20T09:00:00.000Z"
@@ -573,28 +573,28 @@
           "id": "initial-disc-pendant-var-0",
           "price": null,
           "stock": 4,
-          "name": "A – F",
+          "name": "A \u2013 F",
           "group": "Initial"
         },
         {
           "id": "initial-disc-pendant-var-1",
           "price": null,
           "stock": 4,
-          "name": "G – M",
+          "name": "G \u2013 M",
           "group": "Initial"
         },
         {
           "id": "initial-disc-pendant-var-2",
           "price": null,
           "stock": 4,
-          "name": "N – S",
+          "name": "N \u2013 S",
           "group": "Initial"
         },
         {
           "id": "initial-disc-pendant-var-3",
           "price": null,
           "stock": 4,
-          "name": "T – Z",
+          "name": "T \u2013 Z",
           "group": "Initial"
         }
       ],
@@ -624,7 +624,7 @@
       "dimensions": "Disc 11 mm; chain 42 cm",
       "weight": "2.1 g",
       "age": 12,
-      "description": "A brushed silver disc hand-stamped with a single initial — add the name of a person, a place or a date.",
+      "description": "A brushed silver disc hand-stamped with a single initial \u2014 add the name of a person, a place or a date.",
       "care": "Engraved surfaces collect less polish; wipe with a dry cloth.",
       "createdAt": "2026-11-08T09:00:00.000Z",
       "updatedAt": "2026-11-20T09:00:00.000Z"
@@ -729,7 +729,7 @@
       "dimensions": "Set of three, 62 mm diameter",
       "weight": "14.2 g",
       "age": 90,
-      "description": "Three fine bangles with a softly irregular profile — worn together they sound almost like nothing at all.",
+      "description": "Three fine bangles with a softly irregular profile \u2014 worn together they sound almost like nothing at all.",
       "care": "Remove individually; the stack is lighter when the pieces stay separate.",
       "createdAt": "2026-08-22T09:00:00.000Z",
       "updatedAt": "2026-11-20T09:00:00.000Z"
@@ -794,10 +794,10 @@
       "gemstone": "Black Onyx",
       "colour": "Silver / Black",
       "occasion": "anniversary",
-      "dimensions": "Face 12 × 10 mm; band 3 mm",
+      "dimensions": "Face 12 \u00d7 10 mm; band 3 mm",
       "weight": "6.3 g",
       "age": 30,
-      "description": "A flat-cut onyx seated in a simple silver frame — the most architectural piece in the studio.",
+      "description": "A flat-cut onyx seated in a simple silver frame \u2014 the most architectural piece in the studio.",
       "care": "Onyx is durable but can chip; avoid knocks against hard edges.",
       "createdAt": "2026-10-21T09:00:00.000Z",
       "updatedAt": "2026-11-20T09:00:00.000Z"
@@ -836,7 +836,7 @@
       "dimensions": "18 cm adjustable; 1.8 mm profile",
       "weight": "3.4 g",
       "age": 2,
-      "description": "A single line of silver with a small continuous clasp — the piece to wear with a watch.",
+      "description": "A single line of silver with a small continuous clasp \u2014 the piece to wear with a watch.",
       "care": "Keep the clasp clean; a little warm water and a soft cloth is enough.",
       "createdAt": "2026-11-18T09:00:00.000Z",
       "updatedAt": "2026-11-20T09:00:00.000Z"
@@ -915,7 +915,7 @@
       "dimensions": "Drop 38 mm",
       "weight": "5.2 g (pair)",
       "age": 60,
-      "description": "A bridal drop finished in gold vermeil — warm next to ivory and rose tones.",
+      "description": "A bridal drop finished in gold vermeil \u2014 warm next to ivory and rose tones.",
       "care": "Vermeil wears with friction; store separately and avoid abrasive cloths.",
       "createdAt": "2026-09-21T09:00:00.000Z",
       "updatedAt": "2026-11-20T09:00:00.000Z"
@@ -937,7 +937,7 @@
       "productId": "prd_tide-ring",
       "author": "Amna K.",
       "rating": 5,
-      "body": "The finish feels genuinely handmade — small variations that I love.",
+      "body": "The finish feels genuinely handmade \u2014 small variations that I love.",
       "verified": true,
       "createdAt": "2026-10-20T09:00:00.000Z"
     },
@@ -998,14 +998,14 @@
       "readingTime": 5,
       "featured": true,
       "status": "PUBLISHED",
-      "excerpt": "Three lengths, two textures and one rule about clasps — a studio guide to building a layered neckline that works with what you already own.",
+      "excerpt": "Three lengths, two textures and one rule about clasps \u2014 a studio guide to building a layered neckline that works with what you already own.",
       "image": "/media/product-necklace.jpg",
       "imageAlt": "Layered silver necklaces on ivory linen",
       "seoTitle": "How to layer silver necklaces | Asim Jewellery Studio",
-      "seoDescription": "A studio guide to layering silver necklaces — chain lengths, textures and the small details that stop a necklace stack from tangling.",
+      "seoDescription": "A studio guide to layering silver necklaces \u2014 chain lengths, textures and the small details that stop a necklace stack from tangling.",
       "publishedAt": "2026-11-11T09:00:00.000Z",
       "updatedAt": "2026-11-11T09:00:00.000Z",
-      "content": "## Start with three lengths\n\nA layered neckline reads best when the chains sit at clearly different points: a short 40–42 cm piece near the collarbone, a 46 cm chain below it, and a 50–55 cm pendant as the lowest note.\n\n## Mix texture, not colour\n\nKeep every layer in the same metal, and vary the texture instead — a fine cable chain, a slightly heavier curb, and one pendant. The eye reads the difference as depth.\n\n## The clasp rule\n\nTurn every clasp to the back of the neck as you fasten. It sounds obvious; it is the single most common reason a stack tangles by evening.\n\n## Give the layers somewhere to sit\n\nA pendant needs space around it. If your longest chain carries a stone, keep the layer above it plain."
+      "content": "## Start with three lengths\n\nA layered neckline reads best when the chains sit at clearly different points: a short 40\u201342 cm piece near the collarbone, a 46 cm chain below it, and a 50\u201355 cm pendant as the lowest note.\n\n## Mix texture, not colour\n\nKeep every layer in the same metal, and vary the texture instead \u2014 a fine cable chain, a slightly heavier curb, and one pendant. The eye reads the difference as depth.\n\n## The clasp rule\n\nTurn every clasp to the back of the neck as you fasten. It sounds obvious; it is the single most common reason a stack tangles by evening.\n\n## Give the layers somewhere to sit\n\nA pendant needs space around it. If your longest chain carries a stone, keep the layer above it plain."
     },
     {
       "id": "art_2",
@@ -1022,7 +1022,7 @@
       "seoDescription": "What causes silver tarnish, how to clean it safely at home, and when a piece should come back to the studio for servicing.",
       "publishedAt": "2026-10-23T09:00:00.000Z",
       "updatedAt": "2026-10-23T09:00:00.000Z",
-      "content": "## Tarnish is chemistry, not neglect\n\nSilver reacts with sulphur in air, wool and some cosmetics. A slightly warm, dry cloth removes most surface tarnish; abrasive polishes remove silver along with it, which is why they should be a last resort.\n\n## The everyday routine\n\nWear your silver often — the oils on skin slow tarnish. Store pieces dry, in the pouch or box they arrived in, away from direct light.\n\n## When to ask us\n\nIf a clasp feels loose, a stone moves in its setting, or an engraving has worn, send it back. Most servicing is done at the bench in a few days."
+      "content": "## Tarnish is chemistry, not neglect\n\nSilver reacts with sulphur in air, wool and some cosmetics. A slightly warm, dry cloth removes most surface tarnish; abrasive polishes remove silver along with it, which is why they should be a last resort.\n\n## The everyday routine\n\nWear your silver often \u2014 the oils on skin slow tarnish. Store pieces dry, in the pouch or box they arrived in, away from direct light.\n\n## When to ask us\n\nIf a clasp feels loose, a stone moves in its setting, or an engraving has worn, send it back. Most servicing is done at the bench in a few days."
     },
     {
       "id": "art_3",
@@ -1036,7 +1036,7 @@
       "image": "/media/product-necklace.jpg",
       "imageAlt": "Bridal pearl necklace and earrings",
       "seoTitle": "Choosing bridal jewellery you will wear again",
-      "seoDescription": "How to choose bridal silver jewellery that works after the wedding day — weight, length and the pieces worth remembering.",
+      "seoDescription": "How to choose bridal silver jewellery that works after the wedding day \u2014 weight, length and the pieces worth remembering.",
       "publishedAt": "2026-09-29T09:00:00.000Z",
       "updatedAt": "2026-09-29T09:00:00.000Z",
       "content": "## Weight is a promise\n\nA necklace worn for fourteen hours should feel like almost nothing at the end of the evening. Ask about the weight before the design.\n\n## Length decides everything\n\nA neckline that sits at the collarbone is the most versatile thing you can own. Necklaces designed for a specific neckline are wonderful on the day and difficult afterwards.\n\n## Buy for the second occasion\n\nThe piece worth buying is the one that works for the next ten anniversaries, not only for the photographs."
@@ -1050,7 +1050,7 @@
       "key": "hero",
       "eyebrow": "The Studio, 2026",
       "title": "An expression of elegance. A piece of your story.",
-      "copy": "Jewellery created to celebrate individuality, meaningful moments and timeless beauty.",
+      "copy": "Discover jewellery created to celebrate individuality, meaningful moments, and timeless beauty.",
       "ctaLabel": "Explore collections",
       "ctaHref": "/collections",
       "image": "/media/hero-atelier.jpg",
@@ -1084,7 +1084,7 @@
       "id": "faq_1",
       "group": "Orders",
       "question": "How long does delivery take?",
-      "answer": "In-stock pieces are dispatched within 2 working days and usually arrive within 3–5 working days across Pakistan. Made-to-order and engraved pieces need 7–10 working days at the bench before dispatch.",
+      "answer": "In-stock pieces are dispatched within 2 working days and usually arrive within 3\u20135 working days across Pakistan. Made-to-order and engraved pieces need 7\u201310 working days at the bench before dispatch.",
       "position": 0
     },
     {

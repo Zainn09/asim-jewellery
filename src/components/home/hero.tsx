@@ -92,7 +92,7 @@ export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: s
             style={{ animationDelay: "320ms" }}
           >
             {campaign?.copy ??
-              "Jewellery created to celebrate individuality, meaningful moments and timeless beauty."}
+              "Discover jewellery created to celebrate individuality, meaningful moments, and timeless beauty."}
           </p>
 
           <div className="mt-9 flex flex-col gap-3 animate-fade-up sm:flex-row sm:items-center" style={{ animationDelay: "440ms" }}>

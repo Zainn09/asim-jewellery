@@ -37,7 +37,7 @@ export default async function ContactPage({
           <div>
             <p className="eyebrow mb-4 text-[var(--accent)]">Contact & support</p>
             <h1 className="display-xl max-w-[14ch]">
-              We’d love to
+              We'd love to
               <span className="italic-accent text-[var(--accent)]"> hear from you.</span>
             </h1>
             <p className="lede mt-4">

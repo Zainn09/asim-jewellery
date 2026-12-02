@@ -260,7 +260,7 @@ const faqs = [
 
 const campaigns = [
   { id: "cmp_hero", key: "hero", eyebrow: "The Studio, 2026", title: "An expression of elegance. A piece of your story.",
-    copy: "Jewellery created to celebrate individuality, meaningful moments and timeless beauty.",
+    copy: "Discover jewellery created to celebrate individuality, meaningful moments, and timeless beauty.",
     ctaLabel: "Explore collections", ctaHref: "/collections", image: "/media/hero-atelier.jpg", active: true },
   { id: "cmp_gifting", key: "gifting", eyebrow: "The Art of Giving", title: "The art of giving",
     copy: "Discover pieces that make every moment unforgettable.",
