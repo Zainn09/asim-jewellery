@@ -271,14 +271,44 @@ dependency of this build.
 
 ## Verification performed
 
-- Production build (`npm run build`) compiles clean.
-- All 22 storefront routes return 200; 19 referenced assets and 47 internal links resolve.
-- Every `<img>` carries `alt`; no missing local assets across the audited pages.
-- Admin: wrong password → 401, unauthenticated `/admin` → 307 to login, session → dashboard,
-  logout → redirect.
-- Order API re-prices from the catalogue, creates the order and decrements stock.
-- Newsletter and enquiry endpoints write to the store (duplicate-aware).
-- Retired product/collection/article/page slugs → real 404 with `noindex`.
+Checked against a running server with scripted HTTP assertions (no browser was available
+in the build environment, so anything visual is confirmed by inspecting rendered markup).
+
+**Routes and content**
+- Production build (`npm run build`) compiles clean, including `/account/*` and the proxy.
+- 26 public routes return 200; 18 referenced assets and 50 internal links resolve; every
+  `<img>` carries `alt`.
+- Every required section headline and line of approved copy is present in the rendered
+  homepage, contact page and footer.
+
+**Commerce**
+- Filters resolve against real catalogue values (category, collection, material, gemstone,
+  colour, occasion, badge, availability, price, search) and count correctly.
+- The order endpoint re-prices every line from the store, ignores client-supplied totals,
+  decrements stock, decrements the matching variant, and returns 409 when asked for more
+  than is on the shelf (`Only 3 of Kiln Cuff remain`).
+- Free shipping applies at the configured threshold; unknown product ids are refused.
+- Checkout renders no card fields at all.
+
+**Accounts**
+- Registration creates a bcrypt-hashed customer and a signed `ajs_customer` cookie.
+- Wrong password issues no session and shows a message; correct password signs in.
+- Duplicate registration is refused; address add/edit/default/remove all persist and render;
+  invalid addresses return a message; sign-out clears the cookie and returns the signed-out
+  hub.
+- Delivery fields prefill from a saved address at checkout.
+
+**Console**
+- Wrong password → 401, unauthenticated `/admin*` → 307 to login, session → dashboard,
+  logout → redirect. All 13 console screens return 200 with a session.
+- A real product toggle was driven through the rendered form: the piece left `/shop` and
+  its PDP began returning 404.
+
+**SEO**
+- Unique titles and descriptions plus per-page canonicals; `JewelryStore`, `Product`,
+  `Article` and `FAQPage` JSON-LD all validate; sitemap and robots.txt behave.
+- Retired product/collection/article/page slugs return a real 404 status with `noindex` and
+  the branded document, not a soft 200.
 
 ## Licence
 
