@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Circle,
@@ -50,6 +51,13 @@ export function MegaMenu({ variant, collections = [] }: MegaMenuProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
+  const pathname = usePathname();
+
+  // Following a link inside the panel should dismiss it rather than leaving it
+  // hanging over the page the shopper just navigated to.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   const clearTimer = () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
