@@ -203,6 +203,31 @@ add a card form to this storefront.
 
 ---
 
+## Analytics and search verification
+
+Three independent things, each optional and each silent when unconfigured:
+
+| Piece | Where it comes from | Renders |
+|---|---|---|
+| Vercel Web Analytics | `<Analytics />` in `src/app/layout.tsx` | `/_vercel/insights/script.js`, client-side |
+| Vercel Speed Insights | `<SpeedInsights />` in the same file | `/_vercel/speed-insights/script.js`, client-side |
+| Google Tag Manager | `NEXT_PUBLIC_GTM_ID` | `gtm.js?id=…` plus the noscript iframe, server-side |
+| Google Analytics 4 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | `gtag.js`, server-side |
+| Search Console | `GOOGLE_SITE_VERIFICATION` | `<meta name="google-site-verification">` |
+
+**Two things that catch people out**
+
+1. **Tag Manager is not Analytics.** Setting `GTM-W3ZHK8ZM` only loads the container; the
+   GA4 tag still has to be *published* inside Tag Manager (or set
+   `NEXT_PUBLIC_GA_MEASUREMENT_ID`). If you use both, you will double-count pageviews — pick one.
+2. **The Vercel tags attach in the browser, not in the HTML.** View source will never show
+   them; check the Network tab for the `_vercel` requests, and check they are switched on in
+   the Vercel dashboard (Project → Analytics / Speed Insights → Enable). "Displays in the
+   dashboard" and "serves a script" are separate switches.
+
+`NEXT_PUBLIC_*` values are inlined at build time, so changing them requires a redeploy.
+`GOOGLE_SITE_VERIFICATION` is read at render time.
+
 ## Design system
 
 - **Type** — Cormorant Garamond (display) and Manrope (interface), self-hosted as latin WOFF2

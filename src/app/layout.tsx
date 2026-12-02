@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -39,6 +42,10 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
+  verification: {
+    // Set GOOGLE_SITE_VERIFICATION in Vercel → Settings → Environment Variables.
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+  },
 };
 
 export const viewport: Viewport = {
@@ -62,6 +69,11 @@ const themeBootstrap = `
   } catch (e) {}
 })();
 `;
+
+// Google tags only mount from the IDs in the environment, so local development
+// and preview deploys never pollute the live property's numbers.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -91,6 +103,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>{children}</Providers>
+        <Analytics />
+        <SpeedInsights />
+        {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
+        {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
       </body>
     </html>
   );
