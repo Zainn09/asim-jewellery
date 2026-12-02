@@ -260,7 +260,7 @@ src/
     auth/              signed session, login/logout actions
     admin/             server actions for console CRUD
 prisma/schema.prisma   reference schema (see note below)
-scripts/               db tooling, seed generator, media pipeline, screenshots
+scripts/               db tooling and the seed generator
 ```
 
 **A note on `prisma/schema.prisma`** — it documents the intended relational model
