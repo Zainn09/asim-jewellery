@@ -47,6 +47,8 @@ export async function POST(request: Request) {
 
   // Re-price every line from the catalogue.
   const items: OrderItem[] = [];
+  // Tracks what this order has already claimed so two lines cannot oversell one product.
+  const heldQuantities = new Map<string, number>();
   for (const line of parsed.data.items) {
     const product = store.products.find((item) => item.id === line.productId && item.status === "PUBLISHED");
     if (!product) {
@@ -62,6 +64,24 @@ export async function POST(request: Request) {
           .map((item) => item.name)
           .join(" · ")
       : undefined;
+    // Never sell more than the shelf holds. Quantity is capped by the variant when
+    // one is chosen, otherwise by the product's own stock.
+    const available = variant ? variant.stock : product.stock;
+    const held = heldQuantities.get(product.id) ?? 0;
+    if (available - held < line.quantity) {
+      return NextResponse.json(
+        {
+          error:
+            available - held <= 0
+              ? `${product.name} has just sold out.`
+              : `Only ${available - held} of ${product.name} remain${available - held === 1 ? "s" : ""}.`,
+          productId: product.id,
+        },
+        { status: 409 },
+      );
+    }
+    heldQuantities.set(product.id, held + line.quantity);
+
     items.push({
       id: newId("oi"),
       productId: product.id,
@@ -109,6 +129,13 @@ export async function POST(request: Request) {
       if (!product) continue;
       product.stock = Math.max(0, product.stock - item.quantity);
       product.salesCount += item.quantity;
+      if (item.variant) {
+        for (const variant of product.variants) {
+          if (item.variant.split(" · ").includes(variant.name)) {
+            variant.stock = Math.max(0, variant.stock - item.quantity);
+          }
+        }
+      }
       product.updatedAt = now;
     }
   });
