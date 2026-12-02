@@ -88,6 +88,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* overflow guard on the root, not on <body>: an overflow container on body
+     breaks position:sticky for the header in WebKit browsers */
+  overflow-x: clip;
 }
 
 body {
@@ -97,7 +100,6 @@ body {
   font-feature-settings: "ss01", "kern";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
   transition: background-color 480ms var(--ease-lux), color 480ms var(--ease-lux);
 }
 
