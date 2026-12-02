@@ -195,10 +195,11 @@ every existing session.
 | `CHECKOUT_MODE` | `manual` (default) — records orders and takes payment on delivery or by invoice |
 | `STUDIO_EMAIL`, `STUDIO_PHONE` | Optional contact overrides |
 
-**Payment:** the storefront never collects card details. With `CHECKOUT_MODE=manual` an
-order is recorded, stock is decremented, and the studio confirms by hand. To take cards,
-integration points are documented in `src/app/api/orders/route.ts`; add your provider's
-hosted-checkout redirect rather than a card form.
+**Payment:** the storefront never collects card details. `manual` is the only implemented
+mode — an order is recorded, stock is reserved, and the studio confirms by hand. To take
+cards later, connect a hosted checkout (Stripe Checkout, PayFast, Safepay) where the order
+is created in `src/app/api/orders/route.ts` and redirect the browser to the provider. Do not
+add a card form to this storefront.
 
 ---
 
