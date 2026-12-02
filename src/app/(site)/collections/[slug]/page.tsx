@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const store = await loadStore();
   const collection = store.collections.find((item) => item.slug === slug);
-  if (!collection) return { title: "Collection not found" };
+  if (!collection) notFound();
 
   return {
     title: `${collection.name} — ${collection.tagline ?? "Collection"}`,

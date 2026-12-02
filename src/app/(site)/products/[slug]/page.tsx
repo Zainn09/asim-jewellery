@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const store = await loadStore();
   const product = findProduct(store, slug);
-  if (!product) return { title: "Piece not found" };
+  // Throwing here (not just in the page) keeps the HTTP status at 404.
+  if (!product) notFound();
 
   const description = product.description.slice(0, 155);
   return {
