@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, ChevronLeft, Loader2, Lock } from "lucide-react";
 import { useCart, useUI } from "@/components/providers";
 import { formatPrice } from "@/lib/utils";
+import type { CustomerAddress } from "@/lib/store-types";
+import { AddressPicker } from "./address-picker";
 
 /**
  * Checkout collects delivery details and creates a real order in the store.
@@ -30,6 +32,34 @@ export default function CheckoutPage() {
     notes: "",
     paymentMethod: "COD" as "COD" | "MANUAL",
   });
+
+  // Signed-in shoppers can start from a saved address instead of retyping it.
+  const [savedAddresses, setSavedAddresses] = useState<CustomerAddress[]>([]);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/account/addresses")
+      .then((response) => (response.ok ? response.json() : { addresses: [] }))
+      .then((data: { addresses?: CustomerAddress[] }) => {
+        if (active) setSavedAddresses(data.addresses ?? []);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const useSavedAddress = (address: CustomerAddress) => {
+    setForm((current) => ({
+      ...current,
+      customerName: address.name,
+      phone: address.phone ?? current.phone,
+      address: [address.line1, address.line2].filter(Boolean).join(", "),
+      city: address.city,
+      postalCode: address.postalCode ?? "",
+      country: address.country,
+    }));
+    setFieldError(null);
+  };
 
   const update = (key: keyof typeof form, value: string) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -104,7 +134,9 @@ export default function CheckoutPage() {
           <p className="eyebrow mb-3 text-[var(--accent)]">Checkout</p>
           <h1 className="display-xl mb-8">Delivery details</h1>
 
-          <fieldset className="space-y-4">
+          <AddressPicker addresses={savedAddresses} onPick={useSavedAddress} />
+
+          <fieldset className={`space-y-4 ${savedAddresses.length ? "mt-6" : ""}`}>
             <legend className="sr-only">Contact and delivery</legend>
             <div>
               <label htmlFor="customerName" className="field-label">
