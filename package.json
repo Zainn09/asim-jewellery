@@ -7,10 +7,16 @@
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
-    "db:push": "prisma db push",
-    "db:seed": "tsx prisma/seed.ts",
-    "db:setup": "prisma db push && tsx prisma/seed.ts",
-    "postinstall": "prisma generate"
+    "lint": "next lint",
+    "db:init": "node scripts/db.mjs init",
+    "db:seed": "node scripts/db.mjs seed",
+    "db:reset": "node scripts/db.mjs reset",
+    "db:export": "node scripts/db.mjs export",
+    "db:status": "node scripts/db.mjs status",
+    "db:add-admin": "node scripts/db.mjs admin",
+    "db:reset-admin": "node scripts/db.mjs admin",
+    "media:sync": "node scripts/sync-media.mjs",
+    "seed:generate": "node scripts/generate-seed.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
