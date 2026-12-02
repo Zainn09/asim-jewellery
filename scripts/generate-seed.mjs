@@ -54,7 +54,7 @@ const p = (o) => ({
   updatedAt: now.toISOString(),
 });
 
-const ring = { url: "/media/product-ring.jpg", alt: "Handmade silver ring with a single freshwater pearl, shot on stone" };
+const ring = { url: "/media/product-ring-840.webp", alt: "Handmade silver ring with a single freshwater pearl, shot on stone" };
 
 const products = [
   p({
@@ -67,7 +67,7 @@ const products = [
     description: "A single freshwater pearl cradled in an organic silver cup — a ring that looks found rather than made, then quietly proves otherwise.",
     story: "The band is carved in wax, cast once, then refined by hand so the surface keeps the softness of the original gesture.",
     care: "Remove before swimming or exercise. Polish gently with the studio cloth to restore lustre.",
-    images: [ring, { url: "/media/product-ring.jpg", alt: "Tide Ring seen from the side" }],
+    images: [ring, { url: "/media/product-ring-560.webp", alt: "Tide Ring — detail of the pearl setting" }],
     variants: [
       { name: "Size 12", group: "Size" }, { name: "Size 14", group: "Size" },
       { name: "Size 16", group: "Size" }, { name: "Size 18", group: "Size" },
@@ -269,6 +269,58 @@ const campaigns = [
     copy: "Explore the form, finish and fine details that make every piece distinctive.",
     ctaLabel: "Discover the atelier", ctaHref: "/atelier", image: null, active: true },
 ];
+
+// Photography slots — every collection carries a real image, and pieces with a
+// second angle get one so the product card can cross-fade on hover.
+const COLLECTION_IMAGES = {
+  bridal: ["/media/collection-bridal-1120.webp", "/media/collection-bridal-1120.webp"],
+  gemstone: ["/media/collection-gemstone-1120.webp", "/media/collection-gemstone-1120.webp"],
+  signature: ["/media/hero-model.webp", "/media/hero-atelier-1920.webp"],
+  "everyday-elegance": ["/media/product-necklace-840.webp", "/media/hero-model.webp"],
+  personalised: ["/media/product-ring-840.webp", null],
+  "limited-edition": ["/media/product-earrings-840.webp", null],
+};
+
+for (const collection of collections) {
+  const slot = COLLECTION_IMAGES[collection.slug];
+  if (!slot) continue;
+  collection.image = slot[0];
+  if (slot[1]) collection.heroImage = slot[1];
+}
+
+const SECOND_ANGLE = {
+  prd_tide_ring: "/media/product-ring-560.webp",
+};
+
+products.forEach((product) => {
+  const angle = {
+    "tide-ring": ["/media/product-ring-560.webp", "Tide Ring — detail of the pearl setting"],
+    "horizon-teardrop-necklace": ["/media/hero-model.webp", "The teardrop chain worn at the collarbone"],
+    "meridian-hammered-hoops": ["/media/product-earrings-560.webp", "Hammered surface detail"],
+    "kiln-cuff": ["/media/product-bracelet-560.webp", "The cuff shown open"],
+    "moonstone-pendant": ["/media/collection-gemstone-1120.webp", "Moonstone beside the studio's stone selection"],
+    "vow-bridal-set": ["/media/collection-bridal-1120.webp", "The set on ivory silk"],
+    "initial-disc-pendant": ["/media/product-necklace-560.webp", "The disc pendant beside its chain"],
+    "arch-statement-earrings": ["/media/product-earrings-840.webp", "Both arches, seen together"],
+    "quiet-bangle-stack": ["/media/product-bracelet-840.webp", "The bangles stacked"],
+    "onyx-signet-ring": ["/media/product-ring-840.webp", "The onyx set flat in its bezel"],
+  }[product.slug];
+  const primaryMap = {
+    "/media/product-ring.jpg": "/media/product-ring-840.webp",
+    "/media/product-necklace.jpg": "/media/product-necklace-840.webp",
+    "/media/product-earrings.jpg": "/media/product-earrings-840.webp",
+    "/media/product-bracelet.jpg": "/media/product-bracelet-840.webp",
+  };
+  product.images = product.images.map((image) => ({ ...image, url: primaryMap[image.url] ?? image.url }));
+  if (angle) {
+    product.images.push({
+      id: `${product.slug}-img-alt`,
+      url: angle[0],
+      alt: angle[1],
+      position: product.images.length,
+    });
+  }
+});
 
 const settings = [
   { key: "store.name", value: "Asim Jewellery Studio" },
