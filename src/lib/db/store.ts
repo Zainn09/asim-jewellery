@@ -234,20 +234,33 @@ function normalize(raw: Partial<StoreShape>): StoreShape {
 
 let driver: Driver | null = null;
 
+/**
+ * Driver resolution order:
+ *   1. DB_DRIVER, when set explicitly — always wins.
+ *   2. file — the safe default, so a fresh clone boots with no setup.
+ *   3. A connection string alone never overrides the default; opt in with
+ *      DB_DRIVER=pg or DB_DRIVER=mongo (see README → Database setup).
+ */
 export function getDriver(): Driver {
   if (driver) return driver;
-  const requested = (process.env.DB_DRIVER || "").toLowerCase();
+  const requested = (process.env.DB_DRIVER || "").toLowerCase().trim();
   if (requested === "pg" || requested === "postgres" || requested === "postgresql") {
     driver = new PgDriver();
   } else if (requested === "mongo" || requested === "mongodb") {
     driver = new MongoDriver();
-  } else if (requested === "file") {
-    driver = new FileDriver();
   } else {
-    // Auto-detect from the connection strings that are present.
-    if (process.env.MONGODB_URI) driver = new MongoDriver();
-    else if (process.env.DATABASE_URL) driver = new PgDriver();
-    else driver = new FileDriver();
+    driver = new FileDriver();
   }
   return driver;
+}
+
+/** Surfaced by /api/health and the store console so misconfiguration is obvious. */
+export function describeDriverError(error: unknown, kind: Driver["kind"]) {
+  const hint =
+    kind === "pg"
+      ? "Check DATABASE_URL and that PostgreSQL is running, then run `npm run db:init`."
+      : kind === "mongo"
+        ? "Check MONGODB_URI / MONGODB_DB and that mongod is running, then run `npm run db:init`."
+        : "Check that the data directory is writable.";
+  return `Could not reach the ${kind} store. ${hint}\n\n${(error as Error)?.message ?? error}`;
 }

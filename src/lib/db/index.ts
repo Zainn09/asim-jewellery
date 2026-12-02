@@ -24,7 +24,14 @@ let memo: { data: StoreShape; at: number } | null = null;
 
 export async function readStore(): Promise<StoreShape> {
   if (memo && Date.now() - memo.at < TTL_MS) return memo.data;
-  const data = await DRIVER().load();
+  const driver = DRIVER();
+  let data: StoreShape;
+  try {
+    data = await driver.load();
+  } catch (error) {
+    const { describeDriverError } = await import("./store");
+    throw new Error(describeDriverError(error, driver.kind));
+  }
   memo = { data, at: Date.now() };
   return data;
 }
