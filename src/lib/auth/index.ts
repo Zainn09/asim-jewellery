@@ -8,10 +8,12 @@
 
 import { cookies } from "next/headers";
 import { loadStore } from "@/lib/db";
-import type { AdminUser } from "@/lib/store-types";
+import type { AdminUser, Customer } from "@/lib/store-types";
 
 export const SESSION_COOKIE = "ajs_session";
+export const CUSTOMER_COOKIE = "ajs_customer";
 const SESSION_DAYS = 7;
+const CUSTOMER_DAYS = 30;
 
 const encoder = new TextEncoder();
 
@@ -52,6 +54,26 @@ export interface SessionPayload {
   exp: number;
 }
 
+export interface CustomerPayload {
+  sub: string;
+  email: string;
+  kind: "customer";
+  exp: number;
+}
+
+async function setSignedCookie(name: string, payload: object, days: number) {
+  const body = toBase64Url(encoder.encode(JSON.stringify(payload)));
+  const signature = await sign(body);
+  const jar = await cookies();
+  jar.set(name, `${body}.${signature}`, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: days * 86400,
+  });
+}
+
 export async function createSession(user: AdminUser) {
   const payload: SessionPayload = {
     sub: user.id,
@@ -59,16 +81,22 @@ export async function createSession(user: AdminUser) {
     role: user.role,
     exp: Date.now() + SESSION_DAYS * 864e5,
   };
-  const body = toBase64Url(encoder.encode(JSON.stringify(payload)));
-  const signature = await sign(body);
+  await setSignedCookie(SESSION_COOKIE, payload, SESSION_DAYS);
+}
+
+export async function createCustomerSession(customer: Customer) {
+  const payload: CustomerPayload = {
+    sub: customer.id,
+    email: customer.email,
+    kind: "customer",
+    exp: Date.now() + CUSTOMER_DAYS * 864e5,
+  };
+  await setSignedCookie(CUSTOMER_COOKIE, payload, CUSTOMER_DAYS);
+}
+
+export async function destroyCustomerSession() {
   const jar = await cookies();
-  jar.set(SESSION_COOKIE, `${body}.${signature}`, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: SESSION_DAYS * 86400,
-  });
+  jar.delete(CUSTOMER_COOKIE);
 }
 
 export async function destroySession() {
@@ -76,19 +104,21 @@ export async function destroySession() {
   jar.delete(SESSION_COOKIE);
 }
 
-async function verify(token: string): Promise<SessionPayload | null> {
+async function verifyRaw<T extends { exp: number }>(token: string): Promise<T | null> {
   const [body, signature] = token.split(".");
   if (!body || !signature) return null;
   const expected = await sign(body);
   if (expected !== signature) return null;
   try {
-    const payload = JSON.parse(new TextDecoder().decode(fromBase64Url(body))) as SessionPayload;
+    const payload = JSON.parse(new TextDecoder().decode(fromBase64Url(body))) as T;
     if (!payload.exp || payload.exp < Date.now()) return null;
     return payload;
   } catch {
     return null;
   }
 }
+
+const verify = (token: string) => verifyRaw<SessionPayload>(token);
 
 /** Read the signed session, then confirm the admin still exists in the store. */
 export async function getSession(): Promise<{ admin: AdminUser; payload: SessionPayload } | null> {
@@ -101,6 +131,17 @@ export async function getSession(): Promise<{ admin: AdminUser; payload: Session
   const admin = store.admins.find((user) => user.id === payload.sub);
   if (!admin) return null;
   return { admin, payload };
+}
+
+/** Read the signed customer session, then confirm the customer still exists. */
+export async function getCustomer(): Promise<Customer | null> {
+  const jar = await cookies();
+  const token = jar.get(CUSTOMER_COOKIE)?.value;
+  if (!token) return null;
+  const payload = await verifyRaw<CustomerPayload>(token);
+  if (!payload || payload.kind !== "customer") return null;
+  const store = await loadStore();
+  return store.customers.find((customer) => customer.id === payload.sub) ?? null;
 }
 
 export async function requireSession() {

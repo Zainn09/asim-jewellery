@@ -17,12 +17,29 @@ export interface AdminUser {
   createdAt: string;
 }
 
+export interface CustomerAddress {
+  id: ID;
+  label: string;
+  name: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  region?: string;
+  postalCode?: string;
+  country: string;
+  phone?: string;
+  isDefault?: boolean;
+}
+
 export interface Customer {
   id: ID;
   name: string;
   email: string;
+  phone?: string;
   passwordHash: string;
+  addresses: CustomerAddress[];
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface Category {
