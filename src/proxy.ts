@@ -57,6 +57,14 @@ const NOT_FOUND_HTML = `<!doctype html>
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // /products on its own is easy to type by hand or to trim from a link, and
+  // there is no index page for it — the shop is the equivalent listing.
+  // Collections and Journal do have their own index pages, so they are left alone.
+  if (/^\/products\/?$/.test(pathname)) {
+    return NextResponse.redirect(new URL("/shop", request.url), 308);
+  }
+
   const match = pathname.match(/^\/(products|collections|journal|pages)\/([^/]+)\/?$/);
   if (!match) return NextResponse.next();
 
