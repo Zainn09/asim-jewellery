@@ -289,10 +289,72 @@ Three independent things, each optional and each silent when unconfigured:
 `NEXT_PUBLIC_*` values are inlined at build time, so changing them requires a redeploy.
 `GOOGLE_SITE_VERIFICATION` is read at render time.
 
+## Currency and language
+
+The store trades in **Omani rials** and speaks **Arabic and English**.
+
+### Money
+
+Prices are stored as whole **baisa** — 1 rial is 1000 baisa, so `13500` is
+`13.500 OMR`. Integers keep cart arithmetic exact; a rial is the one currency
+where rounding to whole numbers would visibly lose money.
+
+Formatting lives in `src/lib/currency.ts` and always prints three decimals.
+`formatPrice(baisa, locale)` takes the active language, so Arabic shows
+Arabic-Indic digits (`‏٢٠٫٠٠٠ ر.ع.‏`) while English shows `20.000 OMR`.
+
+The launch catalogue was originally priced in rupees. It was converted once by
+`scripts/convert-currency.mjs`, which applies a rate and rounds to a figure a
+jeweller would actually print rather than leaving 11.937 on a label:
+
+```
+node scripts/convert-currency.mjs data/store.json
+```
+
+Safe to re-run: it stamps the file `"currency": "OMR"` and refuses to convert
+twice. Change the rate at the top of the script and re-run on a fresh export to
+re-price. Delivery is 500 baisa flat, free above 20.000 OMR.
+
+### Language
+
+`en` and `ar` are both first-class. Arabic renders right-to-left with its own
+typefaces — **Amiri** for display, **Noto Sans Arabic** for interface — both
+self-hosted and subset by `unicode-range`, so an English visitor never
+downloads either.
+
+Resolution order, per request, in `src/lib/i18n/locale.ts`:
+
+1. the `ajs.locale` cookie, set when someone uses the switcher (one year)
+2. the browser's `Accept-Language` — an Arabic-language visitor to an Omani
+   shop should not have to hunt for a toggle
+3. English
+
+There is deliberately **no `/ar/` path prefix**. For a thirteen-piece catalogue
+that would double the sitemap and split SEO across two near-identical trees.
+URLs stay canonical and the language lives in `<html lang>` and `<html dir>`.
+
+Copy lives in `src/lib/i18n/messages.ts`. The Arabic object is typed against the
+English one, so adding a string and forgetting to translate it fails the build
+instead of rendering a blank space.
+
+```
+const { t, price, locale } = useI18n();        // client components
+const { t, price, locale } = await getI18n();  // server components
+```
+
+Catalogue content — product names, collection names, journal articles — is
+database content and stays in English. Banner copy can be translated per slot
+in **Console → Content**; an empty Arabic field falls back to the English.
+
+Two things are stripped under `dir="rtl"` and should stay that way:
+`letter-spacing` (it physically breaks the joins between Arabic letters) and
+italic serif accents (Arabic is never italicised).
+
 ## Design system
 
-- **Type** — Cormorant Garamond (display) and Manrope (interface), self-hosted as latin WOFF2
-  subsets. No external font CDN, no layout shift.
+- **Type** — Cormorant Garamond (display) and Manrope (interface) for Latin; Amiri and Noto
+  Sans Arabic for Arabic, all self-hosted as WOFF2 subsets. No external font CDN, no layout
+  shift, and a visitor only downloads the script their language needs.
 - **Colour** — two expressions of one house. Dark: obsidian `#111111`, champagne `#d6b779`,
   warm ivory `#f5f0e6`. Light: warm ivory `#f5f0e6`, antique gold `#a78345`, charcoal `#202020`.
   Collection palettes (burgundy/rose gold/pearl, emerald/gold/ivory) are defined for future
