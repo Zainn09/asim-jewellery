@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { useUI } from "@/components/providers";
-import { cn, formatPrice } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 
 interface SearchHit {
   type: "product" | "collection" | "category";
@@ -24,6 +25,7 @@ const SUGGESTIONS = ["rings", "silver chain", "bridal", "pearl", "gift", "person
  */
 export function SearchOverlay() {
   const { searchOpen, setSearchOpen } = useUI();
+  const { price: money, t } = useI18n();
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [loading, setLoading] = useState(false);
@@ -201,7 +203,7 @@ export function SearchOverlay() {
                           <span className="block text-[0.7rem] text-[var(--muted)]">{hit.subtitle}</span>
                         </span>
                         {hit.price != null && (
-                          <span className="text-[0.76rem] font-semibold">{formatPrice(hit.price)}</span>
+                          <span className="text-[0.76rem] font-semibold">{money(hit.price)}</span>
                         )}
                       </button>
                     </li>

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { Eye, Heart, Plus } from "lucide-react";
 import type { HydratedProduct } from "@/lib/db";
-import { cn, discountPercent, formatPrice } from "@/lib/utils";
+import { cn, discountPercent } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 import { useCart, useUI, useWishlist } from "@/components/providers";
 
 export function ProductCard({
@@ -17,6 +18,7 @@ export function ProductCard({
   const [hover, setHover] = useState(false);
   const { toggle, has, ready } = useWishlist();
   const { addLine } = useCart();
+  const { price: money, t, locale } = useI18n();
   const { setCartOpen, toast } = useUI();
 
   const saved = ready && has(product.id);
@@ -92,14 +94,20 @@ export function ProductCard({
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {reduction ? <span className="badge badge-gold">−{reduction}%</span> : null}
           {product.badge && !reduction ? <span className="badge">{product.badge}</span> : null}
-          {!inStock && <span className="badge">Made to order</span>}
+          {!inStock && (
+            <span className="badge">{locale === "ar" ? "حسب الطلب" : "Made to order"}</span>
+          )}
         </div>
 
         <button
           type="button"
           onClick={wish}
           aria-pressed={saved}
-          aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          aria-label={
+            saved
+              ? `${t("cart.remove")} ${product.name}`
+              : `${t("product.wishlist")} ${product.name}`
+          }
           className="absolute right-2.5 top-2.5 grid size-9 place-items-center rounded-full transition-colors"
           style={{
             background: saved ? "var(--accent)" : "color-mix(in srgb, var(--card) 82%, transparent)",
@@ -125,13 +133,13 @@ export function ProductCard({
             className="btn btn-solid btn-sm flex-1 py-2 text-[0.6rem] disabled:opacity-60"
           >
             <Plus className="size-3" strokeWidth={2} />
-            {inStock ? "Add" : "Enquire"}
+            {inStock ? t("product.addToBag") : t("product.quickView")}
           </button>
           <Link
             href={`/products/${product.slug}`}
             className="btn btn-sm grid size-9 shrink-0 place-items-center border p-0"
             style={{ background: "var(--card)", borderColor: "var(--line-strong)" }}
-            aria-label={`View ${product.name}`}
+            aria-label={`${t("product.quickView")} — ${product.name}`}
           >
             <Eye className="size-3.5" strokeWidth={1.5} />
           </Link>
@@ -149,10 +157,10 @@ export function ProductCard({
           {product.material ? ` · ${product.material}` : ""}
         </p>
         <div className="mt-1.5 flex items-baseline gap-2">
-          <span className="text-[0.84rem] font-semibold">{formatPrice(product.price)}</span>
+          <span className="text-[0.84rem] font-semibold">{money(product.price)}</span>
           {product.comparePrice && product.comparePrice > product.price && (
             <span className="text-[0.72rem] text-[var(--muted)] line-through">
-              {formatPrice(product.comparePrice)}
+              {money(product.comparePrice)}
             </span>
           )}
         </div>

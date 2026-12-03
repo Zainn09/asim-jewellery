@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { ArrowRight, Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "@/components/providers";
-import { formatPrice } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 
 export default function CartPage() {
+  const { price: money, t, locale } = useI18n();
   const { lines, totals, updateQuantity, removeLine, ready } = useCart();
 
   return (
@@ -68,7 +69,7 @@ export default function CartPage() {
                         {line.name}
                       </Link>
                       {line.variantName && <p className="mt-1 text-[0.74rem] text-[var(--muted)]">{line.variantName}</p>}
-                      <p className="mt-1 text-[0.78rem] text-[var(--muted)]">{formatPrice(line.price)} each</p>
+                      <p className="mt-1 text-[0.78rem] text-[var(--muted)]">{money(line.price)} each</p>
                       <button
                         type="button"
                         onClick={() => removeLine(line.key)}
@@ -102,7 +103,7 @@ export default function CartPage() {
                   </div>
 
                   <p className="self-start text-right text-[0.9rem] font-semibold sm:min-w-[110px]">
-                    {formatPrice(line.price * line.quantity)}
+                    {money(line.price * line.quantity)}
                   </p>
                 </li>
               ))}
@@ -121,21 +122,21 @@ export default function CartPage() {
               <dl className="mt-4 space-y-2.5 text-[0.86rem]">
                 <div className="flex justify-between">
                   <dt className="text-[var(--muted)]">Subtotal</dt>
-                  <dd>{formatPrice(totals.subtotal)}</dd>
+                  <dd>{money(totals.subtotal)}</dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-[var(--muted)]">Shipping</dt>
-                  <dd>{totals.shipping === 0 ? "Complimentary" : formatPrice(totals.shipping)}</dd>
+                  <dd>{totals.shipping === 0 ? "Complimentary" : money(totals.shipping)}</dd>
                 </div>
                 <div className="flex justify-between border-t pt-3 text-[1rem] font-semibold" style={{ borderColor: "var(--line)" }}>
                   <dt>Total</dt>
-                  <dd>{formatPrice(totals.total)}</dd>
+                  <dd>{money(totals.total)}</dd>
                 </div>
               </dl>
 
               {!totals.qualifiesForFreeShipping && (
                 <p className="mt-3 text-[0.72rem] text-[var(--accent)]">
-                  Add {formatPrice(totals.freeShippingRemaining)} for complimentary shipping.
+                  Add {money(totals.freeShippingRemaining)} for complimentary shipping.
                 </p>
               )}
 

@@ -74,7 +74,7 @@ export function AddressForm({ address }: { address: CustomerAddress | null }) {
           <label htmlFor="addr-country" className="field-label">
             Country
           </label>
-          <input id="addr-country" name="country" defaultValue={address?.country ?? "Pakistan"} autoComplete="country-name" required className="field" />
+          <input id="addr-country" name="country" defaultValue={address?.country ?? "Oman"} autoComplete="country-name" required className="field" />
         </div>
       </div>
       <div>

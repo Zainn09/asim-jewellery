@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, MoveRight } from "lucide-react";
 import type { Campaign } from "@/lib/store-types";
+import { useI18n } from "@/lib/i18n/provider";
+import { campaignCopy } from "@/lib/i18n/content";
 
 /**
  * Cinematic opening. A still campaign image is the base layer (never blocks
@@ -11,6 +13,8 @@ import type { Campaign } from "@/lib/store-types";
  * Parallax is a single transform, disabled for reduced motion.
  */
 export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: string | null }) {
+  const { locale, t } = useI18n();
+  const copy = campaignCopy(campaign, locale);
   const [offset, setOffset] = useState(0);
   const [videoReady, setVideoReady] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -81,30 +85,28 @@ export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: s
       <div className="shell relative w-full pb-14 pt-24 text-[#f5f0e6] sm:pb-20">
         <div className="max-w-[19ch] sm:max-w-[24ch]">
           <p className="eyebrow mb-6 animate-fade text-[#d6b779]" style={{ animationDelay: "120ms" }}>
-            {campaign?.eyebrow ?? "The Studio · Lahore"}
+            {copy.eyebrow ?? (locale === "ar" ? "الاستوديو · مسقط" : "The Studio · Muscat")}
           </p>
           <h1 className="display-hero animate-fade-up" style={{ animationDelay: "200ms" }}>
-            An expression of elegance.
-            <span className="italic-accent mt-2 block text-[#d6b779]">A piece of your story.</span>
+            {copy.title ?? t("hero.title")}
           </h1>
           <p
             className="mt-6 max-w-[38ch] text-[0.95rem] leading-relaxed text-[#efe8db]/85 animate-fade-up sm:text-[1.02rem]"
             style={{ animationDelay: "320ms" }}
           >
-            {campaign?.copy ??
-              "Discover jewellery created to celebrate individuality, meaningful moments, and timeless beauty."}
+            {copy.copy ?? t("hero.body")}
           </p>
 
           <div className="mt-9 flex flex-col gap-3 animate-fade-up sm:flex-row sm:items-center" style={{ animationDelay: "440ms" }}>
-            <Link href="/collections" className="btn btn-ivory group">
-              Explore collections
+            <Link href={copy.ctaHref ?? "/collections"} className="btn btn-ivory group">
+              {copy.ctaLabel ?? t("hero.explore")}
               <MoveRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.6} />
             </Link>
             <Link
               href="/pages/our-story"
               className="btn border-[#f5f0e6]/45 text-[#f5f0e6] hover:border-[#d6b779] hover:text-[#d6b779]"
             >
-              Discover our story
+              {t("hero.story")}
             </Link>
           </div>
         </div>
@@ -112,7 +114,9 @@ export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: s
 
       {/* scroll cue */}
       <div className="pointer-events-none absolute bottom-5 right-5 hidden items-center gap-3 text-[#f5f0e6]/60 sm:flex">
-        <span className="text-[0.56rem] uppercase tracking-[0.3em]">Scroll</span>
+        <span className="text-[0.56rem] uppercase tracking-[0.3em]">
+          {locale === "ar" ? "مرّر" : "Scroll"}
+        </span>
         <span className="relative block h-12 w-px overflow-hidden bg-[#f5f0e6]/20">
           <span className="absolute inset-x-0 top-0 h-1/2 animate-[lux-scroll_2.4s_ease-in-out_infinite] bg-[#d6b779]" />
         </span>

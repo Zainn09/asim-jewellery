@@ -220,13 +220,22 @@ export interface Subscriber {
   subscribedAt: string;
 }
 
+/**
+ * A merchandising banner. The `Ar` fields carry the Arabic wording; when one
+ * is missing the storefront falls back to the English string rather than
+ * showing a gap, so a half-translated campaign still reads properly.
+ */
 export interface Campaign {
   id: ID;
   key: string;
   eyebrow?: string;
+  eyebrowAr?: string;
   title: string;
+  titleAr?: string;
   copy?: string;
+  copyAr?: string;
   ctaLabel?: string;
+  ctaLabelAr?: string;
   ctaHref?: string;
   image?: string;
   active: boolean;

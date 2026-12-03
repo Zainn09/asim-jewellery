@@ -36,7 +36,7 @@ export default async function AdminLoginPage() {
               Every change here is written to the live store immediately. Access is limited to studio accounts.
             </p>
           </div>
-          <p className="text-[0.62rem] uppercase tracking-[0.2em] opacity-50">Lahore · Pakistan</p>
+          <p className="text-[0.62rem] uppercase tracking-[0.2em] opacity-50">Muscat · Oman</p>
         </div>
       </div>
 

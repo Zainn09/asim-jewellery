@@ -15,7 +15,8 @@ import { ProductPurchase, StickyBuyBar } from "@/components/commerce/product-pur
 import { ProductCard } from "@/components/commerce/product-card";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/breadcrumbs";
 import { Reveal } from "@/components/brand/reveal";
-import { absoluteUrl, formatDate, formatPrice } from "@/lib/utils";
+import { absoluteUrl, formatDate } from "@/lib/utils";
+import { getI18n } from "@/lib/i18n/server";
 
 export async function generateStaticParams() {
   const store = await loadStore();
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { price: money, t, locale } = await getI18n();
   const { slug } = await params;
   const store = await loadStore();
   const raw = findProduct(store, slug);
@@ -183,7 +185,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <StickyBuyBar product={product} />
 
       <div className="sr-only">
-        Price from {formatPrice(product.price)} — {product.name}
+        Price from {money(product.price)} — {product.name}
       </div>
     </>
   );

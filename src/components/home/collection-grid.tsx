@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Collection } from "@/lib/store-types";
+import { useI18n } from "@/lib/i18n/provider";
 import { Reveal } from "@/components/brand/reveal";
 
 const SPAN = [
@@ -18,19 +21,20 @@ export function CollectionGrid({
   collections: Collection[];
   counts: Record<string, number>;
 }) {
+  const { locale, t } = useI18n();
   return (
     <section id="collections-intro" className="shell py-20 sm:py-28">
       <Reveal className="mb-12 flex flex-col gap-6 sm:mb-16 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="eyebrow mb-4 text-[var(--accent)]">Shop the collections</p>
-          <h2 className="display-xl max-w-[16ch]">
-            Curated to be
-            <span className="italic-accent text-[var(--accent)]"> remembered.</span>
-          </h2>
+          <p className="eyebrow mb-4 text-[var(--accent)]">
+            {locale === "ar" ? "تسوّق المجموعات" : "Shop the collections"}
+          </p>
+          <h2 className="display-xl max-w-[16ch]">{t("section.curated")}</h2>
         </div>
-        <p className="lede lg:max-w-[36ch] lg:text-right">
-          Explore collections that celebrate craftsmanship, individuality and timeless design — each one built around
-          a different way of wearing silver.
+        <p className="lede lg:max-w-[36ch] lg:text-end">
+          {locale === "ar"
+            ? "مجموعات تحتفي بالحرفية والتميّز والتصميم الخالد — كل واحدة مبنية حول طريقة مختلفة لتنسيق الفضة."
+            : "Explore collections that celebrate craftsmanship, individuality and timeless design — each one built around a different way of wearing silver."}
         </p>
       </Reveal>
 
@@ -107,7 +111,9 @@ export function CollectionGrid({
         <Reveal delay={350} className="group relative overflow-hidden sm:col-span-2 lg:col-span-5">
           <div style={{ background: "var(--surface)", border: "1px solid var(--line)" }} className="flex size-full flex-col justify-between p-6 sm:p-8">
             <div>
-              <p className="eyebrow mb-3 text-[var(--accent)]">Or begin with a form</p>
+              <p className="eyebrow mb-3 text-[var(--accent)]">
+            {locale === "ar" ? "أو ابدأ بالشكل" : "Or begin with a form"}
+          </p>
               <p className="font-[family-name:var(--font-display)] text-[1.6rem] leading-tight">
                 Rings, necklaces, earrings and the objects in between.
               </p>

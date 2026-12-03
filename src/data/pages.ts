@@ -31,9 +31,9 @@ export const EDITORIAL_PAGES: EditorialPage[] = [
   {
     slug: "our-story",
     title: "Our Story",
-    seoTitle: "Our story — a Lahore jewellery studio",
+    seoTitle: "Our story — a Muscat jewellery studio",
     seoDescription:
-      "Asim Jewellery Studio works in sterling silver, gold vermeil and hand-set stones, making pieces in small runs from a bench in Lahore.",
+      "Asim Jewellery Studio works in sterling silver, gold vermeil and hand-set stones, making pieces in small runs from a bench in Muscat.",
     eyebrow: "The House",
     headline: "A studio built around the hand, not the machine.",
     intro:
@@ -46,7 +46,7 @@ export const EDITORIAL_PAGES: EditorialPage[] = [
         title: "One bench, one idea",
         body: [
           "The studio started with a modest set of hand tools and a preference for pieces that look found rather than manufactured. The first designs were cast from wax carved at the bench — a method still used today because it keeps the mark of the hand in the finished object.",
-          "Lahore has a long tradition of jewellery making. Working within it means access to skilled setters and casters, and also a responsibility: to make work that is worth the craft it takes to produce.",
+          "Muscat has a long tradition of gold and silver work, and the wider Gulf trade in it. Working within that means access to skilled setters and casters, and also a responsibility: to make work that is worth the craft it takes to produce.",
         ],
       },
       {
@@ -176,7 +176,7 @@ export const EDITORIAL_PAGES: EditorialPage[] = [
     title: "Shipping & Returns",
     seoTitle: "Shipping, delivery and returns",
     seoDescription:
-      "Dispatch times, delivery within Pakistan, international arrangements and the studio's returns and exchanges policy.",
+      "Dispatch times, delivery within Oman, Gulf and international arrangements, and the studio's returns and exchanges policy.",
     eyebrow: "Client Care",
     headline: "How your order reaches you, and what happens if something is not right.",
     intro:
@@ -192,9 +192,9 @@ export const EDITORIAL_PAGES: EditorialPage[] = [
       },
       {
         eyebrow: "Delivery",
-        title: "Delivery within Pakistan",
+        title: "Delivery within Oman",
         body: [
-          "Standard delivery is 3–5 working days after dispatch, and is complimentary on orders above Rs 15,000. Below that, a flat shipping charge of Rs 350 applies.",
+          "Standard delivery is 1–3 working days after dispatch within Oman, and is complimentary on orders above 20.000 OMR. Below that, a flat delivery charge of 0.500 OMR applies.",
           "Every piece is packed in a studio box with a care card and a cotton pouch.",
         ],
       },
@@ -284,7 +284,7 @@ export const EDITORIAL_PAGES: EditorialPage[] = [
       {
         title: "Pricing",
         body: [
-          "Prices are shown in Pakistani rupees and include applicable tax. Shipping is added at checkout according to the published thresholds.",
+          "Prices are shown in Omani rials and include applicable tax. Delivery is added at checkout according to the published thresholds.",
           "Because pieces are made in small runs, prices and availability may change without notice. The price shown at checkout is the price that applies to your order.",
         ],
       },
@@ -303,7 +303,7 @@ export const EDITORIAL_PAGES: EditorialPage[] = [
       },
       {
         title: "Governing law",
-        body: ["These terms are governed by the laws of Pakistan."],
+        body: ["These terms are governed by the laws of the Sultanate of Oman."],
       },
     ],
     cta: { label: "Shipping & returns", href: "/pages/shipping-and-returns" },

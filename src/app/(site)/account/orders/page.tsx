@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { PackageCheck, PackageSearch, Truck } from "lucide-react";
 import { getCustomer } from "@/lib/auth";
 import { loadStore } from "@/lib/db";
-import { formatPrice } from "@/lib/utils";
+import { getI18n } from "@/lib/i18n/server";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +23,7 @@ const STATUS_COPY: Record<string, string> = {
 };
 
 export default async function AccountOrdersPage() {
+  const { price: money, t, locale } = await getI18n();
   const customer = await getCustomer();
   if (!customer) redirect("/account/sign-in?next=/account/orders");
 
@@ -102,13 +103,13 @@ export default async function AccountOrdersPage() {
                           {item.variant ? `${item.variant} · ` : ""}Qty {item.quantity}
                         </p>
                       </div>
-                      <p className="text-[0.82rem]">{formatPrice(item.price * item.quantity)}</p>
+                      <p className="text-[0.82rem]">{money(item.price * item.quantity)}</p>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-4 flex justify-between border-t pt-3 text-[0.85rem]" style={{ borderColor: "var(--line)" }}>
                   <span className="text-[var(--muted)]">Total</span>
-                  <span className="font-semibold">{formatPrice(order.total)}</span>
+                  <span className="font-semibold">{money(order.total)}</span>
                 </div>
               </div>
             </article>

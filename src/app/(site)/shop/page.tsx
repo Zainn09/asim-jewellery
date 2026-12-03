@@ -6,7 +6,8 @@ import { ProductCard } from "@/components/commerce/product-card";
 import { ProductFilters } from "@/components/commerce/product-filters";
 import { SortSelect } from "@/components/commerce/sort-select";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/breadcrumbs";
-import { absoluteUrl, formatPrice } from "@/lib/utils";
+import { absoluteUrl } from "@/lib/utils";
+import { getI18n } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "Shop all jewellery",
@@ -23,6 +24,7 @@ function asArray(value: string | string[] | undefined) {
 }
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const { price: money, t, locale } = await getI18n();
   const params = await searchParams;
   const store = await loadStore();
 
@@ -94,7 +96,9 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
             </h1>
             <p className="lede mt-4">
               {result.total > 0
-                ? `${result.total} ${result.total === 1 ? "piece" : "pieces"} currently in the studio. Prices include tax; shipping is complimentary above ${formatPrice(15000)}.`
+                ? locale === "ar"
+                  ? `${result.total} قطعة متوفرة في الاستوديو. الأسعار شاملة الضريبة، والتوصيل مجاني فوق ${money(20000)}.`
+                  : `${result.total} ${result.total === 1 ? "piece" : "pieces"} currently in the studio. Prices include tax; delivery is complimentary above ${money(20000)}.`
                 : "Nothing matches that combination yet — the catalogue is deliberately small."}
             </p>
           </div>

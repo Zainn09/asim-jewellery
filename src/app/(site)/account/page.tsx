@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ClipboardList, Heart, LogOut, MapPin, PackageSearch, UserRound } from "lucide-react";
 import { getCustomer } from "@/lib/auth";
 import { loadStore } from "@/lib/db";
-import { formatPrice } from "@/lib/utils";
+import { getI18n } from "@/lib/i18n/server";
 import { logoutCustomer } from "@/lib/customer/actions";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AccountPage() {
+  const { price: money, t, locale } = await getI18n();
   const customer = await getCustomer();
 
   if (!customer) {
@@ -114,7 +115,7 @@ export default async function AccountPage() {
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
         {[
           { label: "Orders placed", value: String(orders.length) },
-          { label: "Total to date", value: orders.length ? formatPrice(spend) : "—" },
+          { label: "Total to date", value: orders.length ? money(spend) : "—" },
           { label: "Saved addresses", value: String(customer.addresses.length) },
         ].map((stat) => (
           <div key={stat.label} className="border p-5" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
@@ -144,7 +145,7 @@ export default async function AccountPage() {
               </p>
             </div>
             <div className="text-right">
-              <p className="text-[0.95rem] font-semibold">{formatPrice(latest.total)}</p>
+              <p className="text-[0.95rem] font-semibold">{money(latest.total)}</p>
               <p className="mt-0.5 text-[0.68rem] uppercase tracking-[0.14em] text-[var(--accent)]">
                 {latest.status.charAt(0) + latest.status.slice(1).toLowerCase()}
               </p>

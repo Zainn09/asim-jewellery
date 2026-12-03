@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { HydratedProduct } from "@/lib/db";
 import { ProductCard } from "@/components/commerce/product-card";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 
 type TabKey = "best" | "new" | "loved" | "featured";
 
@@ -21,6 +22,7 @@ const TAB_LABELS: Record<TabKey, string> = {
  * actually fill them — no empty shells.
  */
 export function Merchandising({ products }: { products: HydratedProduct[] }) {
+  const { locale, t } = useI18n();
   const groups = useMemo(() => {
     const by = (predicate: (p: HydratedProduct) => boolean) => products.filter(predicate);
     return {
@@ -42,14 +44,13 @@ export function Merchandising({ products }: { products: HydratedProduct[] }) {
       <div className="shell">
         <div className="mb-10 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="eyebrow mb-4 text-[var(--accent)]">Considered selection</p>
-            <h2 className="display-xl max-w-[18ch]">
-              The pieces people
-              <span className="italic-accent text-[var(--accent)]"> return to.</span>
-            </h2>
+            <p className="eyebrow mb-4 text-[var(--accent)]">
+              {locale === "ar" ? "اختيار مدروس" : "Considered selection"}
+            </p>
+            <h2 className="display-xl max-w-[18ch]">{t("section.bestsellers")}</h2>
           </div>
           <Link href="/shop" className="link-line self-start text-[var(--ink-soft)] hover:text-[var(--accent)] lg:self-auto">
-            View all jewellery
+            {t("section.viewAll")}
             <ArrowUpRight className="size-3.5" />
           </Link>
         </div>

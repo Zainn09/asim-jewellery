@@ -101,7 +101,7 @@ const addressSchema = z.object({
   city: z.string().trim().min(2, "Enter the city.").max(60),
   region: z.string().trim().max(60).optional().default(""),
   postalCode: z.string().trim().max(20).optional().default(""),
-  country: z.string().trim().min(2).max(60).default("Pakistan"),
+  country: z.string().trim().min(2).max(60).default("Oman"),
   phone: z.string().trim().max(30).optional().default(""),
   isDefault: z.boolean().optional().default(false),
 });
@@ -118,7 +118,7 @@ export async function saveAddress(_prev: string | null, formData: FormData): Pro
     city: formData.get("city"),
     region: formData.get("region") ?? "",
     postalCode: formData.get("postalCode") ?? "",
-    country: formData.get("country") ?? "Pakistan",
+    country: formData.get("country") ?? "Oman",
     phone: formData.get("phone") ?? "",
     isDefault: formData.get("isDefault") === "on",
   });

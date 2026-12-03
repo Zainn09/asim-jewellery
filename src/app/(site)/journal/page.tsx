@@ -9,7 +9,7 @@ import { absoluteUrl, formatDate } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Journal",
   description:
-    "Styling guides, care notes, gemstone stories and collection notes from the Asim Jewellery Studio bench in Lahore.",
+    "Styling guides, care notes, gemstone stories and collection notes from the Asim Jewellery Studio bench in Muscat.",
   alternates: { canonical: "/journal" },
 };
 

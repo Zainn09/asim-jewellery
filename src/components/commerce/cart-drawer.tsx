@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { ArrowRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { useCart, useUI } from "@/components/providers";
-import { cn, formatPrice } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 
 export function CartDrawer() {
   const { cartOpen, setCartOpen } = useUI();
+  const { price: money, t, locale } = useI18n();
   const { lines, totals, updateQuantity, removeLine } = useCart();
 
   useEffect(() => {
@@ -40,9 +42,9 @@ export function CartDrawer() {
       >
         <header className="flex items-center justify-between border-b px-5 py-4" style={{ borderColor: "var(--line)" }}>
           <div className="flex items-baseline gap-2">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl">Your bag</h2>
+            <h2 className="font-[family-name:var(--font-display)] text-2xl">{t("cart.title")}</h2>
             <span className="text-[0.66rem] uppercase tracking-[0.18em] text-[var(--muted)]">
-              {totals.count} {totals.count === 1 ? "piece" : "pieces"}
+              {totals.count} {locale === "ar" ? "قطعة" : totals.count === 1 ? "piece" : "pieces"}
             </span>
           </div>
           <button
@@ -59,11 +61,11 @@ export function CartDrawer() {
           <div className="border-b px-5 py-3" style={{ borderColor: "var(--line)" }}>
             {totals.qualifiesForFreeShipping ? (
               <p className="text-[0.7rem] text-[var(--accent)]">
-                Complimentary shipping unlocked — carefully packed by the studio.
+                {t("cart.freeShippingEarned")}
               </p>
             ) : (
               <p className="text-[0.7rem] text-[var(--muted)]">
-                {formatPrice(totals.freeShippingRemaining)} more for complimentary shipping
+                {t("cart.freeShippingLeft", { amount: money(totals.freeShippingRemaining) })}
               </p>
             )}
             <div className="mt-2 h-[2px] w-full" style={{ background: "var(--line)" }}>
@@ -79,12 +81,12 @@ export function CartDrawer() {
           {lines.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center px-8 text-center">
               <ShoppingBag className="mb-5 size-8 text-[var(--muted)]" strokeWidth={1} />
-              <p className="font-[family-name:var(--font-display)] text-2xl">Your bag is empty</p>
+              <p className="font-[family-name:var(--font-display)] text-2xl">{t("cart.empty")}</p>
               <p className="mt-2 max-w-[28ch] text-sm leading-relaxed text-[var(--muted)]">
-                Pieces you add will appear here — saved on this device until you check out.
+                {t("cart.emptyHint")}
               </p>
               <Link href="/shop" onClick={() => setCartOpen(false)} className="btn btn-solid mt-6">
-                Explore the collection
+                {t("cart.continue")}
               </Link>
             </div>
           ) : (
@@ -146,7 +148,7 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <span className="text-[0.82rem] font-semibold">
-                        {formatPrice(line.price * line.quantity)}
+                        {money(line.price * line.quantity)}
                       </span>
                     </div>
                   </div>
@@ -160,32 +162,34 @@ export function CartDrawer() {
           <footer className="border-t px-5 py-5" style={{ borderColor: "var(--line)" }}>
             <dl className="space-y-1.5 text-[0.82rem]">
               <div className="flex justify-between">
-                <dt className="text-[var(--muted)]">Subtotal</dt>
-                <dd>{formatPrice(totals.subtotal)}</dd>
+                <dt className="text-[var(--muted)]">{t("cart.subtotal")}</dt>
+                <dd>{money(totals.subtotal)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[var(--muted)]">Shipping</dt>
-                <dd>{totals.shipping === 0 ? "Complimentary" : formatPrice(totals.shipping)}</dd>
+                <dt className="text-[var(--muted)]">{t("cart.shipping")}</dt>
+                <dd>{totals.shipping === 0 ? t("cart.complimentary") : money(totals.shipping)}</dd>
               </div>
               <div className="flex justify-between border-t pt-2 text-[0.95rem] font-semibold" style={{ borderColor: "var(--line)" }}>
-                <dt>Total</dt>
-                <dd>{formatPrice(totals.total)}</dd>
+                <dt>{t("cart.total")}</dt>
+                <dd>{money(totals.total)}</dd>
               </div>
             </dl>
             <Link href="/checkout" onClick={() => setCartOpen(false)} className="btn btn-solid btn-block mt-4">
-              Proceed to checkout
+              {t("cart.checkout")}
               <ArrowRight className="size-3.5" strokeWidth={1.6} />
             </Link>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Link href="/cart" onClick={() => setCartOpen(false)} className="btn btn-ghost btn-sm">
-                View full bag
+                {t("cart.viewBag")}
               </Link>
               <button type="button" onClick={() => setCartOpen(false)} className="btn btn-ghost btn-sm">
-                Continue shopping
+                {t("cart.continue")}
               </button>
             </div>
             <p className="mt-3 text-center text-[0.64rem] leading-relaxed text-[var(--muted)]">
-              Taxes included. Studio dispatch within 2 working days on in-stock pieces.
+              {locale === "ar"
+                ? "الأسعار شاملة الضريبة. يُشحن الاستوديو خلال يومَي عمل للقطع المتوفرة."
+                : "Taxes included. Studio dispatch within 2 working days on in-stock pieces."}
             </p>
           </footer>
         )}

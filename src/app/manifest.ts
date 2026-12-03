@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Asim Jewellery Studio",
     short_name: "ASIM",
-    description: "Handcrafted silver jewellery from a Lahore studio.",
+    description: "Handcrafted silver jewellery from a Muscat studio.",
     start_url: "/",
     display: "standalone",
     background_color: "#111111",

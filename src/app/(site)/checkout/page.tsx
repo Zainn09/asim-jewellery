@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Check, ChevronLeft, Loader2, Lock } from "lucide-react";
 import { useCart, useUI } from "@/components/providers";
-import { formatPrice } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 import type { CustomerAddress } from "@/lib/store-types";
 import { AddressPicker } from "./address-picker";
 
@@ -15,6 +15,7 @@ import { AddressPicker } from "./address-picker";
  * collected in this storefront (see CHECKOUT_MODE in .env.example).
  */
 export default function CheckoutPage() {
+  const { price: money, t, locale } = useI18n();
   const { lines, totals, clearCart, ready } = useCart();
   const { toast } = useUI();
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function CheckoutPage() {
     address: "",
     city: "",
     postalCode: "",
-    country: "Pakistan",
+    country: "Oman",
     notes: "",
     paymentMethod: "COD" as "COD" | "MANUAL",
   });
@@ -256,7 +257,7 @@ export default function CheckoutPage() {
             <legend className="field-label">Payment</legend>
             <div className="space-y-2">
               {[
-                { value: "COD", title: "Cash on delivery", copy: "Pay the courier when your order arrives. Available across Pakistan." },
+                { value: "COD", title: "Cash on delivery", copy: "Pay the courier when your order arrives. Available across Oman." },
                 { value: "MANUAL", title: "Studio invoice", copy: "We send bank transfer details by email after confirming stock and engraving." },
               ].map((option) => (
                 <label
@@ -316,22 +317,22 @@ export default function CheckoutPage() {
                       {line.variantName ? `${line.variantName} · ` : ""}Qty {line.quantity}
                     </p>
                   </div>
-                  <p className="text-[0.8rem]">{formatPrice(line.price * line.quantity)}</p>
+                  <p className="text-[0.8rem]">{money(line.price * line.quantity)}</p>
                 </li>
               ))}
             </ul>
             <dl className="mt-4 space-y-2 border-t pt-4 text-[0.84rem]" style={{ borderColor: "var(--line)" }}>
               <div className="flex justify-between">
                 <dt className="text-[var(--muted)]">Subtotal</dt>
-                <dd>{formatPrice(totals.subtotal)}</dd>
+                <dd>{money(totals.subtotal)}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-[var(--muted)]">Shipping</dt>
-                <dd>{totals.shipping === 0 ? "Complimentary" : formatPrice(totals.shipping)}</dd>
+                <dd>{totals.shipping === 0 ? "Complimentary" : money(totals.shipping)}</dd>
               </div>
               <div className="flex justify-between text-[1rem] font-semibold">
                 <dt>Total</dt>
-                <dd>{formatPrice(totals.total)}</dd>
+                <dd>{money(totals.total)}</dd>
               </div>
             </dl>
             <button type="submit" className="btn btn-solid btn-block mt-5" disabled={submitting}>

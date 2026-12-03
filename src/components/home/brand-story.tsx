@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { useI18n } from "@/lib/i18n/provider";
 import { Reveal } from "@/components/brand/reveal";
 
 export function BrandStory({ studioImage }: { studioImage?: string }) {
+  const { locale, t } = useI18n();
   return (
     <section className="shell py-20 sm:py-28" aria-labelledby="story-heading">
       <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
@@ -35,23 +39,24 @@ export function BrandStory({ studioImage }: { studioImage?: string }) {
 
         <div className="order-1 lg:order-2">
           <Reveal>
-            <p className="eyebrow mb-5 text-[var(--accent)]">Craftsmanship & materials</p>
+            <p className="eyebrow mb-5 text-[var(--accent)]">
+              {t("nav.story")} · {locale === "ar" ? "الخامات والحرفية" : "Craftsmanship & materials"}
+            </p>
             <h2 id="story-heading" className="display-xl max-w-[17ch]">
-              Beauty is created.
-              <span className="italic-accent block text-[var(--accent)]">Meaning is discovered.</span>
+              {t("section.story")}
             </h2>
           </Reveal>
 
           <Reveal delay={120} className="mt-7 space-y-5">
             <p className="lede">
-              Asim Jewellery Studio began at a single bench, with an interest in how a piece behaves in the hand
-              rather than how it photographs. That has not changed. Each design is drawn, carved in wax and cast in
-              small runs — then refined by hand until the metal looks like it grew that way.
+              {locale === "ar"
+                ? "بدأ استوديو عاصم للمجوهرات على طاولة عمل واحدة، بانشغال بكيفية تصرّف القطعة في اليد لا بكيفية ظهورها في الصورة. ولم يتغيّر ذلك. كل تصميم يُرسم ويُنحت بالشمع ويُصبّ بدفعات صغيرة، ثم يُنقّى يدوياً حتى يبدو المعدن كأنه نبت بهذا الشكل."
+                : "Asim Jewellery Studio began at a single bench, with an interest in how a piece behaves in the hand rather than how it photographs. That has not changed. Each design is drawn, carved in wax and cast in small runs — then refined by hand until the metal looks like it grew that way."}
             </p>
             <p className="lede">
-              We work in sterling silver, gold vermeil and hand-selected stones. Finishes are deliberately uneven;
-              texture is left where it reads as material rather than as imperfection. Nothing is mass-produced, and
-              everything can be serviced, repolished or re-sized years after it leaves the studio.
+              {locale === "ar"
+                ? "نعمل بالفضة الإسترلينية والذهب المطلي والأحجار المنتقاة يدوياً. التشطيبات مقصودة التغاير؛ يبقى الملمس حيث يُقرأ كمادة لا كعيب. لا شيء يُصنع بكميات، وكل قطعة يمكن صيانتها أو إعادة تلميعها أو تعديل مقاسها بعد سنوات من مغادرتها الاستوديو."
+                : "We work in sterling silver, gold vermeil and hand-selected stones. Finishes are deliberately uneven; texture is left where it reads as material rather than as imperfection. Nothing is mass-produced, and everything can be serviced, repolished or re-sized years after it leaves the studio."}
             </p>
           </Reveal>
 
@@ -86,14 +91,14 @@ export function BrandStory({ studioImage }: { studioImage?: string }) {
 const SERVICES = [
   {
     title: "Secure payment",
-    copy: "Checkout runs over an encrypted connection. Cards are processed by the studio’s payment provider — never stored in the storefront.",
+    copy: "Checkout runs over an encrypted connection. Payment is arranged with the studio directly — no card details are ever collected or stored here.",
     href: "/pages/shipping-and-returns",
     link: "Payment & security",
     glyph: "lock",
   },
   {
     title: "Shipping",
-    copy: "In-stock pieces dispatch within 2 working days. Complimentary shipping above Rs 15,000 across Pakistan; international by arrangement.",
+    copy: "In-stock pieces dispatch within 2 working days. Complimentary delivery above 20.000 OMR anywhere in Oman; the Gulf by arrangement.",
     href: "/pages/shipping-and-returns",
     link: "Delivery details",
     glyph: "truck",

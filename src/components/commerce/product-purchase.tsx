@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Check, Heart, Loader2, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
 import type { HydratedProduct } from "@/lib/db";
 import { useCart, useUI, useWishlist } from "@/components/providers";
-import { cn, discountPercent, formatPrice } from "@/lib/utils";
+import { cn, discountPercent } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 
 const ACCORDIONS = [
   {
@@ -53,12 +54,12 @@ const ACCORDIONS = [
     body: () => (
       <div className="space-y-3 text-[0.84rem] leading-relaxed text-[var(--ink-soft)]">
         <p>
-          In-stock pieces dispatch within 2 working days; delivery in Pakistan usually takes a further 3–5 working
+          In-stock pieces dispatch within 2 working days; delivery within Oman usually takes a further 1–3 working
           days. Made-to-order and engraved pieces need 7–10 working days at the bench first.
         </p>
         <p>
-          Shipping is complimentary above Rs 15,000, otherwise Rs 350. International delivery is arranged by writing to
-          the studio so we can confirm courier and duties first.
+          Delivery is complimentary above 20.000 OMR, otherwise 0.500 OMR anywhere in Oman. Gulf and international
+          delivery is arranged by writing to the studio so we can confirm courier and duties first.
         </p>
         <Link href="/pages/shipping-and-returns" className="link-line text-[var(--accent)]">
           Full delivery details
@@ -100,6 +101,7 @@ const ACCORDIONS = [
 
 export function ProductPurchase({ product }: { product: HydratedProduct }) {
   const { addLine } = useCart();
+  const { price: money, t } = useI18n();
   const { setCartOpen, toast } = useUI();
   const { toggle, has, ready } = useWishlist();
 
@@ -171,10 +173,10 @@ export function ProductPurchase({ product }: { product: HydratedProduct }) {
       )}
 
       <div className="mt-4 flex flex-wrap items-baseline gap-3">
-        <p className="text-[1.15rem] font-semibold">{formatPrice(unitPrice)}</p>
+        <p className="text-[1.15rem] font-semibold">{money(unitPrice)}</p>
         {product.comparePrice && product.comparePrice > product.price && (
           <>
-            <span className="text-[0.9rem] text-[var(--muted)] line-through">{formatPrice(product.comparePrice)}</span>
+            <span className="text-[0.9rem] text-[var(--muted)] line-through">{money(product.comparePrice)}</span>
             <span className="badge badge-gold">Save {reduction}%</span>
           </>
         )}
@@ -278,7 +280,7 @@ export function ProductPurchase({ product }: { product: HydratedProduct }) {
         </li>
         <li className="flex items-center gap-2 sm:col-span-2">
           <Check className="size-3.5 text-[var(--accent)]" strokeWidth={1.6} />
-          Complimentary shipping above Rs 15,000
+          Complimentary delivery above 20.000 OMR
         </li>
       </ul>
 
@@ -321,6 +323,7 @@ function Accordion({ title, children }: { title: string; children: React.ReactNo
 export function StickyBuyBar({ product }: { product: HydratedProduct }) {
   const { addLine } = useCart();
   const { setCartOpen, toast } = useUI();
+  const { price: money } = useI18n();
 
   return (
     <div
@@ -329,7 +332,7 @@ export function StickyBuyBar({ product }: { product: HydratedProduct }) {
     >
       <div className="min-w-0 flex-1">
         <p className="truncate text-[0.78rem] font-medium">{product.name}</p>
-        <p className="text-[0.72rem] text-[var(--muted)]">{formatPrice(product.price)}</p>
+        <p className="text-[0.72rem] text-[var(--muted)]">{money(product.price)}</p>
       </div>
       <button
         type="button"

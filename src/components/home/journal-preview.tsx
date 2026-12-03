@@ -1,10 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Article } from "@/lib/store-types";
+import { useI18n } from "@/lib/i18n/provider";
 import { Reveal } from "@/components/brand/reveal";
 import { formatDate } from "@/lib/utils";
 
 export function JournalPreview({ articles }: { articles: Article[] }) {
+  const { locale, t } = useI18n();
   if (articles.length === 0) return null;
   const [lead, ...rest] = articles;
 
@@ -12,13 +16,15 @@ export function JournalPreview({ articles }: { articles: Article[] }) {
     <section className="shell py-20 sm:py-28" aria-labelledby="journal-heading" id="journal">
       <Reveal className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow mb-4 text-[var(--accent)]">The Journal</p>
+          <p className="eyebrow mb-4 text-[var(--accent)]">{t("nav.journal")}</p>
           <h2 id="journal-heading" className="display-xl max-w-[20ch]">
-            A closer look at the world of jewellery.
+            {locale === "ar"
+              ? "نظرة أقرب إلى عالم المجوهرات."
+              : "A closer look at the world of jewellery."}
           </h2>
         </div>
         <Link href="/journal" className="link-line self-start text-[var(--ink-soft)] hover:text-[var(--accent)] sm:self-auto">
-          All stories
+          {locale === "ar" ? "كل المقالات" : "All stories"}
           <ArrowUpRight className="size-3.5" />
         </Link>
       </Reveal>

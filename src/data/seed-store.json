@@ -4,7 +4,7 @@
       "id": "adm_owner",
       "name": "Studio Admin",
       "email": "admin@asimjewellery.com",
-      "passwordHash": "$2b$10$wq.f1q/iaUtYuDznlC5uLueQeeGfppOyUQa1tiSLUSOV0gs70eltW",
+      "passwordHash": "$2b$10$wIjbUmIe6rQGPmMQCa2IvOBa0IRXPdjKrCSiRjMJEAGHXzMdm3zZe",
       "role": "ADMIN",
       "createdAt": "2026-11-20T09:00:00.000Z"
     }
@@ -1054,7 +1054,11 @@
       "ctaLabel": "Explore collections",
       "ctaHref": "/collections",
       "image": "/media/hero-atelier.jpg",
-      "active": true
+      "active": true,
+      "eyebrowAr": "الاستوديو، ٢٠٢٦",
+      "titleAr": "تعبير عن الأناقة. قطعة من قصتك.",
+      "copyAr": "اكتشف مجوهرات صُممت للاحتفاء بالتميّز واللحظات التي تُعنى بها، والجمال الذي لا يخضع للزمن.",
+      "ctaLabelAr": "استكشف المجموعات"
     },
     {
       "id": "cmp_gifting",
@@ -1065,7 +1069,11 @@
       "ctaLabel": "Explore gifting",
       "ctaHref": "/gifting",
       "image": "/media/editorial-gifting.jpg",
-      "active": true
+      "active": true,
+      "eyebrowAr": "فنّ الإهداء",
+      "titleAr": "فنّ الإهداء",
+      "copyAr": "اكتشف قطعاً تجعل كل لحظة لا تُنسى.",
+      "ctaLabelAr": "استكشف الهدايا"
     },
     {
       "id": "cmp_atelier",
@@ -1076,7 +1084,11 @@
       "ctaLabel": "Discover the atelier",
       "ctaHref": "/atelier",
       "image": null,
-      "active": true
+      "active": true,
+      "eyebrowAr": "مشغل المجوهرات",
+      "titleAr": "الجمال في كل تفصيل.",
+      "copyAr": "اكتشف الشكل والتشطيب والتفاصيل الدقيقة التي تمنح كل قطعة تميّزها.",
+      "ctaLabelAr": "اكتشف المشغل"
     }
   ],
   "faqs": [
@@ -1084,7 +1096,7 @@
       "id": "faq_1",
       "group": "Orders",
       "question": "How long does delivery take?",
-      "answer": "In-stock pieces are dispatched within 2 working days and usually arrive within 3–5 working days across Pakistan. Made-to-order and engraved pieces need 7–10 working days at the bench before dispatch.",
+      "answer": "In-stock pieces are dispatched within 2 working days and usually arrive within 1–3 working days anywhere in Oman, with Gulf delivery by arrangement. Made-to-order and engraved pieces need 7–10 working days at the bench before dispatch.",
       "position": 0
     },
     {

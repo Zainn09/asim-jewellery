@@ -64,7 +64,7 @@ export default async function ContactPage({
                   <dd className="mt-1 text-[0.88rem] leading-relaxed">
                     By appointment
                     <br />
-                    {settings["store.city"] ?? "Lahore"}, {settings["store.country"] ?? "Pakistan"}
+                    {settings["store.city"] ?? "Muscat"}, {settings["store.country"] ?? "Oman"}
                   </dd>
                 </div>
               </div>

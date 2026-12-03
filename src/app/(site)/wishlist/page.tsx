@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Heart, ShoppingBag, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCart, useUI, useWishlist } from "@/components/providers";
-import { formatPrice } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 
 interface SavedItem {
   id: string;
@@ -17,6 +17,7 @@ interface SavedItem {
 }
 
 export default function WishlistPage() {
+  const { price: money, t, locale } = useI18n();
   const { ids, ready, remove, clear } = useWishlist();
   const { addLine } = useCart();
   const { setCartOpen, toast } = useUI();
@@ -88,7 +89,7 @@ export default function WishlistPage() {
                   {item.material}
                   {item.stock === 0 ? " · Made to order" : ""}
                 </p>
-                <p className="mt-1.5 text-[0.86rem] font-semibold">{formatPrice(item.price)}</p>
+                <p className="mt-1.5 text-[0.86rem] font-semibold">{money(item.price)}</p>
               </div>
               <div className="flex items-center gap-2">
                 <button

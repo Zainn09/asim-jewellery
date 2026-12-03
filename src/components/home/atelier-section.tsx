@@ -1,10 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { MoveRight } from "lucide-react";
+import { useI18n } from "@/lib/i18n/provider";
+import { campaignCopy } from "@/lib/i18n/content";
 import { Reveal } from "@/components/brand/reveal";
 import { AtelierViewer } from "@/components/atelier/atelier-viewer";
 import type { Campaign } from "@/lib/store-types";
 
 export function AtelierSection({ campaign }: { campaign?: Campaign }) {
+  const { locale, t } = useI18n();
+  const copy = campaignCopy(campaign, locale);
   return (
     <section
       id="atelier"
@@ -23,16 +29,17 @@ export function AtelierSection({ campaign }: { campaign?: Campaign }) {
       <div className="shell relative grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <Reveal>
-            <p className="eyebrow mb-4 text-[var(--accent)]">{campaign?.eyebrow ?? "The Jewellery Atelier"}</p>
-            <h2 id="atelier-heading" className="display-xl max-w-[14ch]">
-              Beauty is in
-              <span className="italic-accent block text-[var(--accent)]">every detail.</span>
-            </h2>
+            <p className="eyebrow mb-4 text-[var(--accent)]">
+              {copy.eyebrow ?? (locale === "ar" ? "مشغل المجوهرات" : "The Jewellery Atelier")}
+            </p>
+            <h2 id="atelier-heading" className="display-xl max-w-[14ch]">{t("section.atelier")}</h2>
           </Reveal>
           <Reveal delay={120} className="mt-6 space-y-4">
             <p className="lede">
-              {campaign?.copy ??
-                "Explore the form, finish and fine details that make every piece distinctive."}
+              {copy.copy ??
+                (locale === "ar"
+                  ? "اكتشف الشكل والتشطيب والتفاصيل الدقيقة التي تمنح كل قطعة تميّزها."
+                  : "Explore the form, finish and fine details that make every piece distinctive.")}
             </p>
             <ul className="space-y-2.5 text-[0.8rem] text-[var(--ink-soft)]">
               {[
