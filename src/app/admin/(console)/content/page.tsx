@@ -66,6 +66,31 @@ export default async function AdminContentPage({
                 <span className="field-label">Image path</span>
                 <input name="image" defaultValue={campaign.image} className="field" placeholder="/media/…" />
               </label>
+
+              {/*
+                Arabic wording. Rendered RTL so the studio can type it the way it
+                reads, and left blank means the English text is shown instead —
+                never an empty banner.
+              */}
+              <fieldset className="space-y-3 border-t pt-3" style={{ borderColor: "var(--line)" }}>
+                <legend className="field-label">Arabic (optional — falls back to English)</legend>
+                <label className="block">
+                  <span className="field-label">Eyebrow · العربية</span>
+                  <input name="eyebrowAr" defaultValue={campaign.eyebrowAr} dir="rtl" className="field" />
+                </label>
+                <label className="block">
+                  <span className="field-label">Headline · العربية</span>
+                  <input name="titleAr" defaultValue={campaign.titleAr} dir="rtl" className="field" />
+                </label>
+                <label className="block">
+                  <span className="field-label">Supporting copy · العربية</span>
+                  <textarea name="copyAr" defaultValue={campaign.copyAr} dir="rtl" rows={2} className="field resize-y" />
+                </label>
+                <label className="block">
+                  <span className="field-label">CTA label · العربية</span>
+                  <input name="ctaLabelAr" defaultValue={campaign.ctaLabelAr} dir="rtl" className="field" />
+                </label>
+              </fieldset>
             </div>
             <button type="submit" className="btn btn-solid btn-sm mt-4">Save campaign</button>
           </form>

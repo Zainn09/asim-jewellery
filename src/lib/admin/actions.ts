@@ -305,11 +305,17 @@ export async function saveCampaign(formData: FormData) {
   const key = String(formData.get("key") ?? "");
   await mutateStore((store) => {
     const campaign = store.campaigns.find((item) => item.key === key);
+    // Arabic fields are stored empty rather than as "" so the storefront's
+    // `||` fallback to the English copy works on a falsy value.
     const values = {
       eyebrow: String(formData.get("eyebrow") ?? "") || undefined,
+      eyebrowAr: String(formData.get("eyebrowAr") ?? "") || undefined,
       title: String(formData.get("title") ?? ""),
+      titleAr: String(formData.get("titleAr") ?? "") || undefined,
       copy: String(formData.get("copy") ?? "") || undefined,
+      copyAr: String(formData.get("copyAr") ?? "") || undefined,
       ctaLabel: String(formData.get("ctaLabel") ?? "") || undefined,
+      ctaLabelAr: String(formData.get("ctaLabelAr") ?? "") || undefined,
       ctaHref: String(formData.get("ctaHref") ?? "") || undefined,
       image: String(formData.get("image") ?? "") || undefined,
       active: formData.get("active") === "on",
