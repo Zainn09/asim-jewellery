@@ -107,9 +107,14 @@ export function MegaMenu({ variant, collections = [] }: MegaMenuProps) {
   };
 
   return (
+    /*
+      Deliberately not `relative`: the panel below anchors to the nearest
+      positioned ancestor, and that needs to be the sticky <header> so the
+      panel sits flush under it. Anchoring the wrapper would start the panel at
+      the button's own bottom edge, halfway up the bar.
+    */
     <div
       ref={wrapRef}
-      className="relative"
       onMouseEnter={openOnHover}
       onMouseLeave={closeOnLeave}
     >
@@ -141,7 +146,14 @@ export function MegaMenu({ variant, collections = [] }: MegaMenuProps) {
 
       <div
         className={cn(
-          "fixed inset-x-0 top-[var(--header-h,72px)] z-40 origin-top transition-[opacity,transform,visibility] duration-300",
+          /*
+            Anchored to the header's bottom edge rather than a fixed offset from
+            the top of the viewport. The announcement bar sits above the sticky
+            header, so a hard-coded 72px pushed the panel up over the header's
+            own bottom third — the menu appeared to overlap the navigation it
+            belongs to.
+          */
+          "absolute inset-x-0 top-full z-40 origin-top transition-[opacity,transform,visibility] duration-300",
           open
             ? "visible translate-y-0 opacity-100"
             : "invisible -translate-y-2 opacity-0",
