@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Check, ChevronLeft, Loader2, Lock } from "lucide-react";
 import { useCart, useUI } from "@/components/providers";
 import { useI18n } from "@/lib/i18n/provider";
+import { OMAN_GOVERNORATES } from "@/lib/oman";
 import type { CustomerAddress } from "@/lib/store-types";
 import { AddressPicker } from "./address-picker";
 
@@ -28,6 +29,7 @@ export default function CheckoutPage() {
     phone: "",
     address: "",
     city: "",
+    governorate: "Muscat",
     postalCode: "",
     country: "Oman",
     notes: "",
@@ -201,7 +203,7 @@ export default function CheckoutPage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
                 <label htmlFor="city" className="field-label">
-                  City
+                  {t("checkout.city")}
                 </label>
                 <input
                   id="city"
@@ -214,16 +216,22 @@ export default function CheckoutPage() {
                 />
               </div>
               <div>
-                <label htmlFor="postalCode" className="field-label">
-                  Postal code
+                <label htmlFor="governorate" className="field-label">
+                  {t("checkout.governorate")}
                 </label>
-                <input
-                  id="postalCode"
-                  value={form.postalCode}
-                  onChange={(event) => update("postalCode", event.target.value)}
+                <select
+                  id="governorate"
+                  value={form.governorate}
+                  onChange={(event) => update("governorate", event.target.value)}
                   className="field"
-                  autoComplete="postal-code"
-                />
+                  autoComplete="address-level1"
+                >
+                  {OMAN_GOVERNORATES.map((entry) => (
+                    <option key={entry.value} value={entry.value}>
+                      {locale === "ar" ? entry.ar : entry.en}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div>
                 <label htmlFor="country" className="field-label">

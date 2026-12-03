@@ -72,6 +72,7 @@ export default async function AdminOrdersPage({
                     {order.phone ? ` · ${order.phone}` : ""}
                     <br />
                     {order.address}, {order.city}
+                    {order.governorate ? `, ${order.governorate}` : ""}
                     {order.postalCode ? ` ${order.postalCode}` : ""}, {order.country}
                   </p>
                   {order.notes && (

@@ -194,9 +194,12 @@ export async function saveCollection(formData: FormData) {
     const existing = store.collections.find((collection) => collection.id === id);
     const values = {
       name,
+      nameAr: String(formData.get("nameAr") ?? "") || undefined,
       slug: String(formData.get("slug") || slugify(name)),
       tagline: String(formData.get("tagline") ?? "") || undefined,
+      taglineAr: String(formData.get("taglineAr") ?? "") || undefined,
       description: String(formData.get("description") ?? "") || undefined,
+      descriptionAr: String(formData.get("descriptionAr") ?? "") || undefined,
       image: String(formData.get("image") ?? "") || undefined,
       palette: (String(formData.get("palette") ?? "brand") as "brand" | "burgundy" | "emerald") || "brand",
       featured: formData.get("featured") === "on",

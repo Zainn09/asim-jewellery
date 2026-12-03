@@ -64,6 +64,19 @@ export default async function AdminCollectionsPage({
                 <Labeled label="Description">
                   <textarea name="description" defaultValue={collection.description} rows={3} className="field resize-y" />
                 </Labeled>
+
+                {/* Arabic wording; blank falls back to the English above. */}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Labeled label="Name · العربية">
+                    <input name="nameAr" defaultValue={collection.nameAr} dir="rtl" className="field" />
+                  </Labeled>
+                  <Labeled label="Tagline · العربية">
+                    <input name="taglineAr" defaultValue={collection.taglineAr} dir="rtl" className="field" />
+                  </Labeled>
+                </div>
+                <Labeled label="Description · العربية">
+                  <textarea name="descriptionAr" defaultValue={collection.descriptionAr} dir="rtl" rows={3} className="field resize-y" />
+                </Labeled>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Labeled label="Cover image path">
                     <input name="image" defaultValue={collection.image} placeholder="/media/hero-model.webp" className="field" />

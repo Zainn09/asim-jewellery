@@ -177,6 +177,8 @@ export interface Order {
   phone?: string;
   address: string;
   city: string;
+  /** First-level division; Oman routes couriers by governorate. */
+  governorate?: string;
   postalCode?: string;
   country: string;
   notes?: string;
