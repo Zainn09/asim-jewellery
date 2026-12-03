@@ -1,0 +1,148 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, MoveRight } from "lucide-react";
+import type { Campaign } from "@/lib/store-types";
+
+/**
+ * Cinematic opening. A still campaign image is the base layer (never blocks
+ * the page), with an optional muted loop over it when the brand supplies one.
+ * Parallax is a single transform, disabled for reduced motion.
+ */
+export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: string | null }) {
+  const [offset, setOffset] = useState(0);
+  const [videoReady, setVideoReady] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < window.innerHeight * 1.2) setOffset(y * 0.18);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <section
+      ref={ref}
+      aria-label="Asim Jewellery Studio campaign"
+      className="relative isolate flex min-h-[calc(100svh-var(--header-h,72px)-34px)] items-end overflow-hidden"
+      style={{ background: "#0d0c0a" }}
+    >
+      <div className="absolute inset-0 -z-10 overflow-hidden" style={{ transform: `translate3d(0, ${offset}px, 0)` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/media/hero-atelier-1920.webp"
+          alt="A handcrafted silver pendant with a faceted smoky quartz stone resting on warm travertine"
+          className="size-full scale-[1.06] object-cover object-center"
+          fetchPriority="high"
+          width={1920}
+          height={1080}
+        />
+        {videoSrc && (
+          <video
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${videoReady ? "opacity-100" : "opacity-0"}`}
+            src={videoSrc}
+            poster="/media/hero-atelier-1920.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden
+            onCanPlay={() => setVideoReady(true)}
+          />
+        )}
+      </div>
+
+      {/* scrims: legibility without flattening the photograph */}
+      <div
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(105deg, rgba(9,8,7,0.86) 0%, rgba(9,8,7,0.55) 38%, rgba(9,8,7,0.12) 66%, rgba(9,8,7,0.32) 100%)",
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 -z-10 h-1/2"
+        style={{ background: "linear-gradient(to top, rgba(9,8,7,0.9), transparent)" }}
+      />
+
+      <div className="shell relative w-full pb-14 pt-24 text-[#f5f0e6] sm:pb-20">
+        <div className="max-w-[19ch] sm:max-w-[24ch]">
+          <p className="eyebrow mb-6 animate-fade text-[#d6b779]" style={{ animationDelay: "120ms" }}>
+            {campaign?.eyebrow ?? "The Studio · Lahore"}
+          </p>
+          <h1 className="display-hero animate-fade-up" style={{ animationDelay: "200ms" }}>
+            An expression of elegance.
+            <span className="italic-accent mt-2 block text-[#d6b779]">A piece of your story.</span>
+          </h1>
+          <p
+            className="mt-6 max-w-[38ch] text-[0.95rem] leading-relaxed text-[#efe8db]/85 animate-fade-up sm:text-[1.02rem]"
+            style={{ animationDelay: "320ms" }}
+          >
+            {campaign?.copy ??
+              "Discover jewellery created to celebrate individuality, meaningful moments, and timeless beauty."}
+          </p>
+
+          <div className="mt-9 flex flex-col gap-3 animate-fade-up sm:flex-row sm:items-center" style={{ animationDelay: "440ms" }}>
+            <Link href="/collections" className="btn btn-ivory group">
+              Explore collections
+              <MoveRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.6} />
+            </Link>
+            <Link
+              href="/pages/our-story"
+              className="btn border-[#f5f0e6]/45 text-[#f5f0e6] hover:border-[#d6b779] hover:text-[#d6b779]"
+            >
+              Discover our story
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* scroll cue */}
+      <div className="pointer-events-none absolute bottom-5 right-5 hidden items-center gap-3 text-[#f5f0e6]/60 sm:flex">
+        <span className="text-[0.56rem] uppercase tracking-[0.3em]">Scroll</span>
+        <span className="relative block h-12 w-px overflow-hidden bg-[#f5f0e6]/20">
+          <span className="absolute inset-x-0 top-0 h-1/2 animate-[lux-scroll_2.4s_ease-in-out_infinite] bg-[#d6b779]" />
+        </span>
+      </div>
+
+      {/* editorial still inset — desktop only */}
+      <div className="pointer-events-none absolute bottom-0 right-0 hidden w-[26%] max-w-[330px] xl:block">
+        <div className="relative m-6 overflow-hidden border" style={{ borderColor: "rgba(245,240,230,0.18)" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/media/hero-model.webp"
+            alt="Model wearing a fine silver chain with a teardrop pendant"
+            className="aspect-[3/4] w-full object-cover"
+            loading="lazy"
+            width={820}
+            height={1100}
+          />
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes lux-scroll {
+          0% { transform: translateY(-100%); }
+          60%, 100% { transform: translateY(200%); }
+        }
+      `}</style>
+      <a href="#collections-intro" className="sr-only">
+        Skip campaign, jump to collections
+        <ArrowDown />
+      </a>
+    </section>
+  );
+}
