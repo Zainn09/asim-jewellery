@@ -14,6 +14,7 @@
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { SEED_STORE } from "./seed-data";
 import type { CollectionName, StoreShape } from "@/lib/store-types";
 
 export const COLLECTIONS: CollectionName[] = [
@@ -52,42 +53,102 @@ export interface Driver {
 /* ── JSON file driver (default) ────────────────────────────────── */
 const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "store.json");
+// The seed is imported, not read from disk: serverless bundles only trace real
+// imports, so a runtime path into src/ resolves to nothing in production.
 const SEED_FILE = path.join(process.cwd(), "src", "data", "seed-store.json");
 
 let writeQueue: Promise<unknown> = Promise.resolve();
 
+/**
+ * Thrown when the active driver cannot persist. Serverless platforms mount the
+ * application bundle read-only, so a file store can serve the catalogue but
+ * cannot accept an order. Surfacing a clear message beats a stack trace.
+ */
+export class StoreReadOnlyError extends Error {
+  constructor() {
+    super(
+      "This deployment is serving a read-only catalogue. Set DB_DRIVER to pg or mongo with a " +
+        "real database (see README → Database setup) to accept orders, enquiries and edits.",
+    );
+    this.name = "StoreReadOnlyError";
+  }
+}
+
+type FileSystem = Pick<typeof fs, "readFile" | "writeFile" | "mkdir" | "rename">;
+
 export class FileDriver implements Driver {
   readonly kind = "file" as const;
+  /** True once a write has failed, so we stop retrying on every request. */
+  private readOnly = false;
+  /** Held in memory when the filesystem refuses writes (Vercel, Lambda, etc.). */
+  private memory: StoreShape | null = null;
+  private readonly fs: FileSystem;
 
-  async load(): Promise<StoreShape> {
+  /** `fs` is injectable so the read-only fallback can be tested without a container. */
+  constructor(fileSystem: FileSystem = fs) {
+    this.fs = fileSystem;
+  }
+
+  private async readSeed(): Promise<StoreShape> {
+    // Imported copy first (always present in a deployment), on-disk copy second
+    // so a locally edited seed still wins during development.
     try {
-      const raw = await fs.readFile(DATA_FILE, "utf8");
-      return normalize(JSON.parse(raw));
+      return normalize(JSON.parse(await this.fs.readFile(SEED_FILE, "utf8")));
     } catch {
-      // First run: materialise the seed catalogue into the real store file.
-      let seed: StoreShape;
-      try {
-        seed = normalize(JSON.parse(await fs.readFile(SEED_FILE, "utf8")));
-      } catch {
-        seed = emptyStore();
-      }
-      await this.save(seed);
-      return seed;
+      return normalize(SEED_STORE as unknown as StoreShape);
     }
   }
 
+  async load(): Promise<StoreShape> {
+    if (this.memory) return this.memory;
+
+    try {
+      const raw = await this.fs.readFile(DATA_FILE, "utf8");
+      return normalize(JSON.parse(raw));
+    } catch {
+      // No store file yet: try to materialise one, and fall back to serving the
+      // seed from memory when the filesystem is read-only.
+      const seed = await this.readSeed();
+      try {
+        await this.write(seed);
+      } catch {
+        this.readOnly = true;
+        this.memory = seed;
+      }
+      return this.memory ?? seed;
+    }
+  }
+
+  /** Write atomically: a temp file in the same directory, then rename. */
+  private async write(data: StoreShape) {
+    await this.fs.mkdir(DATA_DIR, { recursive: true });
+    const tmp = `${DATA_FILE}.${process.pid}.tmp`;
+    await this.fs.writeFile(tmp, JSON.stringify(data, null, 2), "utf8");
+    await this.fs.rename(tmp, DATA_FILE);
+  }
+
   async save(data: StoreShape): Promise<void> {
+    if (this.readOnly) throw new StoreReadOnlyError();
+
     // Serialise writes so concurrent requests cannot interleave.
     writeQueue = writeQueue.then(async () => {
-      await fs.mkdir(DATA_DIR, { recursive: true });
-      const tmp = `${DATA_FILE}.${process.pid}.tmp`;
-      await fs.writeFile(tmp, JSON.stringify(data, null, 2), "utf8");
-      await fs.rename(tmp, DATA_FILE);
+      try {
+        await this.write(data);
+      } catch (error) {
+        const code = (error as NodeJS.ErrnoException).code;
+        if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
+          this.readOnly = true;
+          this.memory = data;
+          throw new StoreReadOnlyError();
+        }
+        throw error;
+      }
     });
     return writeQueue as Promise<void>;
   }
 
   async describe() {
+    if (this.readOnly) return "Read-only catalogue · seed served from the bundle";
     return "Local JSON store · data/store.json";
   }
 }

@@ -8,6 +8,7 @@
 
 import { cookies } from "next/headers";
 import { loadStore } from "@/lib/db";
+import { authSecret } from "@/lib/site";
 import type { AdminUser, Customer } from "@/lib/store-types";
 
 export const SESSION_COOKIE = "ajs_session";
@@ -18,7 +19,7 @@ const CUSTOMER_DAYS = 30;
 const encoder = new TextEncoder();
 
 function secret() {
-  return encoder.encode(process.env.AUTH_SECRET || "dev-only-insecure-secret");
+  return authSecret();
 }
 
 function toBase64Url(bytes: Uint8Array) {

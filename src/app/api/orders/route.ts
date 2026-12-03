@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { loadStore, mutateStore, newId, nowIso, storeInfo } from "@/lib/db";
+import { StoreReadOnlyError } from "@/lib/db/store";
 import type { Order, OrderItem } from "@/lib/store-types";
 import { orderReference } from "@/lib/utils";
 
@@ -29,19 +30,27 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid request body." },
+      { status: 400 },
+    );
   }
 
   const parsed = orderSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "Please check the form.", field: parsed.error.issues[0]?.path?.[0] },
+      {
+        error: parsed.error.issues[0]?.message ?? "Please check the form.",
+        field: parsed.error.issues[0]?.path?.[0],
+      },
       { status: 422 },
     );
   }
 
   const store = await loadStore();
-  const settings = Object.fromEntries(store.settings.map((setting) => [setting.key, setting.value]));
+  const settings = Object.fromEntries(
+    store.settings.map((setting) => [setting.key, setting.value]),
+  );
   const threshold = Number(settings["store.freeShippingThreshold"] ?? 15000);
   const flat = Number(settings["store.shippingFlat"] ?? 350);
 
@@ -50,9 +59,14 @@ export async function POST(request: Request) {
   // Tracks what this order has already claimed so two lines cannot oversell one product.
   const heldQuantities = new Map<string, number>();
   for (const line of parsed.data.items) {
-    const product = store.products.find((item) => item.id === line.productId && item.status === "PUBLISHED");
+    const product = store.products.find(
+      (item) => item.id === line.productId && item.status === "PUBLISHED",
+    );
     if (!product) {
-      return NextResponse.json({ error: "One of the pieces is no longer available." }, { status: 409 });
+      return NextResponse.json(
+        { error: "One of the pieces is no longer available." },
+        { status: 409 },
+      );
     }
     const variantIds = line.variantId ? line.variantId.split("+") : [];
     const variant = variantIds.length
@@ -93,7 +107,10 @@ export async function POST(request: Request) {
     });
   }
 
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const subtotal = items.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
   const shipping = subtotal >= threshold || subtotal === 0 ? 0 : flat;
   const total = subtotal + shipping;
   const reference = orderReference();
@@ -104,7 +121,8 @@ export async function POST(request: Request) {
     reference,
     status: "PENDING",
     paymentStatus: "UNPAID",
-    paymentMethod: parsed.data.paymentMethod === "COD" ? "Cash on delivery" : "Invoice",
+    paymentMethod:
+      parsed.data.paymentMethod === "COD" ? "Cash on delivery" : "Invoice",
     customerName: parsed.data.customerName,
     email: parsed.data.email.toLowerCase(),
     phone: parsed.data.phone || undefined,
@@ -121,24 +139,41 @@ export async function POST(request: Request) {
     updatedAt: now,
   };
 
-  await mutateStore((draft) => {
-    draft.orders.unshift(order);
-    // Reserve stock for what was sold; the studio can adjust in the console.
-    for (const item of items) {
-      const product = draft.products.find((product) => product.id === item.productId);
-      if (!product) continue;
-      product.stock = Math.max(0, product.stock - item.quantity);
-      product.salesCount += item.quantity;
-      if (item.variant) {
-        for (const variant of product.variants) {
-          if (item.variant.split(" · ").includes(variant.name)) {
-            variant.stock = Math.max(0, variant.stock - item.quantity);
+  try {
+    await mutateStore((draft) => {
+      draft.orders.unshift(order);
+      // Reserve stock for what was sold; the studio can adjust in the console.
+      for (const item of items) {
+        const product = draft.products.find(
+          (product) => product.id === item.productId,
+        );
+        if (!product) continue;
+        product.stock = Math.max(0, product.stock - item.quantity);
+        product.salesCount += item.quantity;
+        if (item.variant) {
+          for (const variant of product.variants) {
+            if (item.variant.split(" · ").includes(variant.name)) {
+              variant.stock = Math.max(0, variant.stock - item.quantity);
+            }
           }
         }
+        product.updatedAt = now;
       }
-      product.updatedAt = now;
+    });
+  } catch (error) {
+    if (error instanceof StoreReadOnlyError) {
+      return NextResponse.json(
+        {
+          error:
+            "This deployment is running on a read-only catalogue, so it cannot record orders. " +
+            "Connect a database (DB_DRIVER=pg or mongo) — see the README.",
+          code: "STORE_READ_ONLY",
+        },
+        { status: 503 },
+      );
     }
-  });
+    throw error;
+  }
 
   const driver = await storeInfo();
 
