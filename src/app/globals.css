@@ -73,9 +73,14 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
 
-  --font-display: "Cormorant Garamond Variable", "Times New Roman", serif;
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-italic: "Cormorant Garamond Variable", serif;
+  /* Arabic faces are listed after the Latin ones in every stack: a browser
+     only downloads a font whose unicode-range it actually needs, so an English
+     visitor never fetches Noto or Amiri, and an Arabic visitor does not see
+     Latin serif glyphs used for Arabic script, which have the wrong
+     proportions and no proper joining forms. */
+  --font-display: "Cormorant Garamond Variable", "Amiri", "Times New Roman", serif;
+  --font-sans: "Manrope Variable", "Noto Sans Arabic Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-italic: "Amiri", "Cormorant Garamond Variable", serif;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -566,7 +571,7 @@ input[type="number"] {
   scrollbar-width: none;
 }
 
-/* ── self-hosted typefaces (latin subsets only) ───────────────── */
+/* ── self-hosted typefaces (latin + arabic subsets) ───────────── */
 @font-face {
   font-family: "Cormorant Garamond Variable";
   font-style: normal;
@@ -598,4 +603,93 @@ input[type="number"] {
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Arabic. Noto Sans Arabic carries the interface; Amiri is the display face,
+   a naskh that suits a jewellery house far better than a Latin serif. */
+@font-face {
+  font-family: "Noto Sans Arabic Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/noto-sans-arabic-arabic-wght.woff2") format("woff2-variations");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74,
+    U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Amiri";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/amiri-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: "Amiri";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fonts/amiri-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* ── right-to-left ────────────────────────────────────────────────
+   Arabic is a joined script: letter-spacing physically breaks the
+   connections between letters and makes text look broken to a native
+   reader, and uppercase has no meaning at all. Both are removed wholesale
+   rather than chased through a hundred `tracking-*` utilities. */
+html[dir="rtl"] *,
+html[dir="rtl"] *::before,
+html[dir="rtl"] *::after {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-feature-settings: normal !important;
+}
+
+/* Latin brand marks stay Latin regardless of interface language. */
+html[dir="rtl"] .latin {
+  font-family: "Cormorant Garamond Variable", "Manrope Variable", serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+  letter-spacing: 0.24em !important;
+}
+
+html[dir="rtl"] .latin-tight {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Arabic display type wants a little more leading than Cormorant's tight
+   setting, and slightly smaller optical sizes — naskh glyphs are wider. */
+html[dir="rtl"] {
+  --font-display: "Amiri", "Cormorant Garamond Variable", serif;
+}
+
+html[dir="rtl"] .display-xl,
+html[dir="rtl"] .display-lg,
+html[dir="rtl"] .display-md {
+  line-height: 1.28;
+  letter-spacing: normal;
+}
+
+/* The italic serif accent is a Latin gesture; Arabic is never set in
+   italics and faux-italic skewing is a common, ugly failure mode. */
+html[dir="rtl"] .italic-accent {
+  font-style: normal;
+}
+
+/* Arrows and chevrons point the other way. */
+html[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* ── logical-property safety net ─────────────────────────────────
+   Tailwind v4 emits logical properties for ps/pe/ms/me but the codebase
+   predates that and uses a few physical left/right utilities. Where a value
+   was hard-coded for LTR, mirror it here rather than rewriting markup. */
+html[dir="rtl"] .rtl-flip-x {
+  transform: translateX(-100%);
 }

@@ -4,6 +4,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics, GoogleTagManager } from "@/components/analytics/google-tags";
 import { Providers } from "@/components/providers";
 import { siteUrl } from "@/lib/site";
+import { resolveLocale } from "@/lib/i18n/locale";
+import { LOCALE_META } from "@/lib/i18n/config";
 import "./globals.css";
 
 const SITE_URL = siteUrl();
@@ -76,9 +78,16 @@ const themeBootstrap = `
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Resolved per request so the document ships with the right language and
+  // writing direction already set — Arabic never renders left-to-right first
+  // and then flips, which would be both ugly and disorienting for screen
+  // readers that announce the page orientation.
+  const locale = await resolveLocale();
+  const meta = LOCALE_META[locale];
+
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang={meta.htmlLang} dir={meta.dir} suppressHydrationWarning className="dark">
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <link
@@ -101,9 +110,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-[var(--bg)]"
         >
-          Skip to content
+          {locale === "ar" ? "تجاوز إلى المحتوى" : "Skip to content"}
         </a>
-        <Providers>{children}</Providers>
+        <Providers locale={locale}>{children}</Providers>
         <Analytics />
         <SpeedInsights />
         {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}

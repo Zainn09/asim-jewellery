@@ -8,7 +8,9 @@ import { Monogram } from "@/components/brand/marks";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useCart, useUI, useWishlist } from "@/components/providers";
 import { MegaMenu, type CollectionPreview } from "@/components/nav/mega-menu";
-import { PRIMARY_NAV, ANNOUNCEMENTS } from "@/data/navigation";
+import { PRIMARY_NAV, announcements, navLabel } from "@/data/navigation";
+import { LanguageSwitcher } from "@/components/nav/language-switcher";
+import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 
 const OVERLAY_ROUTES = new Set(["/"]);
@@ -21,6 +23,7 @@ export function Header({ collections }: { collections: CollectionPreview[] }) {
   const { totals } = useCart();
   const { ids } = useWishlist();
   const { setCartOpen, setSearchOpen, setMenuOpen, menuOpen } = useUI();
+  const { t, locale } = useI18n();
 
   useEffect(() => {
     let last = window.scrollY;
@@ -61,11 +64,11 @@ export function Header({ collections }: { collections: CollectionPreview[] }) {
               type="button"
               onClick={() => setMenuOpen(true)}
               className="grid size-10 place-items-center lg:hidden"
-              aria-label="Open navigation"
+              aria-label={t("nav.menu")}
             >
               <Menu className="size-5" strokeWidth={1.3} />
             </button>
-            <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+            <nav aria-label={locale === "ar" ? "التنقل الرئيسي" : "Primary"} className="hidden items-center gap-7 lg:flex">
               {PRIMARY_NAV.slice(0, 3).map((item) =>
                 item.mega ? (
                   <MegaMenu
@@ -107,21 +110,21 @@ export function Header({ collections }: { collections: CollectionPreview[] }) {
               type="button"
               onClick={() => setSearchOpen(true)}
               className="grid size-10 place-items-center transition-colors hover:text-[var(--accent)]"
-              aria-label="Search the studio"
+              aria-label={t("nav.search")}
             >
               <Search className="size-[18px]" strokeWidth={1.3} />
             </button>
             <Link
               href="/account"
               className="hidden size-10 place-items-center transition-colors hover:text-[var(--accent)] sm:grid"
-              aria-label="Your account"
+              aria-label={t("nav.account")}
             >
               <User className="size-[18px]" strokeWidth={1.3} />
             </Link>
             <Link
               href="/wishlist"
               className="relative hidden size-10 place-items-center transition-colors hover:text-[var(--accent)] sm:grid"
-              aria-label={`Wishlist${ids.length ? `, ${ids.length} saved` : ""}`}
+              aria-label={`${t("nav.wishlist")}${ids.length ? `, ${ids.length}` : ""}`}
             >
               <WishlistGlyph />
               <Counter value={ids.length} />
@@ -130,7 +133,7 @@ export function Header({ collections }: { collections: CollectionPreview[] }) {
               type="button"
               onClick={() => setCartOpen(true)}
               className="relative grid size-10 place-items-center transition-colors hover:text-[var(--accent)]"
-              aria-label={`Shopping bag${totals.count ? `, ${totals.count} items` : ", empty"}`}
+              aria-label={`${t("nav.cart")}${totals.count ? `, ${totals.count}` : ""}`}
             >
               <ShoppingBag className="size-[18px]" strokeWidth={1.3} />
               <Counter value={totals.count} />
@@ -165,13 +168,17 @@ function WishlistGlyph() {
 }
 
 function AnnouncementBar() {
+  const { locale, price } = useI18n();
+  // The threshold is read once from the same default the cart uses, so the
+  // promise in the banner matches what checkout actually charges.
+  const lines = announcements(locale, price(20000));
   const [index, setIndex] = useState(0);
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % ANNOUNCEMENTS.length);
+      setIndex((current) => (current + 1) % lines.length);
     }, 5200);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [lines.length]);
 
   return (
     <div
@@ -182,7 +189,7 @@ function AnnouncementBar() {
         key={index}
         className="animate-fade px-4 py-2 text-[0.6rem] uppercase tracking-[0.22em] sm:text-[0.63rem]"
       >
-        {ANNOUNCEMENTS[index]}
+        {lines[index % lines.length]}
       </p>
     </div>
   );
@@ -193,6 +200,7 @@ function MobileMenu() {
   const pathname = usePathname();
   const { ids } = useWishlist();
   const { totals } = useCart();
+  const { t, locale } = useI18n();
   const [section, setSection] = useState<string | null>(null);
 
   useEffect(() => setMenuOpen(false), [pathname, setMenuOpen]);
@@ -224,7 +232,7 @@ function MobileMenu() {
         style={{ background: "var(--bg)", transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)" }}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu"
+        aria-label={t("nav.menu")}
       >
         <div className="flex items-center justify-between border-b px-5 py-4" style={{ borderColor: "var(--line)" }}>
           <span className="font-[family-name:var(--font-display)] text-lg tracking-[0.34em]">ASIM</span>
@@ -232,7 +240,7 @@ function MobileMenu() {
             type="button"
             onClick={() => setMenuOpen(false)}
             className="grid size-10 place-items-center"
-            aria-label="Close menu"
+            aria-label={t("nav.close")}
           >
             <X className="size-5" strokeWidth={1.3} />
           </button>
@@ -288,30 +296,34 @@ function MobileMenu() {
             })}
             <li>
               <Link href="/gifting" className="block border-b py-4 font-[family-name:var(--font-display)] text-2xl" style={{ borderColor: "var(--line)" }}>
-                Gifting
+                {locale === "ar" ? "الهدايا" : "Gifting"}
               </Link>
             </li>
           </ul>
 
           <div className="mt-8 grid grid-cols-2 gap-3">
             <Link href="/wishlist" className="btn btn-ghost btn-sm">
-              Wishlist {ids.length ? `(${ids.length})` : ""}
+              {t("nav.wishlist")} {ids.length ? `(${ids.length})` : ""}
             </Link>
             <Link href="/account" className="btn btn-ghost btn-sm">
-              Account
+              {t("nav.account")}
             </Link>
             <Link href="/cart" className="btn btn-ghost btn-sm">
-              Bag {totals.count ? `(${totals.count})` : ""}
+              {t("nav.cart")} {totals.count ? `(${totals.count})` : ""}
             </Link>
             <Link href="/contact" className="btn btn-ghost btn-sm">
-              Contact
+              {t("nav.contact")}
             </Link>
           </div>
         </div>
 
         <div className="flex items-center justify-between border-t px-5 py-4" style={{ borderColor: "var(--line)" }}>
-          <span className="text-[0.62rem] uppercase tracking-[0.2em] text-[var(--muted)]">Appearance</span>
+          <span className="text-[0.62rem] uppercase tracking-[0.2em] text-[var(--muted)]">{t("theme.toggle")}</span>
           <ThemeToggle />
+        </div>
+
+        <div className="border-t px-5 py-3" style={{ borderColor: "var(--line)" }}>
+          <LanguageSwitcher variant="bare" />
         </div>
       </div>
     </div>

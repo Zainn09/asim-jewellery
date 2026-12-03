@@ -5,7 +5,13 @@
  * across desktop, mobile and the search panel.
  */
 
-export interface NavLink {
+/** Arabic copy for an item. Optional so a missing translation falls back. */
+export interface NavLabel {
+  labelAr?: string;
+  descriptionAr?: string;
+}
+
+export interface NavLink extends NavLabel {
   label: string;
   href: string;
   icon?: string;
@@ -14,104 +20,129 @@ export interface NavLink {
 
 export interface MegaColumn {
   title: string;
+  titleAr?: string;
   links: NavLink[];
 }
 
-export interface NavItem {
+export interface NavItem extends NavLabel {
   label: string;
   href: string;
   mega?: "shop" | "collections" | "story";
   columns?: MegaColumn[];
 }
 
+/**
+ * Pick the label for the active language.
+ *
+ * Arabic is the primary market, but the English label doubles as the fallback:
+ * an untranslated link degrades to readable English rather than to an empty
+ * gap, and the gap is visible at a glance so it gets fixed.
+ */
+export function navLabel(item: NavLabel & { label: string }, locale: string): string {
+  return locale === "ar" && item.labelAr ? item.labelAr : item.label;
+}
+
+export function navDescription(
+  item: NavLabel & { description?: string },
+  locale: string,
+): string | undefined {
+  return locale === "ar" && item.descriptionAr ? item.descriptionAr : item.description;
+}
+
 export const PRIMARY_NAV: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop", mega: "shop" },
-  { label: "Collections", href: "/collections", mega: "collections" },
-  { label: "New Arrivals", href: "/shop?sort=newest" },
-  { label: "Our Story", href: "/pages/our-story", mega: "story" },
-  { label: "Journal", href: "/journal" },
+  { label: "Home", labelAr: "الرئيسية", href: "/" },
+  { label: "Shop", labelAr: "المتجر", href: "/shop", mega: "shop" },
+  { label: "Collections", labelAr: "المجموعات", href: "/collections", mega: "collections" },
+  { label: "New Arrivals", labelAr: "وصل حديثاً", href: "/shop?sort=newest" },
+  { label: "Our Story", labelAr: "قصتنا", href: "/pages/our-story", mega: "story" },
+  { label: "Journal", labelAr: "المجلة", href: "/journal" },
 ];
 
 export const SHOP_COLUMNS: MegaColumn[] = [
   {
     title: "Shop by Category",
+    titleAr: "تسوّق حسب الفئة",
     links: [
-      { label: "Rings", href: "/shop?category=rings", icon: "circle-dot" },
-      { label: "Necklaces", href: "/shop?category=necklaces", icon: "link" },
-      { label: "Earrings", href: "/shop?category=earrings", icon: "gem" },
-      { label: "Bracelets", href: "/shop?category=bracelets", icon: "circle" },
-      { label: "Bangles", href: "/shop?category=bangles", icon: "circle-ellipsis" },
-      { label: "Pendants", href: "/shop?category=pendants", icon: "diamond" },
-      { label: "Jewellery Sets", href: "/shop?category=sets", icon: "layers" },
-      { label: "Statement Jewellery", href: "/shop?category=statement", icon: "sparkles" },
+      { label: "Rings", labelAr: "خواتم", href: "/shop?category=rings", icon: "circle-dot" },
+      { label: "Necklaces", labelAr: "قلائد", href: "/shop?category=necklaces", icon: "link" },
+      { label: "Earrings", labelAr: "أقراط", href: "/shop?category=earrings", icon: "gem" },
+      { label: "Bracelets", labelAr: "أساور", href: "/shop?category=bracelets", icon: "circle" },
+      { label: "Bangles", labelAr: "غوايش", href: "/shop?category=bangles", icon: "circle-ellipsis" },
+      { label: "Pendants", labelAr: "دلايات", href: "/shop?category=pendants", icon: "diamond" },
+      { label: "Jewellery Sets", labelAr: "أطقم مجوهرات", href: "/shop?category=sets", icon: "layers" },
+      { label: "Statement Jewellery", labelAr: "قطع لافتة", href: "/shop?category=statement", icon: "sparkles" },
     ],
   },
   {
     title: "Shop by Collection",
+    titleAr: "تسوّق حسب المجموعة",
     links: [
-      { label: "Signature Collection", href: "/collections/signature" },
-      { label: "Everyday Elegance", href: "/collections/everyday-elegance" },
-      { label: "Bridal Collection", href: "/collections/bridal" },
-      { label: "Gemstone Collection", href: "/collections/gemstone" },
-      { label: "Personalised Jewellery", href: "/collections/personalised" },
-      { label: "Limited Edition", href: "/collections/limited-edition" },
-      { label: "Best Sellers", href: "/shop?sort=best-selling" },
-      { label: "New Arrivals", href: "/shop?sort=newest" },
+      { label: "Signature Collection", labelAr: "مجموعة التوقيع", href: "/collections/signature" },
+      { label: "Everyday Elegance", labelAr: "أناقة كل يوم", href: "/collections/everyday-elegance" },
+      { label: "Bridal Collection", labelAr: "مجموعة العروس", href: "/collections/bridal" },
+      { label: "Gemstone Collection", labelAr: "مجموعة الأحجار الكريمة", href: "/collections/gemstone" },
+      { label: "Personalised Jewellery", labelAr: "مجوهرات مخصّصة", href: "/collections/personalised" },
+      { label: "Limited Edition", labelAr: "إصدار محدود", href: "/collections/limited-edition" },
+      { label: "Best Sellers", labelAr: "الأكثر طلباً", href: "/shop?sort=best-selling" },
+      { label: "New Arrivals", labelAr: "وصل حديثاً", href: "/shop?sort=newest" },
     ],
   },
   {
     title: "Shop by Occasion",
+    titleAr: "تسوّق حسب المناسبة",
     links: [
-      { label: "Wedding", href: "/shop?occasion=wedding" },
-      { label: "Engagement", href: "/shop?occasion=engagement" },
-      { label: "Anniversary", href: "/shop?occasion=anniversary" },
-      { label: "Birthday", href: "/shop?occasion=birthday" },
-      { label: "Valentine's Day", href: "/shop?occasion=valentines" },
-      { label: "Festive Celebrations", href: "/shop?occasion=festive" },
-      { label: "Everyday Wear", href: "/shop?occasion=everyday" },
-      { label: "Gifts", href: "/gifting" },
+      { label: "Wedding", labelAr: "زفاف", href: "/shop?occasion=wedding" },
+      { label: "Engagement", labelAr: "خطوبة", href: "/shop?occasion=engagement" },
+      { label: "Anniversary", labelAr: "ذكرى سنوية", href: "/shop?occasion=anniversary" },
+      { label: "Birthday", labelAr: "عيد ميلاد", href: "/shop?occasion=birthday" },
+      { label: "Valentine's Day", labelAr: "عيد الحب", href: "/shop?occasion=valentines" },
+      { label: "Festive Celebrations", labelAr: "مناسبات وأعياد", href: "/shop?occasion=festive" },
+      { label: "Everyday Wear", labelAr: "للاستعمال اليومي", href: "/shop?occasion=everyday" },
+      { label: "Gifts", labelAr: "هدايا", href: "/gifting" },
     ],
   },
 ];
 
 export const STORY_LINKS: NavLink[] = [
-  { label: "About the Studio", href: "/pages/our-story", description: "The house, the philosophy, the people behind the bench." },
-  { label: "Our Craftsmanship", href: "/pages/craftsmanship", description: "How each piece moves from sketch to finished form." },
-  { label: "Materials & Care", href: "/pages/materials-and-care", description: "What we work in, and how to keep it beautiful." },
-  { label: "Personalisation", href: "/collections/personalised", description: "Engraving, initials and made-to-order pieces." },
-  { label: "Contact & Support", href: "/contact", description: "Speak with the studio directly." },
+  { label: "About the Studio", labelAr: "عن الاستوديو", href: "/pages/our-story", description: "The house, the philosophy, the people behind the bench.", descriptionAr: "الدار والفلسفة والأيادي التي تعمل خلف الطاولة." },
+  { label: "Our Craftsmanship", labelAr: "حرفتنا", href: "/pages/craftsmanship", description: "How each piece moves from sketch to finished form.", descriptionAr: "كيف تنتقل كل قطعة من الرسم إلى صورتها النهائية." },
+  { label: "Materials & Care", labelAr: "الخامات والعناية", href: "/pages/materials-and-care", description: "What we work in, and how to keep it beautiful.", descriptionAr: "ما نعمل به، وكيف تحافظين على جماله." },
+  { label: "Personalisation", labelAr: "التخصيص", href: "/collections/personalised", description: "Engraving, initials and made-to-order pieces.", descriptionAr: "النقش والأحرف الأولى والقطع المصنوعة حسب الطلب." },
+  { label: "Contact & Support", labelAr: "التواصل والدعم", href: "/contact", description: "Speak with the studio directly.", descriptionAr: "تحدّثي مع الاستوديو مباشرة." },
 ];
 
 export const FOOTER_NAV = [
   {
     title: "Shop",
+    titleAr: "المتجر",
     links: [
-      { label: "All Jewellery", href: "/shop" },
-      { label: "New Arrivals", href: "/shop?sort=newest" },
+      { label: "All Jewellery", labelAr: "كل المجوهرات", href: "/shop" },
+      { label: "New Arrivals", labelAr: "وصل حديثاً", href: "/shop?sort=newest" },
       { label: "Best Sellers", href: "/shop?sort=best-selling" },
-      { label: "Collections", href: "/collections" },
-      { label: "Gifting", href: "/gifting" },
+      { label: "Collections", labelAr: "المجموعات", href: "/collections" },
+      { label: "Gifting", labelAr: "الهدايا", href: "/gifting" },
     ],
   },
   {
     title: "The House",
+    titleAr: "الدار",
     links: [
-      { label: "Our Story", href: "/pages/our-story" },
-      { label: "Craftsmanship", href: "/pages/craftsmanship" },
-      { label: "Materials & Care", href: "/pages/materials-and-care" },
-      { label: "Journal", href: "/journal" },
-      { label: "Contact", href: "/contact" },
+      { label: "Our Story", labelAr: "قصتنا", href: "/pages/our-story" },
+      { label: "Craftsmanship", labelAr: "الحرفية", href: "/pages/craftsmanship" },
+      { label: "Materials & Care", labelAr: "الخامات والعناية", href: "/pages/materials-and-care" },
+      { label: "Journal", labelAr: "المجلة", href: "/journal" },
+      { label: "Contact", labelAr: "تواصل معنا", href: "/contact" },
     ],
   },
   {
     title: "Client Care",
+    titleAr: "خدمة العملاء",
     links: [
-      { label: "Shipping & Returns", href: "/pages/shipping-and-returns" },
-      { label: "Jewellery Care", href: "/pages/materials-and-care" },
-      { label: "FAQs", href: "/faqs" },
-      { label: "Privacy Policy", href: "/pages/privacy-policy" },
-      { label: "Terms & Conditions", href: "/pages/terms" },
+      { label: "Shipping & Returns", labelAr: "الشحن والإرجاع", href: "/pages/shipping-and-returns" },
+      { label: "Jewellery Care", labelAr: "العناية بالمجوهرات", href: "/pages/materials-and-care" },
+      { label: "FAQs", labelAr: "الأسئلة الشائعة", href: "/faqs" },
+      { label: "Privacy Policy", labelAr: "سياسة الخصوصية", href: "/pages/privacy-policy" },
+      { label: "Terms & Conditions", labelAr: "الشروط والأحكام", href: "/pages/terms" },
     ],
   },
 ];
@@ -120,8 +151,23 @@ export const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/asimsilverjewellery" },
 ];
 
-export const ANNOUNCEMENTS = [
-  "Complimentary shipping on orders above Rs 15,000",
-  "Handcrafted in small batches — made to be kept",
-  "Visit the studio on Instagram @asimsilverjewellery",
-];
+/**
+ * The rotating line above the header.
+ *
+ * Figures are interpolated rather than hard-coded so changing the delivery
+ * threshold in the console cannot leave a stale amount scrolling past.
+ */
+export function announcements(locale: string, freeShipping: string): string[] {
+  if (locale === "ar") {
+    return [
+      `توصيل مجاني للطلبات فوق ${freeShipping}`,
+      "تُصنع يدوياً بدفعات صغيرة — لتُحفظ مدى العمر",
+      "زوروا الاستوديو على إنستغرام @asimsilverjewellery",
+    ];
+  }
+  return [
+    `Complimentary delivery on orders above ${freeShipping}`,
+    "Handcrafted in small batches — made to be kept",
+    "Visit the studio on Instagram @asimsilverjewellery",
+  ];
+}

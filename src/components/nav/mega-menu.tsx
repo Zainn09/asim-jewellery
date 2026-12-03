@@ -14,7 +14,14 @@ import {
   MoveRight,
   Sparkles,
 } from "lucide-react";
-import { SHOP_COLUMNS, STORY_LINKS, type MegaColumn } from "@/data/navigation";
+import {
+  SHOP_COLUMNS,
+  STORY_LINKS,
+  navLabel,
+  navDescription,
+  type MegaColumn,
+} from "@/data/navigation";
+import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, ReactNode> = {
@@ -170,12 +177,15 @@ function ShopPanel({ open }: { open: boolean }) {
 }
 
 function MegaColumnView({ column, index }: { column: MegaColumn; index: number }) {
+  const { locale } = useI18n();
   return (
     <div
       className="min-w-0 animate-fade-up"
       style={{ animationDelay: `${80 + index * 45}ms` }}
     >
-      <p className="eyebrow mb-5 text-[var(--accent)]">{column.title}</p>
+      <p className="eyebrow mb-5 text-[var(--accent)]">
+        {locale === "ar" && column.titleAr ? column.titleAr : column.title}
+      </p>
       <ul className="space-y-0.5">
         {column.links.map((link) => (
           <li key={link.href + link.label}>
@@ -188,7 +198,7 @@ function MegaColumnView({ column, index }: { column: MegaColumn; index: number }
                   {ICONS[link.icon] ?? <Circle strokeWidth={1.2} />}
                 </span>
               )}
-              <span className="truncate">{link.label}</span>
+              <span className="truncate">{navLabel(link, locale)}</span>
               <MoveRight
                 aria-hidden
                 className="ml-auto size-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-60"
@@ -298,21 +308,24 @@ function CollectionsPanel({ collections, open }: { collections: CollectionPrevie
 }
 
 function StoryPanel({ open }: { open: boolean }) {
+  const { locale } = useI18n();
   return (
     <PanelShell width="max-w-[680px]">
       <div className="ml-auto">
-        <p className="eyebrow mb-5 text-[var(--accent)]">The House</p>
+        <p className="eyebrow mb-5 text-[var(--accent)]">
+          {locale === "ar" ? "الدار" : "The House"}
+        </p>
         <ul className="divide-y divide-[var(--line)]">
           {STORY_LINKS.map((link, index) => (
             <li key={link.href} className={cn(open ? "animate-fade-up" : "opacity-0")} style={{ animationDelay: `${index * 40}ms` }}>
               <Link href={link.href} className="group flex items-start justify-between gap-6 py-4">
                 <span>
                   <span className="block text-[0.98rem] transition-colors group-hover:text-[var(--accent)]">
-                    {link.label}
+                    {navLabel(link, locale)}
                   </span>
-                  {link.description && (
+                  {navDescription(link, locale) && (
                     <span className="mt-1 block text-[0.78rem] leading-relaxed text-[var(--muted)]">
-                      {link.description}
+                      {navDescription(link, locale)}
                     </span>
                   )}
                 </span>
