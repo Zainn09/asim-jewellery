@@ -118,7 +118,7 @@ export const FOOTER_NAV = [
     links: [
       { label: "All Jewellery", labelAr: "كل المجوهرات", href: "/shop" },
       { label: "New Arrivals", labelAr: "وصل حديثاً", href: "/shop?sort=newest" },
-      { label: "Best Sellers", href: "/shop?sort=best-selling" },
+      { label: "Best Sellers", labelAr: "الأكثر طلباً", href: "/shop?sort=best-selling" },
       { label: "Collections", labelAr: "المجموعات", href: "/collections" },
       { label: "Gifting", labelAr: "الهدايا", href: "/gifting" },
     ],

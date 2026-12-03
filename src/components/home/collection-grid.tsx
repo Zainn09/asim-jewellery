@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Collection } from "@/lib/store-types";
 import { useI18n } from "@/lib/i18n/provider";
+import { collectionText } from "@/lib/i18n/content";
 import { Reveal } from "@/components/brand/reveal";
 
 const SPAN = [
@@ -87,11 +88,11 @@ export function CollectionGrid({
                       {counts[collection.id] ?? 0} {(counts[collection.id] ?? 0) === 1 ? "piece" : "pieces"}
                     </p>
                     <h3 className="font-[family-name:var(--font-display)] text-[1.6rem] leading-tight sm:text-[1.9rem]">
-                      {collection.name}
+                      {collectionText(collection, locale).name}
                     </h3>
-                    {collection.tagline && (
+                    {collectionText(collection, locale).tagline && (
                       <p className="mt-1 max-w-[30ch] text-[0.78rem] leading-relaxed text-[#f5f0e6]/70">
-                        {collection.tagline}
+                        {collectionText(collection, locale).tagline}
                       </p>
                     )}
                   </div>

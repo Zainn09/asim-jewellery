@@ -58,8 +58,12 @@ export interface Collection {
   id: ID;
   slug: string;
   name: string;
+  /** Arabic name; the storefront falls back to `name` when absent. */
+  nameAr?: string;
   tagline?: string;
+  taglineAr?: string;
   description?: string;
+  descriptionAr?: string;
   image?: string;
   heroImage?: string;
   palette?: "brand" | "burgundy" | "emerald";

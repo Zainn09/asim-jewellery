@@ -10,11 +10,11 @@ import { useI18n } from "@/lib/i18n/provider";
 
 type TabKey = "best" | "new" | "loved" | "featured";
 
-const TAB_LABELS: Record<TabKey, string> = {
-  best: "Best Sellers",
-  new: "New Arrivals",
-  loved: "Most Loved",
-  featured: "Featured Pieces",
+const TAB_LABELS: Record<TabKey, { en: string; ar: string }> = {
+  best: { en: "Best Sellers", ar: "الأكثر طلباً" },
+  new: { en: "New Arrivals", ar: "وصل حديثاً" },
+  loved: { en: "Most Loved", ar: "الأكثر تفضيلاً" },
+  featured: { en: "Featured Pieces", ar: "قطع مختارة" },
 };
 
 /**
@@ -67,7 +67,7 @@ export function Merchandising({ products }: { products: HydratedProduct[] }) {
                 tab === key ? "text-[var(--ink)]" : "text-[var(--muted)] hover:text-[var(--ink)]",
               )}
             >
-              {TAB_LABELS[key]}
+              {TAB_LABELS[key][locale]}
               <span
                 className={cn(
                   "absolute inset-x-3 -bottom-px h-px bg-[var(--accent)] transition-transform duration-300",

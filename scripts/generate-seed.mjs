@@ -22,10 +22,24 @@ const categories = [
   cat("statement", "Statement Jewellery", "For the rooms that remember", "sparkles", 8),
 ];
 
-const collection = (slug, name, tagline, palette, position, featured, editorial, description) => ({
-  id: `col_${slug}`, slug, name, tagline, palette, position, featured, editorial,
-  description, image: null, heroImage: null,
-});
+// Arabic label and tagline per collection slug, so the generator emits the
+// same bilingual catalogue the storefront reads.
+const COLLECTION_AR = {
+  signature: ["مجموعة التوقيع", "الدار في أنقى صورها"],
+  "everyday-elegance": ["أناقة كل يوم", "قطع لا تنتظر مناسبة"],
+  bridal: ["مجموعة العروس", "ليوم يبدأ كل شيء"],
+  gemstone: ["مجموعة الأحجار الكريمة", "لون وقطع ونار هادئة"],
+  personalised: ["مجوهرات مخصّصة", "كلماتك، أحرفك الأولى، معناك"],
+  "limited-edition": ["إصدار محدود", "دفعات صغيرة، لا تتكرر"],
+};
+
+const collection = (slug, name, tagline, palette, position, featured, editorial, description) => {
+  const [nameAr, taglineAr] = COLLECTION_AR[slug] ?? [];
+  return {
+    id: `col_${slug}`, slug, name, nameAr, tagline, taglineAr, palette, position, featured, editorial,
+    description, image: null, heroImage: null,
+  };
+};
 
 const collections = [
   collection("signature", "Signature Collection", "The house in its purest form", "brand", 1, true, true,

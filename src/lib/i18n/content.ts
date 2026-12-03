@@ -20,3 +20,20 @@ export function campaignCopy(campaign: Campaign | undefined, locale: Locale) {
     image: campaign?.image,
   };
 }
+
+/**
+ * Collection name and tagline in the active language.
+ *
+ * Collections are catalogue content kept in the database, so their Arabic
+ * lives there too — editable per collection — with the English as fallback.
+ */
+export function collectionText(
+  collection: { name: string; nameAr?: string; tagline?: string; taglineAr?: string },
+  locale: Locale,
+) {
+  const ar = locale === "ar";
+  return {
+    name: (ar && collection.nameAr) || collection.name,
+    tagline: (ar && collection.taglineAr) || collection.tagline,
+  };
+}

@@ -176,7 +176,7 @@ export function CartDrawer() {
             </dl>
             <Link href="/checkout" onClick={() => setCartOpen(false)} className="btn btn-solid btn-block mt-4">
               {t("cart.checkout")}
-              <ArrowRight className="size-3.5" strokeWidth={1.6} />
+              <ArrowRight className="size-3.5 rtl:rotate-180" strokeWidth={1.6} />
             </Link>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Link href="/cart" onClick={() => setCartOpen(false)} className="btn btn-ghost btn-sm">

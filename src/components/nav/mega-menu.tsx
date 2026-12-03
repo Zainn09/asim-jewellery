@@ -22,6 +22,7 @@ import {
   type MegaColumn,
 } from "@/data/navigation";
 import { useI18n } from "@/lib/i18n/provider";
+import { collectionText } from "@/lib/i18n/content";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, ReactNode> = {
@@ -38,7 +39,9 @@ const ICONS: Record<string, ReactNode> = {
 export interface CollectionPreview {
   slug: string;
   name: string;
+  nameAr?: string;
   tagline?: string;
+  taglineAr?: string;
   image?: string;
   count: number;
 }
@@ -54,6 +57,7 @@ export interface MegaMenuProps {
  * pointer between columns does not, because the panel is the hover target.
  */
 export function MegaMenu({ variant, collections = [] }: MegaMenuProps) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -121,7 +125,11 @@ export function MegaMenu({ variant, collections = [] }: MegaMenuProps) {
           open ? "text-[var(--accent)]" : "hover:text-[var(--accent)]",
         )}
       >
-        {variant === "shop" ? "Shop" : variant === "collections" ? "Collections" : "Our Story"}
+        {variant === "shop"
+          ? t("nav.shop")
+          : variant === "collections"
+            ? t("nav.collections")
+            : t("nav.story")}
         <span
           aria-hidden
           className={cn(
@@ -212,6 +220,7 @@ function MegaColumnView({ column, index }: { column: MegaColumn; index: number }
 }
 
 function GiftingPanel({ open }: { open: boolean }) {
+  const { locale } = useI18n();
   return (
     <div
       className="relative min-h-[280px] overflow-hidden animate-fade-up"
@@ -234,13 +243,17 @@ function GiftingPanel({ open }: { open: boolean }) {
             }}
           />
           <div className="relative flex h-full flex-col justify-end p-6 text-[#f5f0e6]">
-            <p className="eyebrow mb-2 text-[#d6b779]">The Art of Giving</p>
+            <p className="eyebrow mb-2 text-[#d6b779]">
+              {locale === "ar" ? "فنّ الإهداء" : "The Art of Giving"}
+            </p>
             <p className="mb-4 max-w-[24ch] font-[family-name:var(--font-display)] text-[1.55rem] leading-[1.1]">
-              Discover pieces that make every moment unforgettable.
+              {locale === "ar"
+                ? "اكتشف قطعاً تجعل كل لحظة لا تُنسى."
+                : "Discover pieces that make every moment unforgettable."}
             </p>
             <span className="inline-flex items-center gap-2 text-[0.63rem] font-semibold uppercase tracking-[0.2em]">
-              Explore gifting
-              <MoveRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              {locale === "ar" ? "استكشف الهدايا" : "Explore gifting"}
+              <MoveRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
             </span>
           </div>
         </div>
@@ -250,16 +263,21 @@ function GiftingPanel({ open }: { open: boolean }) {
 }
 
 function CollectionsPanel({ collections, open }: { collections: CollectionPreview[]; open: boolean }) {
+  const { locale } = useI18n();
   return (
     <PanelShell width="max-w-[1420px]">
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
-          <p className="eyebrow text-[var(--accent)]">The Collections</p>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl">Six ways into the house</p>
+          <p className="eyebrow text-[var(--accent)]">
+            {locale === "ar" ? "المجموعات" : "The Collections"}
+          </p>
+          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl">
+            {locale === "ar" ? "ستّ طرق إلى الدار" : "Six ways into the house"}
+          </p>
         </div>
         <Link href="/collections" className="link-line text-[var(--ink-soft)] hover:text-[var(--accent)]">
-          View all
-          <MoveRight aria-hidden className="size-3.5" />
+          {locale === "ar" ? "عرض الكل" : "View all"}
+          <MoveRight aria-hidden className="size-3.5 rtl:rotate-180" />
         </Link>
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
@@ -294,7 +312,9 @@ function CollectionsPanel({ collections, open }: { collections: CollectionPrevie
                 style={{ background: "linear-gradient(to top, rgba(15,13,10,0.78), transparent 62%)" }}
               />
               <div className="absolute inset-x-0 bottom-0 p-3 text-[#f5f0e6]">
-                <p className="font-[family-name:var(--font-display)] text-[1.02rem] leading-tight">{collection.name}</p>
+                <p className="font-[family-name:var(--font-display)] text-[1.02rem] leading-tight">
+                  {collectionText(collection, locale).name}
+                </p>
                 <p className="mt-1 text-[0.62rem] uppercase tracking-[0.14em] opacity-75">
                   {collection.count} {collection.count === 1 ? "piece" : "pieces"}
                 </p>

@@ -2,10 +2,12 @@
 
 import { Suspense, lazy, useEffect, useState } from "react";
 import { Loader2, RotateCcw } from "lucide-react";
+import { useI18n } from "@/lib/i18n/provider";
 
 const Scene = lazy(() => import("./atelier-scene"));
 
 export function AtelierViewer() {
+  const { locale } = useI18n();
   const [mounted, setMounted] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -30,17 +32,27 @@ export function AtelierViewer() {
           loading="lazy"
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-          <p className="eyebrow text-[var(--accent)]">Interactive atelier</p>
+          <p className="eyebrow text-[var(--accent)]">
+            {locale === "ar" ? "المشغل التفاعلي" : "Interactive atelier"}
+          </p>
           <p className="max-w-[30ch] font-[family-name:var(--font-display)] text-[1.4rem] leading-tight sm:text-[1.7rem]">
-            Load the 3D demonstration ring and explore finishes and stones.
+            {locale === "ar"
+              ? "حمّلي خاتم العرض ثلاثي الأبعاد واستكشفي التشطيبات والأحجار."
+              : "Load the 3D demonstration ring and explore finishes and stones."}
           </p>
           <button type="button" onClick={() => setMounted(true)} className="btn btn-solid btn-sm mt-1">
-            {reducedMotion ? "Open the still atelier" : "Open the atelier"}
+            {reducedMotion
+              ? locale === "ar" ? "افتحي المشغل الثابت" : "Open the still atelier"
+              : locale === "ar" ? "افتحي المشغل" : "Open the atelier"}
           </button>
           <p className="text-[0.62rem] leading-relaxed text-[var(--muted)]">
-            {reducedMotion
-              ? "Your device asks for reduced motion — the scene opens without orbit animation."
-              : "Loads a small 3D scene on demand — nothing loads until you ask."}
+            {locale === "ar"
+              ? reducedMotion
+                ? "جهازك يطلب تقليل الحركة — يُفتح المشهد دون دوران."
+                : "يحمّل مشهداً ثلاثي الأبعاد صغيراً عند الطلب — لا شيء يُحمَّل قبل ذلك."
+              : reducedMotion
+                ? "Your device asks for reduced motion — the scene opens without orbit animation."
+                : "Loads a small 3D scene on demand — nothing loads until you ask."}
           </p>
         </div>
       </div>

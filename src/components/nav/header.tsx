@@ -82,7 +82,7 @@ export function Header({ collections }: { collections: CollectionPreview[] }) {
                     href={item.href}
                     className="text-[0.7rem] font-medium uppercase tracking-[0.18em] transition-colors hover:text-[var(--accent)]"
                   >
-                    {item.label}
+                    {navLabel(item, locale)}
                   </Link>
                 ),
               )}
@@ -264,7 +264,7 @@ function MobileMenu() {
                       <button
                         type="button"
                         aria-expanded={expanded}
-                        aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label}`}
+                        aria-label={`${expanded ? (locale === "ar" ? "إغلاق" : "Collapse") : locale === "ar" ? "فتح" : "Expand"} ${navLabel(item, locale)}`}
                         onClick={() => setSection(expanded ? null : item.label)}
                         className="grid size-10 place-items-center text-[var(--muted)]"
                       >
@@ -281,7 +281,7 @@ function MobileMenu() {
                             {collectionsPreviewSeed.map((entry) => (
                               <li key={entry.href}>
                                 <Link href={entry.href} className="block py-2 text-sm text-[var(--ink-soft)]">
-                                  {entry.label}
+                                  {navLabel(entry, locale)}
                                 </Link>
                               </li>
                             ))}
@@ -331,26 +331,29 @@ function MobileMenu() {
 }
 
 const collectionsPreviewSeed = [
-  { label: "All Collections", href: "/collections" },
-  { label: "Signature", href: "/collections/signature" },
-  { label: "Everyday Elegance", href: "/collections/everyday-elegance" },
-  { label: "Bridal", href: "/collections/bridal" },
-  { label: "Gemstone", href: "/collections/gemstone" },
-  { label: "Personalised", href: "/collections/personalised" },
-  { label: "Limited Edition", href: "/collections/limited-edition" },
+  { label: "All Collections", labelAr: "كل المجموعات", href: "/collections" },
+  { label: "Signature", labelAr: "التوقيع", href: "/collections/signature" },
+  { label: "Everyday Elegance", labelAr: "أناقة كل يوم", href: "/collections/everyday-elegance" },
+  { label: "Bridal", labelAr: "العروس", href: "/collections/bridal" },
+  { label: "Gemstone", labelAr: "الأحجار الكريمة", href: "/collections/gemstone" },
+  { label: "Personalised", labelAr: "المخصّصة", href: "/collections/personalised" },
+  { label: "Limited Edition", labelAr: "إصدار محدود", href: "/collections/limited-edition" },
 ];
 
 function MobileLinkGroups() {
+  const { locale } = useI18n();
   return (
     <div className="pb-4">
       {SHOP_COLUMN_TITLES.map((title, index) => (
-        <div key={title} className={index > 0 ? "mt-4" : ""}>
-          <p className="eyebrow mb-2 text-[var(--accent)]">{title}</p>
+        <div key={title.en} className={index > 0 ? "mt-4" : ""}>
+          <p className="eyebrow mb-2 text-[var(--accent)]">
+            {locale === "ar" ? title.ar : title.en}
+          </p>
           <ul className="grid grid-cols-2 gap-x-4">
             {SHOP_COLUMN_LINKS[index].map((link) => (
               <li key={link.href + link.label}>
                 <Link href={link.href} className="block py-1.5 text-[0.83rem] text-[var(--ink-soft)]">
-                  {link.label}
+                  {navLabel(link, locale)}
                 </Link>
               </li>
             ))}
@@ -362,12 +365,13 @@ function MobileLinkGroups() {
 }
 
 function MobileStoryLinks() {
+  const { locale } = useI18n();
   return (
     <ul className="pb-4">
       {STORY_ITEMS.map((link) => (
         <li key={link.href}>
           <Link href={link.href} className="block py-2 text-sm text-[var(--ink-soft)]">
-            {link.label}
+            {locale === "ar" ? link.labelAr : link.label}
           </Link>
         </li>
       ))}
@@ -378,6 +382,10 @@ function MobileStoryLinks() {
 // Static mirrors of the mega-menu data, imported separately to keep the
 // mobile drawer dependency-free and instantly expandable.
 import { SHOP_COLUMNS, STORY_LINKS } from "@/data/navigation";
-const SHOP_COLUMN_TITLES = SHOP_COLUMNS.map((column) => column.title);
+const SHOP_COLUMN_TITLES = SHOP_COLUMNS.map((column) => ({ en: column.title, ar: column.titleAr ?? column.title }));
 const SHOP_COLUMN_LINKS = SHOP_COLUMNS.map((column) => column.links);
-const STORY_ITEMS = STORY_LINKS.map((link) => ({ label: link.label, href: link.href }));
+const STORY_ITEMS = STORY_LINKS.map((link) => ({
+  label: link.label,
+  labelAr: link.labelAr ?? link.label,
+  href: link.href,
+}));

@@ -15,7 +15,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     .map((collection) => ({
       slug: collection.slug,
       name: collection.name,
+      nameAr: collection.nameAr,
       tagline: collection.tagline,
+      taglineAr: collection.taglineAr,
       image: collection.image ?? undefined,
       count: store.products.filter((p) => p.status === "PUBLISHED" && p.collectionId === collection.id).length,
     }));

@@ -90,43 +90,43 @@ export function BrandStory({ studioImage }: { studioImage?: string }) {
 
 const SERVICES = [
   {
-    title: "Secure payment",
-    copy: "Checkout runs over an encrypted connection. Payment is arranged with the studio directly — no card details are ever collected or stored here.",
+    title: "Secure payment", titleAr: "دفع آمن",
+    copyAr: "يُرتَّب الدفع مباشرة مع الاستوديو — لا تُجمع بيانات البطاقات هنا إطلاقاً.", copy: "Checkout runs over an encrypted connection. Payment is arranged with the studio directly — no card details are ever collected or stored here.",
     href: "/pages/shipping-and-returns",
     link: "Payment & security",
     glyph: "lock",
   },
   {
-    title: "Shipping",
-    copy: "In-stock pieces dispatch within 2 working days. Complimentary delivery above 20.000 OMR anywhere in Oman; the Gulf by arrangement.",
+    title: "Shipping", titleAr: "التوصيل",
+    copyAr: "تُشحن القطع المتوفرة خلال يومَي عمل. توصيل مجاني فوق 20.000 ر.ع. داخل عُمان، وخليجياً بالترتيب.", copy: "In-stock pieces dispatch within 2 working days. Complimentary delivery above 20.000 OMR anywhere in Oman; the Gulf by arrangement.",
     href: "/pages/shipping-and-returns",
     link: "Delivery details",
     glyph: "truck",
   },
   {
-    title: "Returns & exchanges",
-    copy: "Unworn pieces may be returned within 14 days. Engraved and made-to-order pieces are final sale unless faulty.",
+    title: "Returns & exchanges", titleAr: "الإرجاع والاستبدال",
+    copyAr: "يمكن إرجاع القطع غير المستعملة خلال ١٤ يوماً. القطع المنقوشة والمصنوعة حسب الطلب نهائية إلا إذا كانت معيبة.", copy: "Unworn pieces may be returned within 14 days. Engraved and made-to-order pieces are final sale unless faulty.",
     href: "/pages/shipping-and-returns",
     link: "Read the policy",
     glyph: "return",
   },
   {
-    title: "Jewellery care",
-    copy: "Care notes come with every piece. Repolishing, clasp repair and re-stringing are available at the bench.",
+    title: "Jewellery care", titleAr: "العناية بالمجوهرات",
+    copyAr: "تأتي بطاقة العناية مع كل قطعة. إعادة التلميع وإصلاح الإغلاق وإعادة النظم متاحة في الاستوديو.", copy: "Care notes come with every piece. Repolishing, clasp repair and re-stringing are available at the bench.",
     href: "/pages/materials-and-care",
     link: "Care guide",
     glyph: "care",
   },
   {
-    title: "Product assistance",
-    copy: "Unsure of a size, a chain length or a stone? Write to the studio and a person who makes the pieces will answer.",
+    title: "Product assistance", titleAr: "مساعدة حول القطعة",
+    copyAr: "غير متأكدة من المقاس أو طول السلسلة أو الحجر؟ راسلي الاستوديو وسيجيبك شخص يصنع القطع نفسه.", copy: "Unsure of a size, a chain length or a stone? Write to the studio and a person who makes the pieces will answer.",
     href: "/contact",
     link: "Ask the studio",
     glyph: "chat",
   },
   {
-    title: "Personalised support",
-    copy: "Engraving, initials, custom sizing and short-notice bridal requests can all be arranged directly.",
+    title: "Personalised support", titleAr: "دعم مخصّص",
+    copyAr: "النقش والأحرف الأولى والمقاسات الخاصة وطلبات العروس المستعجلة — كلها تُرتَّب مباشرة.", copy: "Engraving, initials, custom sizing and short-notice bridal requests can all be arranged directly.",
     href: "/collections/personalised",
     link: "Personalisation",
     glyph: "pen",
@@ -134,18 +134,23 @@ const SERVICES = [
 ];
 
 export function ServiceStrip() {
+  const { locale, t } = useI18n();
   return (
     <section className="border-y py-16 sm:py-20" style={{ borderColor: "var(--line)", background: "var(--bg-deep)" }} aria-labelledby="service-heading">
       <div className="shell">
         <Reveal className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow mb-3 text-[var(--accent)]">Buying with confidence</p>
+            <p className="eyebrow mb-3 text-[var(--accent)]">
+              {locale === "ar" ? "شراء بثقة" : "Buying with confidence"}
+            </p>
             <h2 id="service-heading" className="display-lg max-w-[22ch]">
-              Everything you need to decide, and everything after.
+              {locale === "ar"
+                ? "كل ما تحتاجينه للقرار، وكل ما بعده."
+                : "Everything you need to decide, and everything after."}
             </h2>
           </div>
           <Link href="/faqs" className="link-line self-start text-[var(--ink-soft)] hover:text-[var(--accent)] sm:self-auto">
-            All FAQs
+            {locale === "ar" ? "كل الأسئلة" : "All FAQs"}
           </Link>
         </Reveal>
 
@@ -153,11 +158,15 @@ export function ServiceStrip() {
           {SERVICES.map((service) => (
             <div key={service.title} className="group flex flex-col p-5" style={{ background: "var(--bg)" }}>
               <ServiceGlyph kind={service.glyph} />
-              <h3 className="mt-4 text-[0.8rem] font-semibold uppercase tracking-[0.12em]">{service.title}</h3>
-              <p className="mt-2 flex-1 text-[0.78rem] leading-relaxed text-[var(--muted)]">{service.copy}</p>
+              <h3 className="mt-4 text-[0.8rem] font-semibold uppercase tracking-[0.12em]">
+                {locale === "ar" && service.titleAr ? service.titleAr : service.title}
+              </h3>
+              <p className="mt-2 flex-1 text-[0.78rem] leading-relaxed text-[var(--muted)]">
+                {locale === "ar" && service.copyAr ? service.copyAr : service.copy}
+              </p>
               <Link href={service.href} className="mt-4 inline-flex items-center gap-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
                 {service.link}
-                <ArrowUpRight className="size-3" />
+                <ArrowUpRight className="size-3 rtl:-scale-x-100" />
               </Link>
             </div>
           ))}

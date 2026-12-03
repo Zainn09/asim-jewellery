@@ -7,6 +7,7 @@ import type { HydratedProduct } from "@/lib/db";
 import { ProductCard } from "@/components/commerce/product-card";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/brand/reveal";
+import { useI18n } from "@/lib/i18n/provider";
 
 /**
  * "The Meaning Behind the Piece" — a rule-based discovery experience.
@@ -15,19 +16,19 @@ import { Reveal } from "@/components/brand/reveal";
  */
 
 const OCCASIONS = [
-  { key: "love", label: "Love & Romance", copy: "For the person, and the moment.", occasions: ["anniversary", "valentines", "engagement"], colours: ["Silver / Ivory", "Rose Gold"] },
-  { key: "beginning", label: "A New Beginning", copy: "A first piece, or a fresh start.", occasions: ["everyday", "birthday"], colours: ["Silver"] },
-  { key: "milestone", label: "A Personal Milestone", copy: "Something earned and kept.", occasions: ["anniversary", "festive"], colours: ["Silver / Black", "Gold / Ivory"] },
-  { key: "friendship", label: "Friendship", copy: "Small, shared, worn often.", occasions: ["everyday", "gift"], colours: ["Silver"] },
-  { key: "family", label: "Family", copy: "Names, initials and heirloom intent.", occasions: ["gift", "wedding"], colours: ["Silver / Ivory"] },
-  { key: "self", label: "A Gift to Myself", copy: "No occasion required.", occasions: ["everyday", "festive"], colours: ["Silver"] },
-  { key: "wedding", label: "Wedding & Commitment", copy: "For the day that begins everything.", occasions: ["wedding", "engagement"], colours: ["Silver / Ivory", "Gold / Ivory"] },
-  { key: "just", label: "Just Because", copy: "The most honest reason.", occasions: ["everyday", "gift"], colours: ["Silver"] },
+  { key: "love", label: "Love & Romance", labelAr: "الحب والرومانسية", copy: "For the person, and the moment.", copyAr: "للفرد، وللحظة.", occasions: ["anniversary", "valentines", "engagement"], colours: ["Silver / Ivory", "Rose Gold"] },
+  { key: "beginning", label: "A New Beginning", labelAr: "بداية جديدة", copy: "A first piece, or a fresh start.", copyAr: "قطعة أولى، أو بداية مختلفة.", occasions: ["everyday", "birthday"], colours: ["Silver"] },
+  { key: "milestone", label: "A Personal Milestone", labelAr: "محطة شخصية", copy: "Something earned and kept.", copyAr: "شيء يُستحق ويُحفظ.", occasions: ["anniversary", "festive"], colours: ["Silver / Black", "Gold / Ivory"] },
+  { key: "friendship", label: "Friendship", labelAr: "الصداقة", copy: "Small, shared, worn often.", copyAr: "صغيرة، مشتركة، تُلبس كثيراً.", occasions: ["everyday", "gift"], colours: ["Silver"] },
+  { key: "family", label: "Family", labelAr: "العائلة", copy: "Names, initials and heirloom intent.", copyAr: "أسماء وأحرف أولى ونية إرث.", occasions: ["gift", "wedding"], colours: ["Silver / Ivory"] },
+  { key: "self", label: "A Gift to Myself", labelAr: "هدية لنفسي", copy: "No occasion required.", copyAr: "لا تحتاج مناسبة.", occasions: ["everyday", "festive"], colours: ["Silver"] },
+  { key: "wedding", label: "Wedding & Commitment", labelAr: "الزفاف والالتزام", copy: "For the day that begins everything.", copyAr: "ليوم يبدأ كل شيء.", occasions: ["wedding", "engagement"], colours: ["Silver / Ivory", "Gold / Ivory"] },
+  { key: "just", label: "Just Because", labelAr: "دون سبب", copy: "The most honest reason.", copyAr: "أصدق الأسباب.", occasions: ["everyday", "gift"], colours: ["Silver"] },
 ];
 
 const STYLES = [
-  { key: "minimal", label: "Minimal & Timeless", copy: "Fine lines, quiet detail.", collections: ["everyday-elegance", "signature"] },
-  { key: "bold", label: "Bold & Artistic", copy: "Sculptural, irregular, present.", collections: ["limited-edition", "signature"] },
+  { key: "minimal", label: "Minimal & Timeless", labelAr: "بسيط وخالد", copy: "Fine lines, quiet detail.", copyAr: "خطوط رفيعة، تفصيل هادئ.", collections: ["everyday-elegance", "signature"] },
+  { key: "bold", label: "Bold & Artistic", labelAr: "جسور وفني", copy: "Sculptural, irregular, present.", copyAr: "نحتي، غير منتظم، حاضر.", collections: ["limited-edition", "signature"] },
   { key: "classic", label: "Classic & Elegant", copy: "Proportion and restraint.", collections: ["bridal", "signature"] },
   { key: "modern", label: "Modern & Distinctive", copy: "Colour and contrast.", collections: ["gemstone", "personalised"] },
 ];
@@ -35,6 +36,7 @@ const STYLES = [
 type Step = 1 | 2 | 3;
 
 export function MeaningDiscovery({ products }: { products: HydratedProduct[] }) {
+  const { locale, t } = useI18n();
   const [step, setStep] = useState<Step>(1);
   const [occasion, setOccasion] = useState<string | null>(null);
   const [style, setStyle] = useState<string | null>(null);
@@ -73,14 +75,14 @@ export function MeaningDiscovery({ products }: { products: HydratedProduct[] }) 
     >
       <div className="shell">
         <Reveal className="mx-auto mb-12 max-w-[52ch] text-center">
-          <p className="eyebrow mb-4 text-[var(--accent)]">The meaning behind the piece</p>
-          <h2 id="meaning-heading" className="display-xl">
-            Some moments deserve
-            <span className="italic-accent block text-[var(--accent)]">to last forever.</span>
-          </h2>
+          <p className="eyebrow mb-4 text-[var(--accent)]">
+            {locale === "ar" ? "المعنى خلف القطعة" : "The meaning behind the piece"}
+          </p>
+          <h2 id="meaning-heading" className="display-xl">{t("section.discovery")}</h2>
           <p className="lede mx-auto mt-5 text-center">
-            Find a piece that says what words sometimes cannot. Two questions, a considered selection — nothing to
-            sign up for.
+            {locale === "ar"
+              ? "اعثري على قطعة تقول ما تعجز عنه الكلمات أحياناً. سؤالان، واختيار مدروس — دون أي تسجيل."
+              : "Find a piece that says what words sometimes cannot. Two questions, a considered selection — nothing to sign up for."}
           </p>
         </Reveal>
 
@@ -115,8 +117,12 @@ export function MeaningDiscovery({ products }: { products: HydratedProduct[] }) 
                         : "border-[var(--line)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]",
                     )}
                   >
-                    <span className="font-[family-name:var(--font-display)] text-[1.12rem] leading-tight">{item.label}</span>
-                    <span className="mt-3 text-[0.66rem] leading-relaxed text-[var(--muted)]">{item.copy}</span>
+                    <span className="font-[family-name:var(--font-display)] text-[1.12rem] leading-tight">
+                      {locale === "ar" && item.labelAr ? item.labelAr : item.label}
+                    </span>
+                    <span className="mt-3 text-[0.66rem] leading-relaxed text-[var(--muted)]">
+                      {locale === "ar" && item.copyAr ? item.copyAr : item.copy}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -145,8 +151,12 @@ export function MeaningDiscovery({ products }: { products: HydratedProduct[] }) 
                     className="group flex min-h-[116px] flex-col justify-between border p-4 text-left transition-all duration-400 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
                     style={{ borderColor: "var(--line)" }}
                   >
-                    <span className="font-[family-name:var(--font-display)] text-[1.12rem] leading-tight">{item.label}</span>
-                    <span className="mt-3 text-[0.66rem] leading-relaxed text-[var(--muted)]">{item.copy}</span>
+                    <span className="font-[family-name:var(--font-display)] text-[1.12rem] leading-tight">
+                      {locale === "ar" && item.labelAr ? item.labelAr : item.label}
+                    </span>
+                    <span className="mt-3 text-[0.66rem] leading-relaxed text-[var(--muted)]">
+                      {locale === "ar" && item.copyAr ? item.copyAr : item.copy}
+                    </span>
                   </button>
                 ))}
               </div>
