@@ -203,6 +203,38 @@ add a card form to this storefront.
 
 ---
 
+## Deploying to Vercel
+
+**The branch matters as much as the code.** Vercel builds `main` by default. If your work is on
+a session branch, either merge it into `main` or set Project → Settings → Git → Production
+Branch to that branch. A deploy of a branch without `package.json` produces Vercel's own
+`404 NOT_FOUND`, not the site's not-found page — check which one you are seeing:
+
+| What you see | Whose page | Meaning |
+|---|---|---|
+| "This page has left the studio." | this app | The app is running; that URL genuinely has nothing |
+| `404 NOT_FOUND` with a `bom1::` id | Vercel's edge | **No working deployment** — wrong branch, failed build, or no project |
+
+**Environment variables** (Project → Settings → Environment Variables):
+
+| Key | Required | Notes |
+|---|---|---|
+| `AUTH_SECRET` | yes | Any long random string. Without it the console refuses sign-in rather than letting sessions drop between serverless instances |
+| `NEXT_PUBLIC_SITE_URL` | no | Set once you have a custom domain; otherwise Vercel's own URL is detected |
+| `DB_DRIVER` | no | `file` by default; see the storage note below |
+| `NEXT_PUBLIC_GTM_ID` | no | Inlined at build time — redeploy after changing it |
+| `GOOGLE_SITE_VERIFICATION` | no | Search Console |
+
+**Storage on serverless.** Vercel's filesystem is read-only. The file driver detects this,
+serves the bundled catalogue from memory and keeps every page working, but anything that
+*writes* — orders, enquiries, newsletter sign-ups, console edits — returns
+`503 STORE_READ_ONLY` with an explanation instead of crashing. For a shop taking real orders,
+connect Postgres (`DB_DRIVER=pg` + `DATABASE_URL`) or MongoDB, run `npm run db:init` once
+against it, and redeploy.
+
+**Check a deployment** with `GET /api/health` — it reports the active driver, whether it is
+writable, how many products are published, and which settings are still missing.
+
 ## Analytics and search verification
 
 Three independent things, each optional and each silent when unconfigured:

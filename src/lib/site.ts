@@ -32,10 +32,16 @@ export function siteUrl(): string {
  */
 let generatedSecret: Uint8Array<ArrayBuffer> | null = null;
 
-export function authSecret(): Uint8Array<ArrayBuffer> {
+/** True when the deployment has no fixed AUTH_SECRET and is signing per-process. */
+export function secretIsEphemeral(): boolean {
   const configured = process.env.AUTH_SECRET?.trim();
-  if (configured && configured !== "change-me-to-a-long-random-string") {
-    return new TextEncoder().encode(configured);
+  const usable = Boolean(configured && configured !== "change-me-to-a-long-random-string");
+  return !usable && process.env.NODE_ENV === "production";
+}
+
+export function authSecret(): Uint8Array<ArrayBuffer> {
+  if (!secretIsEphemeral()) {
+    return new TextEncoder().encode(process.env.AUTH_SECRET?.trim() ?? "dev-only-insecure-secret");
   }
 
 
