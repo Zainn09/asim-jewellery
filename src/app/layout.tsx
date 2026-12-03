@@ -48,8 +48,19 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   verification: {
-    // Set GOOGLE_SITE_VERIFICATION in Vercel → Settings → Environment Variables.
-    google: process.env.GOOGLE_SITE_VERIFICATION,
+    /*
+      The token is committed rather than read only from the environment.
+
+      It is a public value that has to be present in the HTML for Search
+      Console to verify the domain, and leaving it to an env var meant a
+      deployment that had not been configured served no tag at all —
+      verification failed silently, with nothing in the page to show why.
+
+      GOOGLE_SITE_VERIFICATION still takes precedence, so a future change of
+      property can be rolled out from the dashboard without a code change.
+    */
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION?.trim() || "sFCobwdgJ47jkotq4vkO_mTo13ORcuoajMbTo7Y_O_A",
   },
 };
 
