@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n/provider";
 
 export function NewsletterForm({
   source = "footer",
@@ -11,6 +12,7 @@ export function NewsletterForm({
   source?: string;
   variant?: "footer" | "section";
 }) {
+  const { t, locale } = useI18n();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -63,15 +65,17 @@ export function NewsletterForm({
     <form onSubmit={onSubmit} className="w-full" noValidate>
       {variant === "footer" && (
         <>
-          <p className="eyebrow mb-3 text-[var(--accent)]">The Studio Letter</p>
+          <p className="eyebrow mb-3 text-[var(--accent)]">
+            {locale === "ar" ? "رسالة الاستوديو" : "The Studio Letter"}
+          </p>
           <p className="mb-4 max-w-[42ch] font-[family-name:var(--font-display)] text-[1.5rem] leading-[1.2]">
-            A little something beautiful, delivered to you.
+            {t("newsletter.title")}
           </p>
         </>
       )}
       <div className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor={`newsletter-${source}`} className="sr-only">
-          Email address
+          {t("newsletter.placeholder")}
         </label>
         <input
           id={`newsletter-${source}`}
@@ -82,7 +86,7 @@ export function NewsletterForm({
             setEmail(event.target.value);
             if (status === "error") setStatus("idle");
           }}
-          placeholder="Your email address"
+          placeholder={t("newsletter.placeholder")}
           className="field flex-1"
           aria-describedby={`newsletter-help-${source}`}
           aria-invalid={status === "error"}
@@ -92,22 +96,22 @@ export function NewsletterForm({
           {status === "loading" ? (
             <>
               <Loader2 className="size-3.5 animate-spin" />
-              Joining
+              {locale === "ar" ? "جارٍ الاشتراك" : "Joining"}
             </>
           ) : (
             <>
-              Subscribe
-              <ArrowRight className="size-3.5" strokeWidth={1.6} />
+              {t("newsletter.submit")}
+              <ArrowRight className="size-3.5 strokeWidth={1.6} rtl:rotate-180" />
             </>
           )}
         </button>
       </div>
       <p id={`newsletter-help-${source}`} className="mt-2.5 text-[0.68rem] leading-relaxed text-[var(--muted)]">
-        By subscribing you agree to receive occasional studio notes. Read our{" "}
+        {locale === "ar" ? "بالاشتراك أنت توافقين على استلام ملاحظات الاستوديو من حين لآخر. اقرئي " : "By subscribing you agree to receive occasional studio notes. Read our "}
         <a href="/pages/privacy-policy" className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-[var(--accent)]">
-          privacy policy
+          {locale === "ar" ? "سياسة الخصوصية" : "privacy policy"}
         </a>
-        .
+        {locale === "ar" ? "." : "."}
       </p>
       {status === "error" && (
         <p className="mt-2 text-[0.72rem]" role="alert" style={{ color: "#b45b52" }}>

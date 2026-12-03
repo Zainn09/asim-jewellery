@@ -25,7 +25,7 @@ const SUGGESTIONS = ["rings", "silver chain", "bridal", "pearl", "gift", "person
  */
 export function SearchOverlay() {
   const { searchOpen, setSearchOpen } = useUI();
-  const { price: money, t } = useI18n();
+  const { price: money, t, locale } = useI18n();
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [loading, setLoading] = useState(false);
@@ -123,7 +123,7 @@ export function SearchOverlay() {
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onKeyDown}
             type="search"
-            placeholder="Search pieces, collections, occasions…"
+            placeholder={t("search.placeholder")}
             aria-label="Search the studio"
             aria-controls="search-results"
             className="w-full bg-transparent text-[1rem] outline-none placeholder:text-[var(--muted)]"
@@ -142,7 +142,7 @@ export function SearchOverlay() {
         <div id="search-results" className="max-h-[62vh] overflow-y-auto overscroll-contain">
           {!query.trim() && (
             <div className="px-5 py-6">
-              <p className="eyebrow mb-3">Try searching</p>
+              <p className="eyebrow mb-3">{locale === "ar" ? "جرّبي البحث عن" : "Try searching"}</p>
               <div className="flex flex-wrap gap-2">
                 {SUGGESTIONS.map((suggestion) => (
                   <button
@@ -168,7 +168,7 @@ export function SearchOverlay() {
 
           {query.trim() && !loading && hits.length === 0 && (
             <div className="px-5 py-10 text-center">
-              <p className="font-[family-name:var(--font-display)] text-xl">Nothing matched “{query}”</p>
+              <p className="font-[family-name:var(--font-display)] text-xl">{t("search.noResults")}</p>
               <p className="mx-auto mt-2 max-w-[34ch] text-sm text-[var(--muted)]">
                 Try a material, a stone or an occasion — or browse the full collection.
               </p>
@@ -180,7 +180,7 @@ export function SearchOverlay() {
 
           {grouped.products.length > 0 && (
             <div className="px-2 py-3">
-              <p className="eyebrow px-3 pb-2">Pieces</p>
+              <p className="eyebrow px-3 pb-2">{locale === "ar" ? "القطع" : "Pieces"}</p>
               <ul>
                 {grouped.products.map((hit) => {
                   const index = hits.indexOf(hit);
@@ -215,7 +215,7 @@ export function SearchOverlay() {
 
           {grouped.other.length > 0 && (
             <div className="border-t px-2 py-3" style={{ borderColor: "var(--line)" }}>
-              <p className="eyebrow px-3 pb-2">Collections & categories</p>
+              <p className="eyebrow px-3 pb-2">{locale === "ar" ? "المجموعات والفئات" : "Collections & categories"}</p>
               <ul>
                 {grouped.other.map((hit) => {
                   const index = hits.indexOf(hit);

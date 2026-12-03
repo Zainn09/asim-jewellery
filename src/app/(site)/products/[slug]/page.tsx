@@ -79,8 +79,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     offers: {
       "@type": "Offer",
       url: absoluteUrl(`/products/${product.slug}`),
-      priceCurrency: "PKR",
-      price: product.price,
+      // Schema.org wants a decimal in major units, not the baisa integer the
+      // catalogue stores — otherwise 13.500 OMR is read as 13,500 rials.
+      priceCurrency: "OMR",
+      price: (product.price / 1000).toFixed(3),
       availability:
         product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
       itemCondition: "https://schema.org/NewCondition",

@@ -23,7 +23,7 @@ export default async function AccountPage() {
     return (
       <div className="shell py-12 sm:py-16">
         <div className="max-w-[46rem]">
-          <p className="eyebrow mb-3 text-[var(--accent)]">Your account</p>
+          <p className="eyebrow mb-3 text-[var(--accent)]">{t("account.title")}</p>
           <h1 className="display-xl">
             Keep track of the pieces
             <span className="italic-accent text-[var(--accent)]"> you love.</span>
@@ -114,9 +114,9 @@ export default async function AccountPage() {
 
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
         {[
-          { label: "Orders placed", value: String(orders.length) },
-          { label: "Total to date", value: orders.length ? money(spend) : "—" },
-          { label: "Saved addresses", value: String(customer.addresses.length) },
+          { label: locale === "ar" ? "الطلبات" : "Orders placed", value: String(orders.length) },
+          { label: locale === "ar" ? "الإجمالي حتى الآن" : "Total to date", value: orders.length ? money(spend) : "—" },
+          { label: locale === "ar" ? "العناوين المحفوظة" : "Saved addresses", value: String(customer.addresses.length) },
         ].map((stat) => (
           <div key={stat.label} className="border p-5" style={{ borderColor: "var(--line)", background: "var(--surface)" }}>
             <p className="text-[0.64rem] uppercase tracking-[0.18em] text-[var(--muted)]">{stat.label}</p>

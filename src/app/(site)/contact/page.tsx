@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/site/contact-form";
 import { InstagramGlyph } from "@/components/brand/icons";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/site/breadcrumbs";
 import { absoluteUrl } from "@/lib/utils";
+import { getI18n } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "Contact the studio",
@@ -19,6 +20,7 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ subject?: string }>;
 }) {
+  const { locale, t } = await getI18n();
   const { subject } = await searchParams;
   const store = await loadStore();
   const settings = Object.fromEntries(store.settings.map((setting) => [setting.key, setting.value]));
@@ -35,14 +37,12 @@ export default async function ContactPage({
         <Breadcrumbs items={crumbs} />
         <div className="mt-6 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <p className="eyebrow mb-4 text-[var(--accent)]">Contact & support</p>
-            <h1 className="display-xl max-w-[14ch]">
-              We'd love to
-              <span className="italic-accent text-[var(--accent)]"> hear from you.</span>
-            </h1>
+            <p className="eyebrow mb-4 text-[var(--accent)]">{t("contact.title")}</p>
+            <h1 className="display-xl max-w-[14ch]">{t("contact.title")}</h1>
             <p className="lede mt-4">
-              Questions about a piece, a size, a deadline or a repair — write to the studio and a person who works on
-              the pieces will reply.
+              {locale === "ar"
+                ? "أسئلة عن قطعة أو مقاس أو موعد أو إصلاح — راسلي الاستوديو وسيرد عليك شخص يعمل على القطع نفسه."
+                : "Questions about a piece, a size, a deadline or a repair — write to the studio and a person who works on the pieces will reply."}
             </p>
 
             <dl className="mt-9 space-y-5">
