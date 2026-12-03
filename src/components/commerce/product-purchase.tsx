@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Check, Heart, Loader2, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
+import { Check, Heart, Loader2, Minus, Plus, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import type { HydratedProduct } from "@/lib/db";
 import { useCart, useUI, useWishlist } from "@/components/providers";
 import { cn, discountPercent } from "@/lib/utils";
@@ -248,11 +248,18 @@ export function ProductPurchase({ product }: { product: HydratedProduct }) {
 
       <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <button type="button" onClick={() => onAdd(false)} className="btn btn-solid flex-1" disabled={adding}>
-          {adding ? <Loader2 className="size-3.5 animate-spin" /> : null}
-          {adding ? "Adding" : "Add to bag"}
+          {/* The glyph and the label share one baseline because .btn centres its
+              children; a bare spinner beside changing text made the button
+              width jump every time it was pressed. */}
+          {adding ? (
+            <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden />
+          ) : (
+            <ShoppingBag className="size-3.5 shrink-0" strokeWidth={1.6} aria-hidden />
+          )}
+          <span>{adding ? t("product.adding") : t("product.addToBag")}</span>
         </button>
         <button type="button" onClick={() => onAdd(true)} className="btn btn-ghost flex-1">
-          Buy now
+          <span>{t("product.buyNow")}</span>
         </button>
         <button
           type="button"
@@ -323,7 +330,7 @@ function Accordion({ title, children }: { title: string; children: React.ReactNo
 export function StickyBuyBar({ product }: { product: HydratedProduct }) {
   const { addLine } = useCart();
   const { setCartOpen, toast } = useUI();
-  const { price: money } = useI18n();
+  const { price: money, t } = useI18n();
 
   return (
     <div
@@ -347,11 +354,12 @@ export function StickyBuyBar({ product }: { product: HydratedProduct }) {
             quantity: 1,
             maxQuantity: Math.max(1, product.stock),
           });
-          toast("Added to your bag", "success");
+          toast(t("product.added"), "success");
           setCartOpen(true);
         }}
       >
-        Add to bag
+        <ShoppingBag className="size-3.5 shrink-0" strokeWidth={1.6} aria-hidden />
+        <span>{t("product.addToBag")}</span>
       </button>
     </div>
   );
