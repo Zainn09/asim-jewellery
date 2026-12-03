@@ -55,9 +55,38 @@ populated immediately — no database required to look around.
 ### Studio console (`src/app/admin`)
 
 Overview dashboard, products (create/edit/delete, publish toggle, variants, media),
-collections, categories, orders (fulfilment + payment state), journal articles with SEO
-fields, homepage campaign slots, enquiries, subscribers with CSV export, and store
-settings. Every change writes to the configured database and revalidates the storefront.
+an image library, collections, categories, orders (fulfilment + payment state), journal
+articles with SEO fields, homepage campaign slots, enquiries, subscribers with CSV
+export, and store settings. Every change writes to the configured database and
+revalidates the storefront.
+
+#### Adding product photographs
+
+**Console → Images** takes files straight from the machine you are working on — no FTP,
+no `/public` copy step. Each upload is processed on the server before it is stored:
+
+| Step | What happens |
+| --- | --- |
+| Browser | Resizes anything over 1600px to a WebP so a phone photo uploads as ~300 KB |
+| Server | Re-reads the bytes, corrects orientation, caps the long edge at 1200px, flattens transparency onto white, strips EXIF (including GPS), encodes WebP at quality 82 |
+| Storage | Only the processed image is kept — one per upload, held in the active database driver |
+
+A 6.7 MB camera photo lands at roughly 177 KB, about 97% smaller, and the original is
+never written anywhere. Images are served from `/api/media/<id>` with a one-year
+immutable cache header, so a product grid references a short URL instead of inlining
+the binary into the page.
+
+**Console → Products** then offers *Choose from library*: pick a thumbnail, add alt
+text, and the media line is written for you. Alt text edited in the library
+propagates to every product using that image. An image still attached to a product
+cannot be deleted, so a live page can never lose its photograph.
+
+The library is budgeted at 40 MB and the uploader refuses once that is reached,
+deleting unused images to free space. Because uploads are stored in the database
+rather than the filesystem, they work on hosts with a read-only disk (Vercel) as
+soon as `DB_DRIVER=pg` or `mongo` is configured. On the plain file driver they work
+locally and the action returns a plain explanation instead of failing when the
+filesystem is read-only.
 
 ### The two signature experiences
 
