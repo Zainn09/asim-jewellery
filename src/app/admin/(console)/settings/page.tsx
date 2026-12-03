@@ -11,7 +11,7 @@ const FIELDS = [
   { key: "store.instagram", label: "Instagram URL" },
   { key: "store.currency", label: "Currency code" },
   { key: "store.freeShippingThreshold", label: "Free shipping above (PKR)" },
-  { key: "store.shippingFlat", label: "Flat shipping charge (PKR)" },
+  { key: "store.shippingFlat", label: "Flat delivery charge (baisa)" },
   { key: "store.city", label: "City" },
   { key: "store.country", label: "Country" },
 ];

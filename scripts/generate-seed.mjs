@@ -59,7 +59,7 @@ const ring = { url: "/media/product-ring-840.webp", alt: "Handmade silver ring w
 const products = [
   p({
     slug: "tide-ring", name: "Tide Ring", categoryId: "cat_rings", collectionId: "col_signature",
-    price: 8900, sku: "AJS-RG-101", material: "Sterling Silver", gemstone: "Freshwater Pearl",
+    price: 13500, sku: "AJS-RG-101", material: "Sterling Silver", gemstone: "Freshwater Pearl",
     colour: "Silver / Ivory", occasion: "everyday", dimensions: "Band 4 mm, tapering to 7 mm",
     weight: "4.8 g", featured: true, bestSeller: true, isNew: true, salesCount: 132, position: 1, age: 6,
     badge: "Bestseller", stock: 7,
@@ -75,7 +75,7 @@ const products = [
   }),
   p({
     slug: "horizon-teardrop-necklace", name: "Horizon Teardrop Necklace", categoryId: "cat_necklaces",
-    collectionId: "col_everyday-elegance", price: 6400, comparePrice: 7600, sku: "AJS-NK-214",
+    collectionId: "col_everyday-elegance", price: 9500, comparePrice: 11500, sku: "AJS-NK-214",
     material: "Sterling Silver", gemstone: null, colour: "Silver", occasion: "everyday",
     dimensions: "Chain 44 cm with 3 cm extender; pendant 8 mm", weight: "2.6 g",
     featured: true, isNew: true, bestSeller: true, salesCount: 214, position: 2, age: 3,
@@ -88,7 +88,7 @@ const products = [
   }),
   p({
     slug: "meridian-hammered-hoops", name: "Meridian Hammered Hoops", categoryId: "cat_earrings",
-    collectionId: "col_signature", price: 5200, sku: "AJS-ER-318",
+    collectionId: "col_signature", price: 8000, sku: "AJS-ER-318",
     material: "Sterling Silver", colour: "Silver", occasion: "everyday",
     dimensions: "Drop 32 mm; hoop 18 mm", weight: "3.1 g (pair)",
     featured: false, bestSeller: true, salesCount: 187, position: 3, age: 40,
@@ -99,7 +99,7 @@ const products = [
   }),
   p({
     slug: "kiln-cuff", name: "Kiln Cuff", categoryId: "cat_bracelets", collectionId: "col_signature",
-    price: 12500, sku: "AJS-BR-402", material: "Sterling Silver", colour: "Silver",
+    price: 19000, sku: "AJS-BR-402", material: "Sterling Silver", colour: "Silver",
     occasion: "everyday", dimensions: "Inner circumference 17 cm, adjustable", weight: "9.4 g",
     featured: true, position: 4, age: 55,
     subtitle: "An open cuff with a hand-hammered surface",
@@ -110,7 +110,7 @@ const products = [
   }),
   p({
     slug: "moonstone-pendant", name: "Moonstone Pendant", categoryId: "cat_pendants", collectionId: "col_gemstone",
-    price: 14500, sku: "AJS-PD-509", material: "Sterling Silver", gemstone: "Rainbow Moonstone",
+    price: 22000, sku: "AJS-PD-509", material: "Sterling Silver", gemstone: "Rainbow Moonstone",
     colour: "Silver / Pearl White", occasion: "gift", dimensions: "Cabochon 12 × 16 mm; chain 45 cm",
     weight: "3.2 g", featured: true, isNew: true, bestSeller: false, position: 5, age: 9, stock: 2,
     badge: "Limited", subtitle: "A pale stone with an inner glow",
@@ -120,7 +120,7 @@ const products = [
   }),
   p({
     slug: "vow-bridal-set", name: "Vow Bridal Set", categoryId: "cat_sets", collectionId: "col_bridal",
-    price: 42000, sku: "AJS-ST-611", material: "Sterling Silver", gemstone: "Freshwater Pearl",
+    price: 65000, sku: "AJS-ST-611", material: "Sterling Silver", gemstone: "Freshwater Pearl",
     colour: "Silver / Ivory", occasion: "wedding", dimensions: "Necklace 42 cm; earrings 24 mm",
     weight: "18.6 g", featured: true, position: 6, age: 70, stock: 1,
     subtitle: "Necklace and earrings, considered as one",
@@ -131,7 +131,7 @@ const products = [
   }),
   p({
     slug: "initial-disc-pendant", name: "Initial Disc Pendant", categoryId: "cat_pendants",
-    collectionId: "col_personalised", price: 5900, sku: "AJS-PD-702", material: "Sterling Silver",
+    collectionId: "col_personalised", price: 9000, sku: "AJS-PD-702", material: "Sterling Silver",
     colour: "Silver", occasion: "gift", dimensions: "Disc 11 mm; chain 42 cm", weight: "2.1 g",
     featured: true, isNew: true, position: 7, age: 12,
     subtitle: "One initial, hand-stamped",
@@ -142,7 +142,7 @@ const products = [
   }),
   p({
     slug: "arch-statement-earrings", name: "Arch Statement Earrings", categoryId: "cat_statement",
-    collectionId: "col_limited-edition", price: 23500, comparePrice: 27000, sku: "AJS-ER-804",
+    collectionId: "col_limited-edition", price: 35000, comparePrice: 40000, sku: "AJS-ER-804",
     material: "Sterling Silver", colour: "Silver", occasion: "festive",
     dimensions: "Drop 64 mm", weight: "7.8 g (pair)", featured: false, isNew: true,
     position: 8, age: 5, stock: 3, badge: "Limited",
@@ -153,7 +153,7 @@ const products = [
   }),
   p({
     slug: "quiet-bangle-stack", name: "Quiet Bangle Stack", categoryId: "cat_bangles", collectionId: "col_everyday-elegance",
-    price: 18500, sku: "AJS-BG-905", material: "Sterling Silver", colour: "Silver",
+    price: 28000, sku: "AJS-BG-905", material: "Sterling Silver", colour: "Silver",
     occasion: "everyday", dimensions: "Set of three, 62 mm diameter", weight: "14.2 g",
     featured: false, bestSeller: true, salesCount: 96, position: 9, age: 90,
     subtitle: "Three bangles, cast from one original",
@@ -164,7 +164,7 @@ const products = [
   }),
   p({
     slug: "onyx-signet-ring", name: "Onyx Signet Ring", categoryId: "cat_rings", collectionId: "col_gemstone",
-    price: 15600, sku: "AJS-RG-1007", material: "Sterling Silver", gemstone: "Black Onyx",
+    price: 23000, sku: "AJS-RG-1007", material: "Sterling Silver", gemstone: "Black Onyx",
     colour: "Silver / Black", occasion: "anniversary", dimensions: "Face 12 × 10 mm; band 3 mm",
     weight: "6.3 g", featured: true, position: 10, age: 30, salesCount: 61,
     subtitle: "A signet with a dark stone, cut flat",
@@ -175,7 +175,7 @@ const products = [
   }),
   p({
     slug: "linea-bracelet", name: "Linea Bracelet", categoryId: "cat_bracelets", collectionId: "col_everyday-elegance",
-    price: 7800, sku: "AJS-BR-1102", material: "Sterling Silver", colour: "Silver",
+    price: 11500, sku: "AJS-BR-1102", material: "Sterling Silver", colour: "Silver",
     occasion: "everyday", dimensions: "18 cm adjustable; 1.8 mm profile", weight: "3.4 g",
     featured: false, isNew: true, position: 11, age: 2,
     subtitle: "The plainest bracelet we make",
@@ -185,7 +185,7 @@ const products = [
   }),
   p({
     slug: "anniversary-heart-pendant", name: "Anniversary Heart Pendant", categoryId: "cat_pendants",
-    collectionId: "col_personalised", price: 7200, sku: "AJS-PD-1203", material: "Sterling Silver",
+    collectionId: "col_personalised", price: 11000, sku: "AJS-PD-1203", material: "Sterling Silver",
     colour: "Silver", occasion: "anniversary", dimensions: "Heart 9 mm; chain 42 cm", weight: "1.9 g",
     featured: false, position: 12, age: 45,
     subtitle: "A date, engraved on the reverse",
@@ -195,7 +195,7 @@ const products = [
   }),
   p({
     slug: "gilded-bridal-earrings", name: "Gilded Bridal Earrings", categoryId: "cat_earrings",
-    collectionId: "col_bridal", price: 16800, sku: "AJS-ER-1304", material: "Sterling Silver, Gold Vermeil",
+    collectionId: "col_bridal", price: 25000, sku: "AJS-ER-1304", material: "Sterling Silver, Gold Vermeil",
     gemstone: "Freshwater Pearl", colour: "Gold / Ivory", occasion: "wedding",
     dimensions: "Drop 38 mm", weight: "5.2 g (pair)", featured: false, position: 13, age: 60,
     subtitle: "Pearl drops with a warm gold finish",
@@ -325,13 +325,13 @@ products.forEach((product) => {
 const settings = [
   { key: "store.name", value: "Asim Jewellery Studio" },
   { key: "store.email", value: "studio@asimjewellery.com" },
-  { key: "store.phone", value: "" },
+  { key: "store.phone", value: "+968" },
   { key: "store.instagram", value: "https://www.instagram.com/asimsilverjewellery" },
-  { key: "store.currency", value: "PKR" },
-  { key: "store.freeShippingThreshold", value: "15000" },
-  { key: "store.shippingFlat", value: "350" },
-  { key: "store.city", value: "Lahore" },
-  { key: "store.country", value: "Pakistan" },
+  { key: "store.currency", value: "OMR" },
+  { key: "store.freeShippingThreshold", value: "20000" },
+  { key: "store.shippingFlat", value: "500" },
+  { key: "store.city", value: "Muscat" },
+  { key: "store.country", value: "Oman" },
 ];
 
 const admins = [

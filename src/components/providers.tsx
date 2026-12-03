@@ -11,6 +11,8 @@ import {
   type ReactNode,
 } from "react";
 import { ThemeProvider } from "next-themes";
+import { I18nProvider } from "@/lib/i18n/provider";
+import type { Locale } from "@/lib/i18n/config";
 
 /* ────────────────────────────────────────────────────────────────
    Cart, wishlist, UI panels and toasts.
@@ -76,8 +78,11 @@ const UIContext = createContext<UIContextValue | null>(null);
 const CART_KEY = "ajs.cart.v1";
 const WISH_KEY = "ajs.wishlist.v1";
 
-const FREE_SHIPPING_DEFAULT = 15000;
-const FLAT_SHIPPING_DEFAULT = 350;
+/* Delivery within Oman, in baisa: complimentary above 20 OMR, otherwise 500
+   baisa flat. These mirror the store settings the console edits and the
+   /api/orders route re-prices with — keep all three in step. */
+const FREE_SHIPPING_DEFAULT = 20000;
+const FLAT_SHIPPING_DEFAULT = 500;
 
 function readJSON<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -116,21 +121,27 @@ export function computeTotals(lines: CartLine[]): CartTotals {
   };
 }
 
-export function Providers({ children }: { children: ReactNode }) {
+/**
+ * Locale is passed in from the server layout — the resolved value for this
+ * request, not something this client tree guesses at hydration time.
+ */
+export function Providers({ children, locale }: { children: ReactNode; locale: Locale }) {
   return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="dark"
-      enableSystem
-      disableTransitionOnChange={false}
-      storageKey="ajs.theme"
-    >
-      <CartProvider>
-        <WishlistProvider>
-          <UIProvider>{children}</UIProvider>
-        </WishlistProvider>
-      </CartProvider>
-    </ThemeProvider>
+    <I18nProvider locale={locale}>
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="dark"
+        enableSystem
+        disableTransitionOnChange={false}
+        storageKey="ajs.theme"
+      >
+        <CartProvider>
+          <WishlistProvider>
+            <UIProvider>{children}</UIProvider>
+          </WishlistProvider>
+        </CartProvider>
+      </ThemeProvider>
+    </I18nProvider>
   );
 }
 

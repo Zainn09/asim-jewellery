@@ -51,8 +51,8 @@ export async function POST(request: Request) {
   const settings = Object.fromEntries(
     store.settings.map((setting) => [setting.key, setting.value]),
   );
-  const threshold = Number(settings["store.freeShippingThreshold"] ?? 15000);
-  const flat = Number(settings["store.shippingFlat"] ?? 350);
+  const threshold = Number(settings["store.freeShippingThreshold"] ?? 20000);
+  const flat = Number(settings["store.shippingFlat"] ?? 500);
 
   // Re-price every line from the catalogue.
   const items: OrderItem[] = [];

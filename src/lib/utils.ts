@@ -7,17 +7,13 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** Prices are stored as whole rupees. Format for the Pakistani storefront. */
-export function formatPrice(value: number, currency = "PKR") {
-  return new Intl.NumberFormat("en-PK", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-    currencyDisplay: "narrowSymbol",
-  })
-    .format(value)
-    .replace("PKR", "Rs");
-}
+/**
+ * Prices are stored as whole baisa (1 OMR = 1000 baisa).
+ *
+ * Kept as a thin re-export so the ~50 call sites stay unchanged while the
+ * three-decimal rial formatting lives in one tested place.
+ */
+export { formatPrice, formatPriceExact, formatAmount, parseAmount } from "@/lib/currency";
 
 export function formatDate(input: string | Date, locale = "en-GB") {
   return new Intl.DateTimeFormat(locale, {
