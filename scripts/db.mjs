@@ -23,9 +23,13 @@ const ROOT = process.cwd();
 const DATA_FILE = path.join(ROOT, "data", "store.json");
 const SEED_FILE = path.join(ROOT, "src", "data", "seed-store.json");
 
+// Must stay in step with src/lib/store-types.ts StoreShape. A missing entry
+// here silently drops that collection on reset/export — which is how uploaded
+// imagery was disappearing from a freshly seeded store.
 const COLLECTIONS = [
   "admins", "customers", "categories", "collections", "products", "reviews",
-  "orders", "articles", "enquiries", "subscribers", "campaigns", "faqs", "settings",
+  "orders", "articles", "enquiries", "subscribers", "campaigns", "faqs",
+  "settings", "media",
 ];
 
 const empty = () => Object.fromEntries(COLLECTIONS.map((name) => [name, []]));
