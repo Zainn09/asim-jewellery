@@ -9,6 +9,7 @@ import {
   ChartNoAxesCombined,
   Database,
   Image as ImageIcon,
+  Images,
   Layers,
   LogOut,
   Mail,
@@ -30,6 +31,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { href: "/admin", label: "Overview", icon: ChartNoAxesCombined },
   { href: "/admin/products", label: "Products", icon: Package },
+  { href: "/admin/media", label: "Images", icon: Images },
   { href: "/admin/collections", label: "Collections", icon: Layers },
   { href: "/admin/categories", label: "Categories", icon: Tag },
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },

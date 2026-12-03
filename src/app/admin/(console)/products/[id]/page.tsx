@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { loadStore } from "@/lib/db";
 import { ProductForm } from "@/components/admin/product-form";
+import { toMediaOption } from "@/lib/media/format";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           {product.sku ?? "no sku"} · updated {new Date(product.updatedAt).toLocaleDateString("en-GB")}
         </p>
       </div>
-      <ProductForm product={product} categories={store.categories} collections={store.collections} />
+      <ProductForm product={product} categories={store.categories} collections={store.collections} media={store.media.map(toMediaOption)} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { loadStore } from "@/lib/db";
 import { ProductForm } from "@/components/admin/product-form";
+import { toMediaOption } from "@/lib/media/format";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,7 @@ export default async function NewProductPage() {
           New pieces are saved as drafts first. Publish when the photography, copy and stock are ready.
         </p>
       </div>
-      <ProductForm categories={store.categories} collections={store.collections} />
+      <ProductForm categories={store.categories} collections={store.collections} media={store.media.map(toMediaOption)} />
     </div>
   );
 }

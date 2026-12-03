@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Loader2, Save, Trash2 } from "lucide-react";
 import type { Category, Collection, Product } from "@/lib/store-types";
+import type { MediaOption } from "@/lib/media/format";
+import { ImagePicker } from "./image-picker";
 import { deleteProduct, saveProduct } from "@/lib/admin/actions";
 
 const MATERIALS = ["Sterling Silver", "Sterling Silver, Gold Vermeil", "Gold Vermeil", "Brass, Gold Plated"];
@@ -14,10 +16,12 @@ export function ProductForm({
   product,
   categories,
   collections,
+  media = [],
 }: {
   product?: Product;
   categories: Category[];
   collections: Collection[];
+  media?: MediaOption[];
 }) {
   const [state, formAction, pending] = useActionState(
     async (_previous: { error?: string } | null, formData: FormData) => {
@@ -27,7 +31,9 @@ export function ProductForm({
     null as { error?: string } | null,
   );
 
-  const imageText = product?.images.map((image) => `${image.url} | ${image.alt}`).join("\n") ?? "";
+  const [imageText, setImageText] = useState(
+    product?.images.map((image) => `${image.url} | ${image.alt}`).join("\n") ?? "",
+  );
   const variantText =
     product?.variants.map((variant) => `${variant.group}: ${variant.name} | ${variant.stock}`).join("\n") ?? "";
 
@@ -115,13 +121,9 @@ export function ProductForm({
         </Section>
 
         <Section title="Media & variants">
-          <Area
-            label="Images — one per line: /path.jpg | alt text"
-            name="imageUrls"
-            defaultValue={imageText}
-            rows={4}
-            hint="Use images uploaded to /public/media. The studio’s own photography is in /media/product-*.jpg."
-          />
+          {/* The picker's textarea carries name="imageUrls" itself, so there is
+              exactly one value in the submitted form. */}
+          <ImagePicker assets={media} value={imageText} onChange={setImageText} />
           <Area
             label="Variants — one per line: Group: Value | stock"
             name="variantLines"
