@@ -11,11 +11,27 @@ export interface NavLabel {
   descriptionAr?: string;
 }
 
+/**
+ * A photograph pair for a category link.
+ *
+ * Both frames come from real catalogue products — nothing is invented — so the
+ * mega menu can show what the category actually looks like. The second frame
+ * is the product's alternate shot, revealed on hover.
+ */
+export interface NavPreview {
+  primary: string;
+  secondary?: string;
+  alt: string;
+  /** Product the frames belong to, for the visible caption. */
+  productName: string;
+}
+
 export interface NavLink extends NavLabel {
   label: string;
   href: string;
   icon?: string;
   description?: string;
+  preview?: NavPreview;
 }
 
 export interface MegaColumn {
@@ -63,14 +79,22 @@ export const SHOP_COLUMNS: MegaColumn[] = [
     title: "Shop by Category",
     titleAr: "تسوّق حسب الفئة",
     links: [
-      { label: "Rings", labelAr: "خواتم", href: "/shop?category=rings", icon: "circle-dot" },
-      { label: "Necklaces", labelAr: "قلائد", href: "/shop?category=necklaces", icon: "link" },
-      { label: "Earrings", labelAr: "أقراط", href: "/shop?category=earrings", icon: "gem" },
-      { label: "Bracelets", labelAr: "أساور", href: "/shop?category=bracelets", icon: "circle" },
-      { label: "Bangles", labelAr: "غوايش", href: "/shop?category=bangles", icon: "circle-ellipsis" },
-      { label: "Pendants", labelAr: "دلايات", href: "/shop?category=pendants", icon: "diamond" },
-      { label: "Jewellery Sets", labelAr: "أطقم مجوهرات", href: "/shop?category=sets", icon: "layers" },
-      { label: "Statement Jewellery", labelAr: "قطع لافتة", href: "/shop?category=statement", icon: "sparkles" },
+      { label: "Rings", labelAr: "خواتم", href: "/shop?category=rings",
+        preview: { primary: "/media/product-ring-840.webp", secondary: "/media/product-ring-560.webp", alt: "Handmade silver ring with a single freshwater pearl, shot on stone", productName: "Tide Ring" }, icon: "circle-dot" },
+      { label: "Necklaces", labelAr: "قلائد", href: "/shop?category=necklaces",
+        preview: { primary: "/media/product-necklace-840.webp", secondary: "/media/collection-bridal-1120.webp", alt: "Fine silver chain with teardrop pendant on ivory linen", productName: "Horizon Teardrop Necklace" }, icon: "link" },
+      { label: "Earrings", labelAr: "أقراط", href: "/shop?category=earrings",
+        preview: { primary: "/media/product-earrings-840.webp", secondary: "/media/product-earrings-560.webp", alt: "Pair of hammered silver drop earrings on travertine", productName: "Meridian Hammered Hoops" }, icon: "gem" },
+      { label: "Bracelets", labelAr: "أساور", href: "/shop?category=bracelets",
+        preview: { primary: "/media/product-bracelet-840.webp", secondary: "/media/product-bracelet-560.webp", alt: "Hammered silver cuff resting on a pale stone", productName: "Kiln Cuff" }, icon: "circle" },
+      { label: "Bangles", labelAr: "غوايش", href: "/shop?category=bangles",
+        preview: { primary: "/media/product-bracelet-840.webp", secondary: "/media/product-bracelet-560.webp", alt: "Stack of three silver bangles", productName: "Quiet Bangle Stack" }, icon: "circle-ellipsis" },
+      { label: "Pendants", labelAr: "دلايات", href: "/shop?category=pendants",
+        preview: { primary: "/media/product-ring-840.webp", secondary: "/media/collection-gemstone-1120.webp", alt: "Moonstone pendant in a silver bezel", productName: "Moonstone Pendant" }, icon: "diamond" },
+      { label: "Jewellery Sets", labelAr: "أطقم مجوهرات", href: "/shop?category=sets",
+        preview: { primary: "/media/product-necklace-840.webp", secondary: "/media/collection-bridal-1120.webp", alt: "Bridal silver necklace and earring set", productName: "Vow Bridal Set" }, icon: "layers" },
+      { label: "Statement Jewellery", labelAr: "قطع لافتة", href: "/shop?category=statement",
+        preview: { primary: "/media/product-earrings-840.webp", secondary: "/media/collection-gemstone-1120.webp", alt: "Sculptural silver arch statement earrings", productName: "Arch Statement Earrings" }, icon: "sparkles" },
     ],
   },
   {

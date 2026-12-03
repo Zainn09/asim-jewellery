@@ -21,6 +21,7 @@ import {
   navDescription,
   type MegaColumn,
 } from "@/data/navigation";
+import { CategoryPreview } from "@/components/nav/category-preview";
 import { useI18n } from "@/lib/i18n/provider";
 import { collectionText } from "@/lib/i18n/content";
 import { cn } from "@/lib/utils";
@@ -184,19 +185,52 @@ function PanelShell({ children, width }: { children: ReactNode; width?: string }
 }
 
 function ShopPanel({ open }: { open: boolean }) {
+  /* Which category link the pointer is over, by href. Held here rather than in
+     the link because the photograph pane sits in a different grid column. */
+  const [active, setActive] = useState<string | null>(null);
+
+  const categoryColumn = SHOP_COLUMNS[0];
+  const activeLink =
+    categoryColumn.links.find((link) => link.href === active) ??
+    categoryColumn.links.find((link) => link.preview);
+
   return (
     <PanelShell>
       <div className={cn("grid gap-10 lg:grid-cols-[repeat(3,minmax(0,1fr))_1.15fr] lg:gap-8 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")}>
         {SHOP_COLUMNS.map((column, index) => (
-          <MegaColumnView key={column.title} column={column} index={index} />
+          <MegaColumnView
+            key={column.title}
+            column={column}
+            index={index}
+            activeHref={index === 0 ? active : null}
+            onHoverLink={index === 0 ? setActive : undefined}
+          />
         ))}
+        <div className="hidden lg:block">
+          <div className="group/preview">
+            <CategoryPreview
+              preview={activeLink?.preview}
+              labels={{ browse: "Browse" }}
+            />
+          </div>
+        </div>
         <GiftingPanel open={open} />
       </div>
     </PanelShell>
   );
 }
 
-function MegaColumnView({ column, index }: { column: MegaColumn; index: number }) {
+function MegaColumnView({
+  column,
+  index,
+  activeHref,
+  onHoverLink,
+}: {
+  column: MegaColumn;
+  index: number;
+  activeHref?: string | null;
+  onHoverLink?: (href: string | null) => void;
+}) {
   const { locale } = useI18n();
   return (
     <div
@@ -211,7 +245,12 @@ function MegaColumnView({ column, index }: { column: MegaColumn; index: number }
           <li key={link.href + link.label}>
             <Link
               href={link.href}
-              className="group flex items-center gap-3 border-b border-transparent py-2 text-[0.86rem] text-[var(--ink-soft)] transition-colors hover:border-[var(--line)] hover:text-[var(--accent)]"
+              onMouseEnter={() => onHoverLink?.(link.href)}
+              onFocus={() => onHoverLink?.(link.href)}
+              className={cn(
+                "group flex items-center gap-3 border-b border-transparent py-2 text-[0.86rem] transition-colors hover:border-[var(--line)] hover:text-[var(--accent)]",
+                activeHref === link.href ? "text-[var(--accent)]" : "text-[var(--ink-soft)]",
+              )}
             >
               {link.icon && (
                 <span className="grid size-[17px] shrink-0 place-items-center text-[var(--muted)] transition-colors group-hover:text-[var(--accent)] [&>svg]:size-[17px]">
