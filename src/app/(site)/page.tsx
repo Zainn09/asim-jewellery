@@ -143,9 +143,12 @@ export default async function HomePage() {
                 <p className="mt-4 max-w-[38ch] text-[0.92rem] leading-relaxed text-[#f5f0e6]/85">
                   {giftingCopy.copy}
                 </p>
-                <Link href={giftingCopy.ctaHref ?? "/gifting"} className="btn btn-ivory mt-8 group">
+                <Link
+                  href={giftingCopy.ctaHref ?? "/gifting"}
+                  className="btn btn-ivory group mt-8 w-full max-w-[17rem] sm:w-auto sm:max-w-none"
+                >
                   {giftingCopy.ctaLabel ?? (locale === "ar" ? "استكشف الهدايا" : "Explore gifting")}
-                  <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
                 </Link>
               </Reveal>
             </div>
