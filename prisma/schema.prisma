@@ -232,3 +232,23 @@ model Setting {
   key   String @id
   value String
 }
+
+// Uploaded photography. The binary is a WebP data URL written only after the
+// server has resized and re-encoded it, so `bytes` stays in the low hundreds of
+// kilobytes. `sourceWidth`/`sourceHeight` keep the original dimensions for the
+// console's before/after readout.
+model MediaAsset {
+  id           String   @id @default(cuid())
+  filename     String
+  alt          String   @default("")
+  dataUrl      String
+  mimeType     String   @default("image/webp")
+  bytes        Int
+  width        Int
+  height       Int
+  sourceWidth  Int
+  sourceHeight Int
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}

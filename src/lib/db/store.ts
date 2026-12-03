@@ -31,6 +31,7 @@ export const COLLECTIONS: CollectionName[] = [
   "campaigns",
   "faqs",
   "settings",
+  "media",
 ];
 
 export function emptyStore(): StoreShape {
