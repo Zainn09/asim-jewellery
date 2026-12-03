@@ -97,14 +97,23 @@ export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: s
             {copy.copy ?? t("hero.body")}
           </p>
 
+          {/*
+            Stacked below the sm breakpoint these links stretch to the full
+            column, which on a wide phone made them read as a toolbar rather
+            than a pair of calls to action. They keep a full-width tap target
+            up to 17rem, then sit side by side at their natural width.
+          */}
           <div className="mt-9 flex flex-col gap-3 animate-fade-up sm:flex-row sm:items-center" style={{ animationDelay: "440ms" }}>
-            <Link href={copy.ctaHref ?? "/collections"} className="btn btn-ivory group">
+            <Link
+              href={copy.ctaHref ?? "/collections"}
+              className="btn btn-ivory group w-full max-w-[17rem] sm:w-auto sm:max-w-none"
+            >
               {copy.ctaLabel ?? t("hero.explore")}
               <MoveRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.6} />
             </Link>
             <Link
               href="/pages/our-story"
-              className="btn border-[#f5f0e6]/45 text-[#f5f0e6] hover:border-[#d6b779] hover:text-[#d6b779]"
+              className="btn w-full max-w-[17rem] border-[#f5f0e6]/45 text-[#f5f0e6] hover:border-[#d6b779] hover:text-[#d6b779] sm:w-auto sm:max-w-none"
             >
               {t("hero.story")}
             </Link>
