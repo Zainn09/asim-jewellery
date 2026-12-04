@@ -345,6 +345,79 @@ There is no substitute for trying a ring on, and we would rather say that plainl
 
 Browse the [full ring collection](/shop?category=rings), or read about [how our silver pieces are made](/pages/our-story) before you decide.`,
   },
+  {
+    id: "art_5",
+    slug: "buying-jewellery-in-oman-what-things-actually-cost",
+    title: "What jewellery actually costs in Oman — and where the money goes",
+    category: "Buying Guides",
+    readingTime: 9,
+    featured: true,
+    status: "PUBLISHED",
+    excerpt:
+      "Silver from under a rial a gram, gold sold by daily rate, making charges you can negotiate. A plain-spoken breakdown of how jewellery pricing works in Oman, so you know what you are being quoted.",
+    image: "/media/product-necklace.jpg",
+    imageAlt: "Silver and gold-plated necklaces arranged on a stone surface",
+    seoTitle: "Jewellery prices in Oman, explained",
+    seoDescription:
+      "How jewellery is priced in Oman: the daily gold and silver rate, making charges, why souq and mall prices differ, and how to buy well on any budget. Muscat studio, delivery across the Sultanate.",
+    publishedAt: daysAgo(1),
+    updatedAt: daysAgo(1),
+    content: `Almost every question about buying jewellery in Oman eventually comes back to one thing: why does this cost what it costs? The answer is more mechanical than most shops make it sound, and once you can see the arithmetic, the market stops being intimidating.
+
+## Gold is a rate. Silver is a rate too.
+
+Gold in Oman is priced off a daily rate quoted per gram, by karat. 22-carat is the traditional standard for bridal and investment pieces; 18-carat is more common in contemporary and diamond-set work because it holds stones better. Because the rate moves daily, the same bangle genuinely does cost something different on Thursday than it did on Monday — that part is not a sales tactic.
+
+Silver works the same way but at a very different magnitude. At the time of writing, silver trades around **one rial per gram**, against gold in the tens of rials per gram. That single fact is why silver is the sensible entry point for anyone who wants real metal rather than plated fashion jewellery. A solid sterling ring is a fraction of the gold equivalent — often by a factor of twenty or more.
+
+You can check the published rate yourself any morning; shops quote against it openly, and a shop that will not is worth a second look.
+
+## The number that actually decides the price
+
+The metal rate is the easy part. What varies — and what you can negotiate — is the **making charge**: the labour fee, usually applied per gram, for turning metal into a piece. This is where two shops can quote wildly different totals for what looks like the same necklace.
+
+Some rough guidance on real prices around Muscat:
+
+| What you are buying | Typical range |
+| --- | --- |
+| Light silver ring, machine-finished | 3–10 OMR |
+| Solid silver ring with a stone | 10–30 OMR |
+| Sterling silver bracelet, traditional design | 15–40 OMR |
+| Gold-plated silver set, festive | 20–60 OMR |
+| Gold-plated silver heritage pieces (moria, martasha) | 100–500+ OMR |
+| Solid gold bridal work | Priced on weight, plus making |
+
+The lesson in that table is that "cheap" and "expensive" are not opposites in this market — they describe different materials and different amounts of hand work. A 12 rial gold-plated silver ring and a 120 rial gold-plated silver necklace are not a pricing error. One is a ring; the other probably took days.
+
+## Souq, mall, or studio — and what each is good at
+
+These three channels exist for different reasons, and knowing which one you are standing in changes how you should behave.
+
+**The souq** — Muttrah above all — is where the widest range and the best traditional work live, including pieces made for actual Omani ceremonies that mall catalogues never carry. Prices are negotiable, opening quotes run well above the settling price, and the craft knowledge behind the counter is often genuine and deep. It is also where you are most likely to be offered plated goods as silver, so ask about hallmarks.
+
+**The mall** exists for fixed prices, certification, air conditioning and no negotiation. You pay for the certainty. That is a legitimate trade, particularly for certified diamonds.
+
+**Independent studios** sit between the two: smaller ranges, fixed pricing, and a named person who will still be there when a clasp needs attention in two years. If you want a piece made or altered, this is usually where it happens.
+
+One behavioural note that saves people money in the souq: decide your ceiling before you engage, ask for the "best price" politely rather than haggling hard, and never negotiate on something you do not intend to buy. A calm counter-offer lands better than a theatrical one.
+
+## Buying on a budget without buying something that fails
+
+The cheapest jewellery in Oman is not the lowest-priced jewellery — it is the piece you still wear in three years. Some rules that hold at every budget:
+
+- **Prefer solid silver over plating** if the piece will be worn daily. Plating fails at contact points, and no amount of care prevents it.
+- **Spend on the clasp and the setting, not the decoration.** These are what break.
+- **Buy one piece you love rather than three you tolerate.** A stack of thin silver rings is a look; a stack of rings that turn your finger green is a refund.
+- **Ask what happens after the sale.** Repolishing, resizing and clasp replacement are the things you will actually need. A studio that services its own work is worth paying a little more for.
+
+## Where the money goes, honestly
+
+On a piece of studio silver, roughly: the metal is a modest share, the making charge is the largest single component, and the rest covers finishing, packaging and the cost of standing behind it. That is not a secret and it is not unique to us — it is how bench-made jewellery has always been costed.
+
+What separates a good buy from a bad one is almost never the metal rate. It is whether the making was done with care, and whether anyone will still be able to help you with it next year.
+
+If you want to see how our own pieces are costed and finished, look at the [ring collection](/shop?category=rings) for the entry point and the [bridal collection](/collections/bridal) for the top of the range. For the specific question of choosing silver, we wrote a longer guide on [silver rings in Oman](/journal/best-silver-rings-in-oman).`,
+  },
 ];
 
 const faqs = [
