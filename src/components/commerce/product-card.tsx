@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Eye, Heart, Plus } from "lucide-react";
+import { Eye, Heart, ShoppingBag } from "lucide-react";
 import type { HydratedProduct } from "@/lib/db";
 import { cn, discountPercent } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n/provider";
@@ -132,7 +132,18 @@ export function ProductCard({
             disabled={!inStock}
             className="btn btn-solid btn-sm flex-1 py-2 text-[0.6rem] disabled:opacity-60"
           >
-            <Plus className="size-3" strokeWidth={2} />
+            {/*
+              The glyph has to agree with the label. A bare "+" next to "Add to
+              bag" read as "increase quantity" rather than "put this in the
+              bag", and it also disagreed with the product page, which uses a
+              shopping bag. In-stock cards now show the bag; sold-out cards
+              fall back to the eye that matches their "Quick view" label.
+            */}
+            {inStock ? (
+              <ShoppingBag className="size-3" strokeWidth={1.7} aria-hidden />
+            ) : (
+              <Eye className="size-3" strokeWidth={1.7} aria-hidden />
+            )}
             {inStock ? t("product.addToBag") : t("product.quickView")}
           </button>
           <Link
