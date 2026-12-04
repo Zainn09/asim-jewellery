@@ -108,35 +108,59 @@ export function CollectionGrid({
           </Reveal>
         ))}
 
-        {/* category quick links occupy the remaining tile */}
-        <Reveal delay={350} className="group relative overflow-hidden sm:col-span-2 lg:col-span-5">
-          <div style={{ background: "var(--surface)", border: "1px solid var(--line)" }} className="flex size-full flex-col justify-between p-6 sm:p-8">
-            <div>
+        {/*
+          Category quick links.
+
+          The five collection tiles tile the 12-column grid exactly
+          (7+5 / 7+5 / 5+7), so this panel used to sit alone on a fourth row
+          at 5 columns wide and leave seven columns of dead space beside it.
+          It now takes the full width and runs horizontally from lg up, which
+          closes the grid flush and reads as a deliberate footer band for the
+          section rather than a stray tile.
+        */}
+        <Reveal
+          delay={350}
+          className="group relative overflow-hidden sm:col-span-2 lg:col-span-12"
+        >
+          <div
+            style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
+            className="flex size-full flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
+          >
+            <div className="lg:max-w-[26rem]">
               <p className="eyebrow mb-3 text-[var(--accent)]">
-            {locale === "ar" ? "أو ابدأ بالشكل" : "Or begin with a form"}
-          </p>
+                {locale === "ar" ? "أو ابدأ بالشكل" : "Or begin with a form"}
+              </p>
               <p className="font-[family-name:var(--font-display)] text-[1.6rem] leading-tight">
-                Rings, necklaces, earrings and the objects in between.
+                {locale === "ar"
+                  ? "خواتم وعقود وأقراط وما بينها."
+                  : "Rings, necklaces, earrings and the objects in between."}
               </p>
             </div>
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:justify-end">
               {[
-                ["Rings", "/shop?category=rings"],
-                ["Necklaces", "/shop?category=necklaces"],
-                ["Earrings", "/shop?category=earrings"],
-                ["Bracelets", "/shop?category=bracelets"],
-                ["Bangles", "/shop?category=bangles"],
-                ["Pendants", "/shop?category=pendants"],
-              ].map(([label, href]) => (
-                <Link key={href} href={href} className="link-line text-[0.66rem] text-[var(--ink-soft)] hover:text-[var(--accent)]">
-                  {label}
+                ["Rings", "rings", "خواتم"],
+                ["Necklaces", "necklaces", "عقود"],
+                ["Earrings", "earrings", "أقراط"],
+                ["Bracelets", "bracelets", "أساور"],
+                ["Bangles", "bangles", "أسورة صلبة"],
+                ["Pendants", "pendants", "دلايات"],
+              ].map(([label, slug, labelAr]) => (
+                <Link
+                  key={slug}
+                  href={`/shop?category=${slug}`}
+                  className="link-line text-[0.66rem] text-[var(--ink-soft)] hover:text-[var(--accent)]"
+                >
+                  {locale === "ar" ? labelAr : label}
                 </Link>
               ))}
+              <Link
+                href="/collections"
+                className="link-line text-[0.66rem] text-[var(--accent)] lg:ms-4"
+              >
+                {locale === "ar" ? "كل المجموعات" : "All collections"}
+                <ArrowUpRight className="size-3.5 rtl:-scale-x-100" />
+              </Link>
             </div>
-            <Link href="/collections" className="link-line mt-8 self-start text-[var(--accent)]">
-              All collections
-              <ArrowUpRight className="size-3.5" />
-            </Link>
           </div>
         </Reveal>
       </div>
