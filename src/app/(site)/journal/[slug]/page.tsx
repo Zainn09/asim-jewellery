@@ -32,7 +32,39 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-/** Minimal, safe renderer for the studio's markdown: headings, paragraphs, links. */
+/**
+ * Minimal, safe renderer for the studio's markdown.
+ *
+ * It handles headings, paragraphs and inline links. Links matter here for
+ * more than typography: journal articles are the main place the studio can
+ * point readers at a collection or a care guide from inside body copy, and
+ * search engines follow that context. The parser is deliberately narrow —
+ * only `[label](/internal-path)` is recognised, and only for same-site paths,
+ * so article bodies can never emit an off-site or script URL.
+ */
+const INLINE_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+
+function InlineText({ text }: { text: string }) {
+  const parts: React.ReactNode[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(INLINE_LINK)) {
+    const start = match.index ?? 0;
+    if (start > cursor) parts.push(text.slice(cursor, start));
+    parts.push(
+      <Link
+        key={`${start}-${match[2]}`}
+        href={match[2]}
+        className="text-[var(--ink)] underline decoration-[var(--accent)] decoration-1 underline-offset-4 transition-colors hover:text-[var(--accent)]"
+      >
+        {match[1]}
+      </Link>,
+    );
+    cursor = start + match[0].length;
+  }
+  if (cursor < text.length) parts.push(text.slice(cursor));
+  return <>{parts}</>;
+}
+
 function Prose({ content }: { content: string }) {
   const blocks = content.split(/\n{2,}/);
   return (
@@ -47,7 +79,7 @@ function Prose({ content }: { content: string }) {
         }
         return (
           <p key={index} className="text-[0.98rem] leading-[1.85] text-[var(--ink-soft)]">
-            {block}
+            <InlineText text={block} />
           </p>
         );
       })}
