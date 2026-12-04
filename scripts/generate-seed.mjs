@@ -262,6 +262,91 @@ const articles = [
   },
 ];
 
+const KEYWORD_ARTICLES = [
+  {
+    id: "art_4",
+    slug: "best-silver-rings-in-oman",
+    title: "Silver rings in Oman: how to choose one worth keeping",
+    category: "Buying Guides",
+    readingTime: 8,
+    featured: false,
+    status: "PUBLISHED",
+    excerpt:
+      "What a 925 hallmark actually promises, why two silver rings of the same design can differ by twenty rials, and how to pick a ring that survives daily wear in Oman's heat.",
+    image: "/media/product-ring.jpg",
+    imageAlt: "Hand-finished sterling silver ring resting on ivory linen",
+    seoTitle: "Silver rings in Oman: a 925 buying guide",
+    seoDescription:
+      "A practical guide to buying silver rings in Oman: reading the 925 hallmark, understanding weight-based pricing, sizing for the Gulf climate, and what separates a piece that lasts from one that does not. Muscat studio, delivery across the Sultanate.",
+    publishedAt: daysAgo(3),
+    updatedAt: daysAgo(3),
+    content: `Silver is the metal Oman has worn longest. Before the oil years, a family's savings were as likely to be held in a silver bracelet or a stack of rings as in a bank, and the craft that grew around that habit — engraving, filigree, hand-set stones on a bench in Muttrah — is still the reference point for what good silver work looks like here.
+
+Which is exactly why buying a silver ring in Oman is more confusing than it should be. The same design, sold in two shops a hundred metres apart, can differ in price by twenty rials and in quality by far more than that. This guide is what we would tell a friend before they spent money.
+
+## Start with the hallmark, not the price tag
+
+Genuine silver in Oman is normally stamped **925**, meaning 92.5% pure silver alloyed with copper for strength. It is the international sterling standard, and it is the single most useful thing you can check.
+
+Two warnings worth knowing:
+
+- **Silver-plated is not silver.** Traditional-looking pieces are frequently base metal with a silver wash. The plating wears through at the high points within months — the inner curve of a ring, the edge of a band. The price should reflect that honestly, and if a shop will not tell you which you are looking at, that is your answer.
+- **No stamp is not automatically bad.** Some genuinely fine older Omani pieces predate hallmarking conventions, and hand-worked village pieces are often unstamped. But for anything bought new, ask.
+
+In a souq, a fair question is simply: *"Is this pure silver, and where is the stamp?"* A seller who knows their stock will show you without hesitation.
+
+## Why prices for "the same" ring vary so much
+
+Silver in Oman is largely sold by weight, with the making charge added on top. That produces three tiers you will meet quickly:
+
+- **Light, machine-finished rings** land in the low single digits to around 10 OMR.
+- **Solid hand-finished silver with a stone** — the range most people actually want — sits roughly between 10 and 30 OMR.
+- **Heavy heritage work, hand-engraved or antique** runs considerably higher, and often carries a premium for craft rather than for metal.
+
+The weight tells you the metal cost. The making charge tells you everything about the craft. Ask for both separately, because a heavy ring at a low price and a light ring at a high price are usually telling you different stories about how they were made.
+
+One practical note on that: a ring priced purely against the silver rate, with no visible bench work, is a commodity. There is nothing wrong with that — but do not pay heritage prices for it.
+
+## The sizing problem nobody mentions
+
+Oman is hot, and fingers change size across a Muscat summer. Hands swell in the afternoon and in the humidity, and shrink again in air-conditioned rooms. Two consequences:
+
+1. **Buy for the afternoon, not the morning.** A ring that is comfortable at 9am may need soap to remove by 6pm.
+2. **Choose a form that tolerates change.** A slightly wider band spreads pressure and feels looser than a thin one at the same internal diameter. Open and adjustable designs exist for exactly this reason — the [Meridian open ring](/products/meridian-hoops) style of construction is forgiving.
+
+If you are between sizes, size up and add a thin spacer rather than sizing down. You cannot stretch a ring without thinning the band, and a thinned band is where cracks begin.
+
+## The details that predict whether it lasts
+
+Ignore the finish for a moment — polish is the easiest thing to fake. Look at these instead:
+
+**The joint, if there is one.** On a band with a seam, the join should be invisible and flush. A visible line or a slight step is where it will eventually part.
+
+**The setting, if there is a stone.** Press gently with a fingernail — the stone should not move at all. A prong should sit over the stone's edge, not beside it. Loose settings are the most common repair we see, and they are almost always visible on day one.
+
+**The weight distribution.** A well-made ring feels balanced — no point where the metal suddenly thins. Run a thumbnail around the inside of the band; it should feel even.
+
+**The inside finish.** Cheap rings are polished on the outside and left rough within. Rough interiors trap moisture and salt, and that is what drives tarnish into the metal rather than onto it.
+
+## Caring for silver in a Gulf climate
+
+Humidity, salt air along the coast, sunscreen, and perfume are the four things that accelerate tarnish here. The routine is short:
+
+- Wear it. Skin oils genuinely slow oxidation.
+- Take rings off before swimming, the gym, and applying lotion or perfume.
+- Store dry, in the pouch or box, away from bathroom steam.
+- A soft dry cloth is enough for routine cleaning. Abrasive polishes remove silver along with the tarnish.
+
+We wrote a longer piece on [caring for sterling silver](/journal/caring-for-sterling-silver) if you want the full method.
+
+## Trying before you buy
+
+There is no substitute for trying a ring on, and we would rather say that plainly than pretend otherwise. If you are in Muscat, write to the studio and arrange a viewing. If you are ordering from Sohar, Salalah, Nizwa or anywhere else in the Sultanate, measure a ring you already own — internal diameter in millimetres — and tell us the number rather than a size letter. It is the only measurement that does not get lost in translation.
+
+Browse the [full ring collection](/shop?category=rings), or read about [how our silver pieces are made](/pages/our-story) before you decide.`,
+  },
+];
+
 const faqs = [
   { group: "Orders", question: "How long does delivery take?", answer: "In-stock pieces are dispatched within 2 working days and usually arrive within 1–3 working days anywhere in Oman, with Gulf delivery by arrangement. Made-to-order and engraved pieces need 7–10 working days at the bench before dispatch." },
   { group: "Orders", question: "Can I request a made-to-order piece?", answer: "Yes. Many studio designs can be made to order, and we also accept a limited number of bespoke commissions each month. Write to the studio with your idea, a deadline, and any reference images." },
@@ -361,7 +446,7 @@ const admins = [
     passwordHash: bcrypt.hashSync("AsimStudio2026!", 10), role: "ADMIN", createdAt: iso(now) },
 ];
 
-const store = { admins, customers: [], categories, collections, products, reviews, orders: [], articles,
+const store = { admins, customers: [], categories, collections, products, reviews, orders: [], articles: [...articles, ...KEYWORD_ARTICLES],
   enquiries: [], subscribers: [], campaigns, faqs: faqs.map((f, i) => ({ id: `faq_${i + 1}`, ...f, position: i })), settings };
 
 mkdirSync("src/data", { recursive: true });
