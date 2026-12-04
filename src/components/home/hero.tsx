@@ -83,7 +83,14 @@ export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: s
       />
 
       <div className="shell relative w-full pb-14 pt-24 text-[#f5f0e6] sm:pb-20">
-        <div className="max-w-[19ch] sm:max-w-[24ch]">
+        {/*
+          No character-count cap here. It was clamping the headline to 19ch on
+          mobile, which on a long word broke mid-syllable and on a short one
+          left the copy floating in a narrow column. The block now takes the
+          shell's full width and the paragraph below sets its own comfortable
+          measure.
+        */}
+        <div className="w-auto max-w-none">
           <p className="eyebrow mb-6 animate-fade text-[#d6b779]" style={{ animationDelay: "120ms" }}>
             {copy.eyebrow ?? (locale === "ar" ? "الاستوديو · مسقط" : "The Studio · Muscat")}
           </p>
@@ -108,8 +115,18 @@ export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: s
               href={copy.ctaHref ?? "/collections"}
               className="btn btn-ivory group w-full max-w-[17rem] sm:w-auto sm:max-w-none"
             >
-              {copy.ctaLabel ?? t("hero.explore")}
-              <MoveRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.6} />
+              <span>{copy.ctaLabel ?? t("hero.explore")}</span>
+              {/*
+                shrink-0 stops the flex row compressing the glyph when the
+                label is long or translated, and the translate is removed under
+                reduced-motion — a slide is exactly what that setting asks us
+                not to do.
+              */}
+              <MoveRight
+                className="size-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none rtl:rotate-180"
+                strokeWidth={1.6}
+                aria-hidden
+              />
             </Link>
             <Link
               href="/pages/our-story"
