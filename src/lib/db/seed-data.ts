@@ -11,7 +11,7 @@ export const SEED_STORE = {
       "id": "adm_owner",
       "name": "Studio Admin",
       "email": "admin@asimjewellery.com",
-      "passwordHash": "$2b$10$qFyTxjvXBEOJ8p27hIHOpOBCcudBmzn1ig9Wy29xYGzgv4pLaLlD2",
+      "passwordHash": "$2b$10$U7dkgiymnFothtiMcjo0nu6bHQ1jbqCf0WfLqeuiV0s.M5hbyZUPS",
       "role": "ADMIN",
       "createdAt": "2026-11-20T09:00:00.000Z"
     }
@@ -1020,7 +1020,7 @@ export const SEED_STORE = {
       "excerpt": "Three lengths, two textures and one rule about clasps — a studio guide to building a layered neckline that works with what you already own.",
       "image": "/media/product-necklace.jpg",
       "imageAlt": "Layered silver necklaces on ivory linen",
-      "seoTitle": "How to layer silver necklaces | Asim Jewellery Studio",
+      "seoTitle": "How to layer silver necklaces",
       "seoDescription": "A studio guide to layering silver necklaces — chain lengths, textures and the small details that stop a necklace stack from tangling.",
       "publishedAt": "2026-11-11T09:00:00.000Z",
       "updatedAt": "2026-11-11T09:00:00.000Z",
@@ -1037,7 +1037,7 @@ export const SEED_STORE = {
       "excerpt": "Tarnish is not damage. What actually causes it, how to remove it without abrasive cloths, and when to send a piece back to the studio.",
       "image": "/media/product-bracelet.jpg",
       "imageAlt": "Hammered silver cuff receiving a polish",
-      "seoTitle": "Caring for sterling silver | Asim Jewellery Studio",
+      "seoTitle": "Caring for sterling silver",
       "seoDescription": "What causes silver tarnish, how to clean it safely at home, and when a piece should come back to the studio for servicing.",
       "publishedAt": "2026-10-23T09:00:00.000Z",
       "updatedAt": "2026-10-23T09:00:00.000Z",
