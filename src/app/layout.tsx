@@ -86,10 +86,17 @@ const themeBootstrap = `
 })();
 `;
 
-// Google tags only mount from the IDs in the environment, so local development
-// and preview deploys never pollute the live property's numbers.
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+// Google tags.
+//
+// These used to read from the environment alone, which meant that a deploy
+// without the variable set silently shipped no container at all and analytics
+// simply never arrived — the same failure mode the Search Console token had.
+// The live container ID is therefore the committed default and the environment
+// variable stays as an override for previews. GA stays opt-in: it must only be
+// loaded if the GTM container does not already carry it, otherwise every
+// pageview is counted twice.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-W3ZHK8ZM";
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Resolved per request so the document ships with the right language and
