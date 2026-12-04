@@ -95,11 +95,22 @@ export function Header({ collections }: { collections: CollectionPreview[] }) {
             aria-label="Asim Jewellery Studio — home"
             className="group flex flex-col items-center justify-center gap-1"
           >
-            <Monogram className="size-6 transition-transform duration-700 group-hover:rotate-90 sm:size-7" title="" />
-            <span className="font-[family-name:var(--font-display)] text-[1.35rem] leading-none tracking-[0.34em] sm:text-[1.5rem] sm:tracking-[0.4em]">
+            {/*
+              A quarter-turn on hover was a gimmick that read as a glitch on a
+              four-fold monogram — the mark returning to its own shape. A slow
+              scale keeps the geometry intact and still registers as a response.
+
+              transform-gpu keeps the mark on its own layer so the scale does
+              not repaint the wordmark beneath it.
+            */}
+            <Monogram
+              className="size-6 origin-center transform-gpu transition-transform duration-700 ease-[var(--ease-lux)] group-hover:scale-[1.18] sm:size-7"
+              title=""
+            />
+            <span className="font-[family-name:var(--font-display)] text-[1.35rem] leading-none tracking-[0.34em] transition-transform duration-700 ease-[var(--ease-lux)] group-hover:scale-[1.03] sm:text-[1.5rem] sm:tracking-[0.4em]">
               ASIM
             </span>
-            <span className="hidden text-[0.46rem] uppercase tracking-[0.36em] opacity-70 sm:block">
+            <span className="hidden text-[0.46rem] uppercase tracking-[0.36em] opacity-70 transition-opacity duration-500 group-hover:opacity-100 sm:block">
               Jewellery Studio
             </span>
           </Link>
