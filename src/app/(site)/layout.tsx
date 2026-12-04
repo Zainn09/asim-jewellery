@@ -2,6 +2,7 @@ import { Header } from "@/components/nav/header";
 import { Footer } from "@/components/site/footer";
 import { CartDrawer } from "@/components/commerce/cart-drawer";
 import { SearchOverlay } from "@/components/commerce/search-overlay";
+import { LanguageSwitcher } from "@/components/nav/language-switcher";
 import { loadStore } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +35,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer email={email} instagram={instagram} />
       <CartDrawer />
       <SearchOverlay />
+      {/* Always reachable: a visitor reading the wrong language should not have
+          to open the navigation to fix it. Fixed bottom-right, mirrored to
+          bottom-left in Arabic. */}
+      <LanguageSwitcher variant="floating" />
     </div>
   );
 }
