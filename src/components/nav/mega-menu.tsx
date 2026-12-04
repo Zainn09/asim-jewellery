@@ -177,6 +177,14 @@ function PanelShell({ children, width }: { children: ReactNode; width?: string }
       style={{
         background: "var(--bg)",
         borderColor: "var(--line)",
+        /*
+          Must be set explicitly. The panel is a DOM child of <header>, and on
+          the homepage the header switches its own colour to near-white so it
+          reads over the dark hero image. Inheriting that put cream text on the
+          cream panel in light mode — the menu rendered as a blank box. The
+          panel sits on a solid background, so it always wants the ink colour.
+        */
+        color: "var(--ink)",
       }}
     >
       <div className={cn("mx-auto px-6 py-9 lg:px-10 lg:py-11", width ?? "max-w-[1420px]")}>{children}</div>
