@@ -497,6 +497,22 @@ select.field {
   }
 }
 
+/*
+  Slow ambient drift for the discovery section's background glows. The travel
+  is deliberately small (3-4%) and the easing long, so it reads as light
+  shifting across a surface rather than something animating. Consumers pair it
+  with `motion-reduce:animate-none`.
+*/
+@keyframes lux-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+}
+
 .animate-fade-up {
   animation: lux-fade-up 900ms var(--ease-lux) both;
 }
