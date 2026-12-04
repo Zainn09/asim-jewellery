@@ -111,11 +111,18 @@ export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: s
             up to 17rem, then sit side by side at their natural width.
           */}
           <div className="mt-9 flex flex-col gap-3 animate-fade-up sm:flex-row sm:items-center" style={{ animationDelay: "440ms" }}>
+            {/*
+              The banner's first action points at the collections index and the
+              second at the brand story. Both labels are set in a heavier
+              weight than the surrounding button text so they read as links
+              rather than decoration, and the second one carries a ruling line
+              that animates in on hover/focus.
+            */}
             <Link
               href={copy.ctaHref ?? "/collections"}
               className="btn btn-ivory group w-full max-w-[17rem] sm:w-auto sm:max-w-none"
             >
-              <span>{copy.ctaLabel ?? t("hero.explore")}</span>
+              <span className="font-bold">{copy.ctaLabel ?? t("hero.explore")}</span>
               {/*
                 shrink-0 stops the flex row compressing the glyph when the
                 label is long or translated, and the translate is removed under
@@ -130,9 +137,15 @@ export function Hero({ campaign, videoSrc }: { campaign?: Campaign; videoSrc?: s
             </Link>
             <Link
               href="/pages/our-story"
-              className="btn w-full max-w-[17rem] border-[#f5f0e6]/45 text-[#f5f0e6] hover:border-[#d6b779] hover:text-[#d6b779] sm:w-auto sm:max-w-none"
+              className="btn group w-full max-w-[17rem] border-[#f5f0e6]/45 text-[#f5f0e6] hover:border-[#d6b779] hover:text-[#d6b779] sm:w-auto sm:max-w-none"
             >
-              {t("hero.story")}
+              <span className="relative font-bold">
+                {t("hero.story")}
+                <span
+                  aria-hidden
+                  className="absolute -bottom-0.5 start-0 h-px w-full origin-left scale-x-100 bg-current opacity-60 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
+                />
+              </span>
             </Link>
           </div>
         </div>
