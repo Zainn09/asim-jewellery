@@ -117,16 +117,36 @@ export function Footer({ instagram, email }: { instagram?: string; email?: strin
         </div>
       </div>
 
-      {/* oversized wordmark */}
+      {/*
+        Oversized wordmark.
+
+        As a 0.6px hairline stroke it was almost invisible against the
+        near-black footer, so the whole closing gesture disappeared. It is now
+        filled with a vertical gradient that starts at the accent and sinks
+        into the page. The gradient is built from theme variables rather than
+        fixed colours, so dark mode gets a legible champagne sweep while light
+        mode stays a quiet watermark.
+      */}
       <div className="relative select-none px-4 pb-6 pt-2" aria-hidden>
         <svg viewBox="0 0 1000 210" className="w-full" fill="none">
+          <defs>
+            <linearGradient id="footer-wordmark-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.55" />
+              <stop offset="55%" stopColor="var(--accent)" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.06" />
+            </linearGradient>
+            <linearGradient id="footer-wordmark-line" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.1" />
+            </linearGradient>
+          </defs>
           <text
             x="500"
             y="176"
             textAnchor="middle"
-            fill="none"
-            stroke="var(--line-strong)"
-            strokeWidth="0.6"
+            fill="url(#footer-wordmark-fill)"
+            stroke="url(#footer-wordmark-line)"
+            strokeWidth="0.8"
             style={{
               fontFamily: "var(--font-display)",
               fontSize: "232px",
